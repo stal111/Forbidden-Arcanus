@@ -89,17 +89,17 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         poseStack.pushPose();
 
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.ageInTicks * 3.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.ageInTicks * 3.0F));
 
         poseStack.pushPose();
-        poseStack.mulPose(new Quaternionf().setAngleAxis(Math.PI / 3F, SIN_45, 0.0F, SIN_45));
+        poseStack.rotate(new Quaternionf().setAngleAxis(Math.PI / 3F, SIN_45, 0.0F, SIN_45));
 
-        nodeCollector.submitModelPart(this.blackHole, poseStack, BLACK_HOLE_TEXTURE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.sprites.get(BLACK_HOLE_TEXTURE), 0, renderState.breakProgress);
+        nodeCollector.submitModelPart(this.blackHole, poseStack, BLACK_HOLE_TEXTURE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.sprites.get(BLACK_HOLE_TEXTURE), 0);
 
         poseStack.popPose();
 
         SpriteId auraTexture = AURA_TEXTURES[renderState.auraTexture];
-        nodeCollector.submitModelPart(this.aura, poseStack, auraTexture.renderType(RenderTypes::entityTranslucentEmissive), renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.sprites.get(auraTexture), -1, renderState.breakProgress);
+        nodeCollector.submitModelPart(this.aura, poseStack, auraTexture.renderType(RenderTypes::entityTranslucentEmissive), renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.sprites.get(auraTexture), -1);
 
         poseStack.popPose();
     }

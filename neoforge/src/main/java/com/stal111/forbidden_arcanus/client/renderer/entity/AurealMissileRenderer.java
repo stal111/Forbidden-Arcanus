@@ -33,7 +33,7 @@ public class AurealMissileRenderer extends EntityRenderer<AurealMissile, EntityR
         poseStack.pushPose();
 
         poseStack.translate(0, 0.2, 0);
-        poseStack.mulPose(cameraRenderState.orientation);
+        poseStack.rotate(cameraRenderState.orientation);
 
         nodeCollector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, vertexConsumer) -> {
             vertex(vertexConsumer, pose, -0.25F, -0.25F, 0, 1, renderState.lightCoords);

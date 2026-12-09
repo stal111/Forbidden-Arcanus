@@ -4,7 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.stal111.forbidden_arcanus.client.model.FAArmPoses;
 import com.stal111.forbidden_arcanus.common.item.MagicWandItem;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.util.Ease;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -48,20 +49,26 @@ public final class WandClientItemExtensions implements IClientItemExtensions {
     @Override
     public boolean applyForgeHandTransform(
             PoseStack poseStack,
-            LocalPlayer player,
+            PlayerRenderState playerState,
             HumanoidArm arm,
             ItemStack itemInHand,
             float partialTick,
             float equipProcess,
             float swingProcess
     ) {
-        InteractionHand hand = arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-        if (!player.isUsingItem() || player.getUseItemRemainingTicks() <= 0 || player.getUsedItemHand() != hand) {
+        AvatarRenderState avatarRenderState = playerState.avatarRenderState;
+
+        if (avatarRenderState == null) {
+            return false;
+        }
+
+        InteractionHand hand = arm == avatarRenderState.mainArm ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        if (!avatarRenderState.isUsingItem || avatarRenderState.ticksUsingItem <= 0 || avatarRenderState.useItemHand != hand) {
             return false;
         }
 
         int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
-        float ticksUsing = player.getTicksUsingItem(partialTick);
+        float ticksUsing = avatarRenderState.ticksUsingItem;
         float raise = Ease.outCubic(Mth.clamp(ticksUsing / RAISE_TICKS, 0.0F, 1.0F));
         float charge = Mth.clamp(ticksUsing / MagicWandItem.CHARGE_DURATION, 0.0F, 1.0F);
 

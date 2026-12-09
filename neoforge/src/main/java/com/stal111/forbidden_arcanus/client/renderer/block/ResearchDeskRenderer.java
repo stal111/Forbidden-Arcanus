@@ -71,9 +71,9 @@ public class ResearchDeskRenderer implements BlockEntityRenderer<ResearchDeskBlo
 
         poseStack.translate(0.5F, 2.25F, 0.5F);
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180));
 
-        poseStack.mulPose(Axis.YP.rotation(renderState.yRot));
+        poseStack.rotate(Axis.YP.rotation(renderState.yRot));
 
         AbstractForbiddenomiconModel.State state = new AbstractForbiddenomiconModel.State(
                 renderState.stillAnimation,
@@ -86,7 +86,7 @@ public class ResearchDeskRenderer implements BlockEntityRenderer<ResearchDeskBlo
         );
 
         this.model.setupAnim(state);
-        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0, renderState.breakProgress);
+        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0);
 
         poseStack.popPose();
     }

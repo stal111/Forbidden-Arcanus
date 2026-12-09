@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
@@ -58,7 +59,7 @@ public class MagicWandItem extends Item {
                 EssenceHelper.consume(livingEntity, stack);
             }
 
-            livingEntity.swing(livingEntity.getUsedItemHand());
+            livingEntity.swing(livingEntity.getUsedItemHand(), SwingAnimation.DEFAULT, true);
 
             return true;
         }

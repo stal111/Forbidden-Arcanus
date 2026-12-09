@@ -176,8 +176,8 @@ public class ModBlocks {
 
     public static final BlockRegistryEntry<ArcaneDragonEggBlock> ARCANE_DRAGON_EGG = HELPER.register("arcane_dragon_egg", ArcaneDragonEggBlock::new, () -> Block.Properties.ofLegacyCopy(Blocks.DRAGON_EGG).lightLevel(value -> 5)).withItem();
 
-    public static final BlockRegistryEntry<ArcaneCrystalObeliskBlock> ARCANE_CRYSTAL_OBELISK = HELPER.register("arcane_crystal_obelisk", ArcaneCrystalObeliskBlock::new, () -> Block.Properties.of().strength(1.0F, 10.0F).pushReaction(PushReaction.BLOCK)).withItem();
-    public static final BlockRegistryEntry<ArcaneCrystalObeliskBlock> CORRUPTED_ARCANE_CRYSTAL_OBELISK = HELPER.register("corrupted_arcane_crystal_obelisk", ArcaneCrystalObeliskBlock::new, () -> Block.Properties.of().strength(1.0F, 10.0F).pushReaction(PushReaction.BLOCK)).withItem();
+    public static final BlockRegistryEntry<ArcaneCrystalObeliskBlock> ARCANE_CRYSTAL_OBELISK = HELPER.register("arcane_crystal_obelisk", ArcaneCrystalObeliskBlock::new, () -> Block.Properties.of().strength(1.0F, 10.0F).pushReaction(PushReaction.IMMOVEABLE)).withItem();
+    public static final BlockRegistryEntry<ArcaneCrystalObeliskBlock> CORRUPTED_ARCANE_CRYSTAL_OBELISK = HELPER.register("corrupted_arcane_crystal_obelisk", ArcaneCrystalObeliskBlock::new, () -> Block.Properties.of().strength(1.0F, 10.0F).pushReaction(PushReaction.IMMOVEABLE)).withItem();
 
     public static final SkullRegistryEntry<SkullBlock, WallSkullBlock> OBSIDIAN_SKULL = HELPER.registerSkull("obsidian", ObsidianSkullType.DEFAULT, SkullBlock::new, WallSkullBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SKELETON_SKULL), BlockItems.OBSIDIAN_SKULL_ITEM);
     public static final SkullRegistryEntry<SkullBlock, WallSkullBlock> CRACKED_OBSIDIAN_SKULL = HELPER.registerSkull("cracked_obsidian", ObsidianSkullType.CRACKED, SkullBlock::new, WallSkullBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SKELETON_SKULL), BlockItems.CRACKED_OBSIDIAN_SKULL_ITEM);
@@ -193,7 +193,7 @@ public class ModBlocks {
     public static final BlockRegistryEntry<Block> BLACK_HOLE = HELPER.register("black_hole", BlackHoleBlock::new, () -> Block.Properties.ofLegacyCopy(Blocks.STONE).strength(2.0F, 8.0F).noOcclusion());
     public static final BlockRegistryEntry<ChainBlock> DEORUM_CHAIN = HELPER.register("deorum_chain", ChainBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_CHAIN)).withItem();
     public static final BlockRegistryEntry<FlowerBlock> YELLOW_ORCHID = HELPER.register("yellow_orchid", (properties) -> new FlowerBlock(MobEffects.GLOWING, 10, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLUE_ORCHID)).withItem();
-    public static final BlockRegistryEntry<FarmlandBlock> MAGICAL_FARMLAND = HELPER.register("magical_farmland", FarmlandBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.FARMLAND).randomTicks()).withItem();
+    public static final BlockRegistryEntry<FarmlandBlock> MAGICAL_FARMLAND = HELPER.register("magical_farmland", properties -> new FarmlandBlock(Blocks.DIRT, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.FARMLAND).randomTicks()).withItem();
     public static final BlockRegistryEntry<WhirlwindBlock> WHIRLWIND = HELPER.register("whirlwind", WhirlwindBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SHORT_GRASS));
     public static final BlockRegistryEntry<UpwindBlock> UPWIND = HELPER.register("upwind", UpwindBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SHORT_GRASS));
     public static final BlockRegistryEntry<DeskBlock> DESK = HELPER.register("desk", DeskBlock::new, () -> BlockBehaviour.Properties.of().requiredFeatures(ForbiddenArcanus.PREVIEW)).withItem();
@@ -262,7 +262,7 @@ public class ModBlocks {
         }
 
         private static ResourceKey<Item> itemKey(SkullRegistryEntry<?, ?> entry) {
-            return ResourceKey.create(Registries.ITEM, entry.skull().getKey().identifier());
+            return ResourceKey.create(Registries.ITEM, entry.skull().key().identifier());
         }
     }
 }

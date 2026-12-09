@@ -6,7 +6,7 @@ import com.stal111.forbidden_arcanus.common.world.feature.config.EdelwoodConfigu
 import com.stal111.forbidden_arcanus.common.world.feature.config.MegaFungyssConfiguration
 import com.stal111.forbidden_arcanus.common.world.feature.config.MeteoriteConfiguration
 import com.stal111.forbidden_arcanus.core.init.ModBlocks
-import com.stal111.forbidden_arcanus.core.init.world.ModFeatures
+import com.stal111.forbidden_arcanus.core.init.world.ModFeatureTypes
 import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
@@ -118,7 +118,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
         context.register(
             BuiltInFeatures.EDELWOOD,
             ConfiguredFeature(
-                ModFeatures.EDELWOOD.get(),
+                ModFeatureTypes.EDELWOOD.get(),
                 EdelwoodConfiguration(
                     UniformInt.of(2, 4),
                     0.65F,
@@ -129,7 +129,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
         context.register(
             BuiltInFeatures.BIG_FUNGYSS_0,
             ConfiguredFeature(
-                ModFeatures.BIG_FUNGYSS.get(),
+                ModFeatureTypes.BIG_FUNGYSS.get(),
                 BigFungyssConfiguration(
                     UniformInt.of(4, 6),
                     SimpleStateProvider.simple(FUNGYSS_BLOCK.get()),
@@ -141,7 +141,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
         context.register(
             BuiltInFeatures.BIG_FUNGYSS_1,
             ConfiguredFeature(
-                ModFeatures.BIG_FUNGYSS.get(),
+                ModFeatureTypes.BIG_FUNGYSS.get(),
                 BigFungyssConfiguration(
                     UniformInt.of(6, 7),
                     SimpleStateProvider.simple(FUNGYSS_BLOCK.get()),
@@ -153,7 +153,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
         context.register(
             BuiltInFeatures.MEGA_FUNGYSS_0,
             ConfiguredFeature(
-                ModFeatures.MEGA_FUNGYSS.get(),
+                ModFeatureTypes.MEGA_FUNGYSS.get(),
                 MegaFungyssConfiguration(
                     UniformInt.of(11, 14),
                     UniformInt.of(2, 3),
@@ -167,7 +167,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
         context.register(
             BuiltInFeatures.MEGA_FUNGYSS_1,
             ConfiguredFeature(
-                ModFeatures.MEGA_FUNGYSS.get(),
+                ModFeatureTypes.MEGA_FUNGYSS.get(),
                 MegaFungyssConfiguration(
                     UniformInt.of(11, 14),
                     UniformInt.of(2, 3),
@@ -186,7 +186,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
                 CompositeFeatureConfiguration(
                     HolderSet.direct(
                         PlacementUtils.inlinePlaced(
-                            ModFeatures.METEORITE.get(),
+                            ModFeatureTypes.METEORITE.get(),
                             MeteoriteConfiguration(
                                 2,
                                 WeightedStateProvider(
@@ -202,7 +202,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
                             )
                         ),
                         PlacementUtils.inlinePlaced(
-                            ModFeatures.METEORITE.get(),
+                            ModFeatureTypes.METEORITE.get(),
                             MeteoriteConfiguration(
                                 3,
                                 WeightedStateProvider(
@@ -218,7 +218,7 @@ object ModConfiguredFeatures : RegistryDataProvider<ConfiguredFeature<*, *>> {
                             )
                         ),
                         PlacementUtils.inlinePlaced(
-                            ModFeatures.METEORITE.get(),
+                            ModFeatureTypes.METEORITE.get(),
                             MeteoriteConfiguration(
                                 4,
                                 WeightedStateProvider(

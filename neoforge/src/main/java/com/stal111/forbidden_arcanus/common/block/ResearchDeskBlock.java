@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.desk.ResearchDeskBlockE
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +44,7 @@ public class ResearchDeskBlock extends DeskBlock implements EntityBlock {
             ItemStack forbiddenomicon = new ItemStack(ModBlocks.FORBIDDENOMICON.get());
 
             if (!player.addItem(forbiddenomicon)) {
-                player.drop(forbiddenomicon, false);
+                player.drop(forbiddenomicon, false, Prediction.PREDICTED);
             }
 
             return InteractionResult.SUCCESS;

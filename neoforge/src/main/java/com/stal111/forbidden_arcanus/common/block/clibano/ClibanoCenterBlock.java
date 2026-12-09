@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block.clibano;
 
-import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.common.block.properties.clibano.ClibanoCenterType;
@@ -27,8 +26,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * @since 2022-05-22
  */
 public class ClibanoCenterBlock extends AbstractClibanoFrameBlock {
-
-    public static final MapCodec<ClibanoCenterBlock> CODEC = simpleCodec(ClibanoCenterBlock::new);
 
     private static final EnumProperty<ClibanoCenterType> TYPE = ModBlockStateProperties.CLIBANO_CENTER_TYPE;
 

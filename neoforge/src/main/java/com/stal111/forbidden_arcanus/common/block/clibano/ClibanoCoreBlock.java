@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block.clibano;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -18,16 +17,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
  */
 public class ClibanoCoreBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<ClibanoCoreBlock> CODEC = simpleCodec(ClibanoCoreBlock::new);
-
     public ClibanoCoreBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

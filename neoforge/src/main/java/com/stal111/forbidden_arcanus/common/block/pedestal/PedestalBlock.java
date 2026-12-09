@@ -6,6 +6,7 @@ import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.other.ModStats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -92,7 +93,7 @@ public class PedestalBlock extends Block implements SimpleWaterloggedBlock, Enti
                 if (player.getMainHandItem().isEmpty()) {
                     player.setItemInHand(InteractionHand.MAIN_HAND, pedestalStack);
                 } else if (!player.addItem(pedestalStack)) {
-                    player.drop(pedestalStack, false);
+                    player.drop(pedestalStack, false, Prediction.PREDICTED);
                 }
 
                 blockEntity.clearStack(player, PedestalEffectTrigger.PLAYER_REMOVE_ITEM);

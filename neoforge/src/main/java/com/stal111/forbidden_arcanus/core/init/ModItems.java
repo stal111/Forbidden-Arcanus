@@ -122,7 +122,7 @@ public class ModItems {
     public static final ItemRegistryEntry<Item> TERRASTOMP_PRISM = HELPER.register("terrastomp_prism", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> SEA_PRISM = HELPER.register("sea_prism", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> WHIRLWIND_PRISM = HELPER.register("whirlwind_prism", WhirlwindPrismItem::new, Item.Properties::new);
-    public static final ItemRegistryEntry<SmelterPrismItem> SMELTER_PRISM = HELPER.register("smelter_prism", SmelterPrismItem::new, () -> new Item.Properties().durability(200));
+    public static final ItemRegistryEntry<Item> SMELTER_PRISM = HELPER.register("smelter_prism", Item::new, () -> new Item.Properties().durability(200));
     public static final ItemRegistryEntry<CapacityBucketItem> EDELWOOD_BUCKET = HELPER.register("edelwood_bucket", (properties) -> new CapacityBucketItem(Fluids.EMPTY, BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(16));
     public static final ItemRegistryEntry<CapacityBucketItem> EDELWOOD_WATER_BUCKET = HELPER.register("edelwood_water_bucket", (properties) -> new CapacityBucketItem(Fluids.WATER, BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(1).component(ModDataComponents.BUCKET_CAPACITY, 4).component(ModDataComponents.STORED_FLUID_AMOUNT, 1));
     public static final ItemRegistryEntry<CapacityBucketItem> EDELWOOD_LAVA_BUCKET = HELPER.register("edelwood_lava_bucket", (properties) -> new CapacityBucketItem(Fluids.LAVA, BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(1).component(ModDataComponents.BUCKET_CAPACITY, 3).component(ModDataComponents.STORED_FLUID_AMOUNT, 1));

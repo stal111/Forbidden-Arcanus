@@ -10,7 +10,7 @@ import com.stal111.forbidden_arcanus.common.item.crafting.display.FARecipeDispla
 import com.stal111.forbidden_arcanus.common.item.mundabitur.MundabiturInteractions;
 import com.stal111.forbidden_arcanus.core.init.*;
 import com.stal111.forbidden_arcanus.core.init.other.*;
-import com.stal111.forbidden_arcanus.core.init.world.ModFeatures;
+import com.stal111.forbidden_arcanus.core.init.world.ModFeatureTypes;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.valhelsia.valhelsia_core.api.common.registry.RegistryCollector;
@@ -38,7 +38,7 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addHelper(Registries.CREATIVE_MODE_TAB, ModCreativeModeTabs.class);
         this.addHelper(Registries.MENU, ModMenuTypes.class);
         this.addHelper(Registries.POINT_OF_INTEREST_TYPE, ModPOITypes.class);
-        this.addHelper(Registries.FEATURE, ModFeatures.class);
+        this.addHelper(Registries.FEATURE, ModFeatureTypes.class);
         this.addHelper(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities.class);
         this.addHelper(Registries.MOB_EFFECT, ModMobEffects.class);
         this.addHelper(Registries.RECIPE_TYPE, ModRecipeTypes.class);

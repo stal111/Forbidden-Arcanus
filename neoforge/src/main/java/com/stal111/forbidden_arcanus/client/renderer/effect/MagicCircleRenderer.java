@@ -40,13 +40,13 @@ public class MagicCircleRenderer {
 
         poseStack.scale(size, 1.0F, size);
 
-        poseStack.mulPose(Axis.YN.rotationDegrees(renderState.ageInTicks));
+        poseStack.rotate(Axis.YN.rotationDegrees(renderState.ageInTicks));
 
-        nodeCollector.submitModel(this.outerRing, Unit.INSTANCE, poseStack, outerTexture.renderType(this.outerRing::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(outerTexture), 0, null);
+        nodeCollector.submitModel(this.outerRing, Unit.INSTANCE, poseStack, outerTexture.renderType(this.outerRing::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(outerTexture), 0);
 
-        poseStack.mulPose(Axis.YN.rotationDegrees(-renderState.ageInTicks * 2));
+        poseStack.rotate(Axis.YN.rotationDegrees(-renderState.ageInTicks * 2));
 
-        nodeCollector.submitModel(this.innerRing, Unit.INSTANCE, poseStack, innerTexture.renderType(this.innerRing::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(innerTexture), 0, null);
+        nodeCollector.submitModel(this.innerRing, Unit.INSTANCE, poseStack, innerTexture.renderType(this.innerRing::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(innerTexture), 0);
 
         poseStack.popPose();
     }

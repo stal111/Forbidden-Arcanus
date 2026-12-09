@@ -87,7 +87,7 @@ public class HephaestusForgeRenderer implements BlockEntityRenderer<HephaestusFo
 
         if (!renderState.itemStackRenderState.isEmpty()) {
             poseStack.translate(0.0D, 1.3D, 0.0D);
-            poseStack.mulPose(Axis.YP.rotation(ItemEntity.getSpin(renderState.ageInTicks, 0.0F)));
+            poseStack.rotate(Axis.YP.rotation(ItemEntity.getSpin(renderState.ageInTicks, 0.0F)));
 
             poseStack.scale(0.5F, 0.5F, 0.5F);
 

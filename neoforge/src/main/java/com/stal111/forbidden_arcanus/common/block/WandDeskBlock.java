@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.desk.WandDeskBlockEntit
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +37,7 @@ public class WandDeskBlock extends DeskBlock implements EntityBlock {
                 ItemStack wand = blockEntity.getItem();
 
                 if (!player.addItem(wand)) {
-                    player.drop(wand, false);
+                    player.drop(wand, false, Prediction.PREDICTED);
                 }
             });
 

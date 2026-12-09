@@ -112,7 +112,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
 
     public static boolean applyBoneMeal(ItemStack stack, Level level, BlockPos pos, @Nullable Player player) {
         BlockState initialState = level.getBlockState(pos);
-        var event = EventHooks.fireBonemealEvent(player, level, pos, initialState, stack);
+        var event = EventHooks.fireBonemealEvent(player, level, pos, initialState, BonemealSource.INTERACTION, stack);
 
         if (event.isCanceled()) {
             return event.isSuccessful();
@@ -122,7 +122,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
             return false;
         }
 
-        if (!(initialState.getBlock() instanceof BonemealableBlock initialBlock) || !initialBlock.isValidBonemealTarget(level, pos, initialState)) {
+        if (!(initialState.getBlock() instanceof BonemealableBlock initialBlock) || !initialBlock.isValidBonemealTarget(level, pos, initialState, BonemealSource.INTERACTION)) {
             return false;
         }
 
@@ -143,7 +143,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
         RandomSource random = level.getRandom();
         return switch (classifyGrowth(initialState, initialBlock)) {
             case SINGLE_USE -> {
-                initialBlock.performBonemeal(level, random, pos, initialState);
+                initialBlock.performBonemeal(level, random, pos, initialState, BonemealSource.INTERACTION);
                 yield true;
             }
             case FLOWER_BED -> growFlowerBed(level, random, pos, initialState, initialBlock);
@@ -196,7 +196,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
 
     private static boolean growFlowerBed(ServerLevel level, RandomSource random, BlockPos pos, BlockState initialState, BonemealableBlock initialBlock) {
         if (initialState.getValue(FlowerBedBlock.AMOUNT) >= SegmentableBlock.MAX_SEGMENT) {
-            initialBlock.performBonemeal(level, random, pos, initialState);
+            initialBlock.performBonemeal(level, random, pos, initialState, BonemealSource.INTERACTION);
             return true;
         }
 
@@ -206,7 +206,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
             if (!(currentState.getBlock() instanceof FlowerBedBlock flowerBed) || currentState.getValue(FlowerBedBlock.AMOUNT) >= SegmentableBlock.MAX_SEGMENT) {
                 break;
             }
-            flowerBed.performBonemeal(level, random, pos, currentState);
+            flowerBed.performBonemeal(level, random, pos, currentState, BonemealSource.INTERACTION);
 
             if (level.getBlockState(pos).equals(currentState)) {
                 break;
@@ -223,10 +223,10 @@ public class ArcaneBoneMealItem extends BoneMealItem {
                 if (!beforeState.is(initialState.getBlock()) || !(beforeState.getBlock() instanceof BonemealableBlock bonemealable)) {
                     return !level.getBlockState(pos).is(initialState.getBlock());
                 }
-                if (!bonemealable.isValidBonemealTarget(level, pos, beforeState)) {
+                if (!bonemealable.isValidBonemealTarget(level, pos, beforeState, BonemealSource.INTERACTION)) {
                     break;
                 }
-                bonemealable.performBonemeal(level, random, pos, beforeState);
+                bonemealable.performBonemeal(level, random, pos, beforeState, BonemealSource.INTERACTION);
                 BlockState afterState = level.getBlockState(pos);
 
                 if (!afterState.is(initialState.getBlock())) {
@@ -242,7 +242,7 @@ public class ArcaneBoneMealItem extends BoneMealItem {
             return false;
         }
 
-        initialBlock.performBonemeal(level, random, pos, initialState);
+        initialBlock.performBonemeal(level, random, pos, initialState, BonemealSource.INTERACTION);
         return !level.getBlockState(pos).is(initialState.getBlock());
     }
 
@@ -259,10 +259,10 @@ public class ArcaneBoneMealItem extends BoneMealItem {
             if (requiredBlock != null && i > 0 && !beforeState.is(requiredBlock)) {
                 break;
             }
-            if (!bonemealable.isValidBonemealTarget(level, pos, beforeState)) {
+            if (!bonemealable.isValidBonemealTarget(level, pos, beforeState, BonemealSource.INTERACTION)) {
                 break;
             }
-            bonemealable.performBonemeal(level, random, pos, beforeState);
+            bonemealable.performBonemeal(level, random, pos, beforeState, BonemealSource.INTERACTION);
             grew = true;
 
             if (stopOnUnchangedState && level.getBlockState(pos).equals(beforeState)) {

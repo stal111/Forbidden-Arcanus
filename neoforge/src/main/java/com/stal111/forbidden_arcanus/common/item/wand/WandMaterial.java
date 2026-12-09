@@ -8,9 +8,9 @@ import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
@@ -30,7 +30,7 @@ public record WandMaterial(
             WandStats.CODEC.fieldOf("stats").forGetter(WandMaterial::stats)
     ).apply(instance, WandMaterial::new));
 
-    public static final Codec<Holder<WandMaterial>> CODEC = RegistryFileCodec.create(FARegistries.WAND_MATERIAL, DIRECT_CODEC);
+    public static final Codec<Holder<WandMaterial>> CODEC = RegistryCodecs.holder(FARegistries.WAND_MATERIAL, DIRECT_CODEC);
 
     private static final String INFO_KEY = Util.makeDescriptionId("item", ForbiddenArcanus.identifier("wand_material.info"));
     public static Codec<Holder<WandMaterial>> validatedCodec(WandPart part) {

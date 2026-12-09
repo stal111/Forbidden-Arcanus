@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block;
 
-import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.item.MagicWandItem;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
@@ -40,8 +39,6 @@ import java.util.Map;
  */
 public class DeskBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<DeskBlock> CODEC = simpleCodec(DeskBlock::new);
-
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape INSIDE_SHAPE = Block.box(4.0D, 0.0D, 1.0D, 12.0D, 9.0D, 12.0D);
@@ -52,11 +49,6 @@ public class DeskBlock extends HorizontalDirectionalBlock implements SimpleWater
     public DeskBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block.clibano;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -19,8 +18,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * @since 2022-05-22
  */
 public class ClibanoCornerBlock extends AbstractClibanoFrameBlock {
-
-    public static final MapCodec<ClibanoCornerBlock> CODEC = simpleCodec(ClibanoCornerBlock::new);
 
     private static final BooleanProperty BOTTOM = BlockStateProperties.BOTTOM;
 

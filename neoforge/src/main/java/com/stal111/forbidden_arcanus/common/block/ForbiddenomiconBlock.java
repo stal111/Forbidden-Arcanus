@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -30,8 +29,6 @@ import java.util.Map;
  */
 public class ForbiddenomiconBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<ForbiddenomiconBlock> CODEC = simpleCodec(ForbiddenomiconBlock::new);
-
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(
@@ -41,11 +38,6 @@ public class ForbiddenomiconBlock extends HorizontalDirectionalBlock implements 
     public ForbiddenomiconBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

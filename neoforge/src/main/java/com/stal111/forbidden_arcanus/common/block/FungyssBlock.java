@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block;
 
-import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.world.feature.BuiltInFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -11,18 +10,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.Tags;
-import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nonnull;
 
 /**
  * Fungyss Block <br>
@@ -34,38 +27,35 @@ import javax.annotation.Nonnull;
  */
 public class FungyssBlock extends BushBlock implements BonemealableBlock {
 
-    public static final MapCodec<FungyssBlock> CODEC = simpleCodec(FungyssBlock::new);
-
     protected static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 9.0D, 12.0D);
 
     public FungyssBlock(Properties properties) {
         super(properties);
     }
 
-    @Nonnull
     @Override
-    public VoxelShape getShape(@Nonnull BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    public boolean canSurvive(@Nonnull BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.below()).is(Tags.Blocks.STONES);
     }
 
     @Override
-    public boolean isValidBonemealTarget(@Nonnull LevelReader level, @Nonnull BlockPos pos, @Nonnull BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(@NotNull Level level, @NotNull RandomSource random, @NotNull BlockPos pos, @NotNull BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return random.nextFloat() < 0.4F;
 
     }
 
     @Override
-    public void performBonemeal(@Nonnull ServerLevel level, @Nonnull RandomSource random, @Nonnull BlockPos pos, @Nonnull BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         for(int xOffset = 0; xOffset >= -1; --xOffset) {
             for(int zOffset = 0; zOffset >= -1; --zOffset) {
                 if (canMegaFungyssSpawnAt(state, level, pos, xOffset, zOffset)) {
@@ -76,8 +66,8 @@ public class FungyssBlock extends BushBlock implements BonemealableBlock {
         }
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), 4);
 
-        ResourceKey<ConfiguredFeature<?, ?>> featureKey = level.getRandom().nextBoolean() ? BuiltInFeatures.BIG_FUNGYSS_0 : BuiltInFeatures.BIG_FUNGYSS_1;
-        Holder<ConfiguredFeature<?, ?>> holder = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(featureKey).orElse(null);
+        ResourceKey<Feature> featureKey = level.getRandom().nextBoolean() ? BuiltInFeatures.BIG_FUNGYSS_0 : BuiltInFeatures.BIG_FUNGYSS_1;
+        Holder<Feature> holder = level.registryAccess().lookupOrThrow(Registries.FEATURE).get(featureKey).orElse(null);
 
         if (holder != null && !holder.value().place(level, level.getChunkSource().getGenerator(), random, pos)) {
             level.setBlock(pos, state, 4);
@@ -90,8 +80,8 @@ public class FungyssBlock extends BushBlock implements BonemealableBlock {
         level.setBlock(pos.offset(xOffset + 1, 0, zOffset + 1), Blocks.AIR.defaultBlockState(), 4);
         level.setBlock(pos.offset(xOffset, 0, zOffset + 1), Blocks.AIR.defaultBlockState(), 4);
 
-        ResourceKey<ConfiguredFeature<?, ?>> featureKey = random.nextBoolean() ? BuiltInFeatures.MEGA_FUNGYSS_0 : BuiltInFeatures.MEGA_FUNGYSS_1;
-        Holder<ConfiguredFeature<?, ?>> holder = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(featureKey).orElse(null);
+        ResourceKey<Feature> featureKey = random.nextBoolean() ? BuiltInFeatures.MEGA_FUNGYSS_0 : BuiltInFeatures.MEGA_FUNGYSS_1;
+        Holder<Feature> holder = level.registryAccess().lookupOrThrow(Registries.FEATURE).get(featureKey).orElse(null);
 
         if (holder != null && !holder.value().place(level, level.getChunkSource().getGenerator(), random, pos.offset(xOffset, 0, zOffset))) {
             level.setBlock(pos.offset(xOffset, 0, zOffset), state, 4);

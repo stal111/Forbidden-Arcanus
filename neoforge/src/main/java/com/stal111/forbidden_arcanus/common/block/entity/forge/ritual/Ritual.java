@@ -2,11 +2,11 @@ package com.stal111.forbidden_arcanus.common.block.entity.forge.ritual;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.forbidden_arcanus.common.block.entity.magiccircle.MagicCircleType;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.result.RitualResult;
+import com.stal111.forbidden_arcanus.common.block.entity.magiccircle.MagicCircleType;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.RegistryFileCodec;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -40,7 +40,7 @@ public record Ritual(List<RitualInput> inputs,
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("duration", DEFAULT_DURATION).forGetter(Ritual::duration)
     ).apply(instance, Ritual::new));
 
-    public static final Codec<Holder<Ritual>> CODEC = RegistryFileCodec.create(FARegistries.RITUAL, DIRECT_CODEC);
+    public static final Codec<Holder<Ritual>> CODEC = RegistryCodecs.holder(FARegistries.RITUAL, DIRECT_CODEC);
 
     public boolean canStart(HephaestusForgeState state) {
         if (!this.checkIngredients(state.pedestalItems(), state.mainItem())) {

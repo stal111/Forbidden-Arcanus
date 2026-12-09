@@ -51,7 +51,7 @@ public record PedestalRenderer(ItemModelResolver itemModelResolver) implements B
             poseStack.pushPose();
 
             poseStack.translate(0.5D, renderState.itemHeight, 0.5D);
-            poseStack.mulPose(Axis.YP.rotation(ItemEntity.getSpin(renderState.ageInTicks, renderState.hoverStart)));
+            poseStack.rotate(Axis.YP.rotation(ItemEntity.getSpin(renderState.ageInTicks, renderState.hoverStart)));
 
             poseStack.scale(0.5F, 0.5F, 0.5F);
 

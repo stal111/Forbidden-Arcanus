@@ -94,7 +94,7 @@ class ProviderCollector : DataCollector() {
         addRegistryProvider(FARegistries.CONSTELLATION, ModConstellations)
         addRegistryProvider(Registries.ENCHANTMENT, ModEnchantments)
         addRegistryProvider(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers)
-        addRegistryProvider(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures)
+        addRegistryProvider(Registries.FEATURE, ModConfiguredFeatures)
         addRegistryProvider(Registries.PLACED_FEATURE, ModOrePlacements, ModTreePlacements, ModVegetationPlacements)
     }
 }

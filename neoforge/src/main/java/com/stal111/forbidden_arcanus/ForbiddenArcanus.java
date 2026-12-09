@@ -37,7 +37,7 @@ public final class ForbiddenArcanus {
 		modEventBus.addListener(CommonSetup::setup);
 
 		modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_CONFIG);
-		modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_CONFIG);
+		modContainer.registerConfig(ModConfig.Type.SYNCED, Config.COMMON_CONFIG);
 	}
 
 	public static Identifier identifier(String path) {

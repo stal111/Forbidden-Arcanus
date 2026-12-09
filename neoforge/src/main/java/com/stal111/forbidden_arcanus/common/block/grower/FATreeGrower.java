@@ -1,9 +1,8 @@
 package com.stal111.forbidden_arcanus.common.block.grower;
 
 import com.stal111.forbidden_arcanus.common.world.feature.BuiltInFeatures;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.grower.TreeGrower;
-
-import java.util.Optional;
 
 /**
  * @author stal111
@@ -13,8 +12,9 @@ public class FATreeGrower {
 
     public static final TreeGrower AURUM = new TreeGrower(
             "aurum",
-            Optional.empty(),
-            Optional.of(BuiltInFeatures.AURUM),
-            Optional.empty()
+            WeightedList.of(BuiltInFeatures.AURUM),
+            WeightedList.of(),
+            WeightedList.of(),
+            BuiltInFeatures.AURUM
     );
 }

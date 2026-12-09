@@ -62,13 +62,13 @@ public class QuantumInjectorRenderer implements BlockEntityRenderer<QuantumInjec
         poseStack.pushPose();
 
         poseStack.translate(0.5F, 1.5F, 0.5F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180));
 
         QuantumInjectorModel.State state = new QuantumInjectorModel.State(renderState.transformAnimation, renderState.rotateAnimation, renderState.ageInTicks);
 
         this.model.setupAnim(state);
-        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0, renderState.breakProgress);
-        nodeCollector.submitModel(this.model, state, poseStack, LAYER_MATERIAL.renderType(RenderTypes::entityTranslucentEmissive), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(LAYER_MATERIAL), 0, renderState.breakProgress);
+        nodeCollector.submitModel(this.model, state, poseStack, TEXTURE_MATERIAL.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(TEXTURE_MATERIAL), 0);
+        nodeCollector.submitModel(this.model, state, poseStack, LAYER_MATERIAL.renderType(RenderTypes::entityTranslucentEmissive), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.sprites.get(LAYER_MATERIAL), 0);
 
         poseStack.popPose();
     }

@@ -23,6 +23,7 @@ import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +36,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -42,6 +44,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -49,6 +57,7 @@ import net.neoforged.neoforge.transfer.item.ItemUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 /**
  * Clibano Main Block Entity <br>
@@ -82,7 +91,13 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, ClibanoMeltingRecipe> quickCheck = RecipeManager.createCheck(RECIPE_TYPE);
 
-    private final FuelItemHandler fuelInventory = new FuelItemHandler(stack -> getBurnDuration(stack, this.level) > 0, _ -> this.setChanged());
+    private final FuelItemHandler fuelInventory = new FuelItemHandler(stack -> {
+        if (this.level instanceof ServerLevel serverLevel) {
+            return getBurnDuration(stack, serverLevel) > 0;
+        } else {
+            return false;
+        }
+    }, _ -> this.setChanged());
     private final ItemStacksResourceHandler inputInventory = new ItemStacksResourceHandler(2) {
         @Override
         protected void onContentsChanged(int index, ItemStack previousContents) {
@@ -199,7 +214,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         boolean canSmelt = Arrays.stream(blockEntity.cookingTotalTimes).anyMatch(time -> time != 0);
 
         if (!blockEntity.isLit() && !fuel.isEmpty() && canSmelt) {
-            blockEntity.litTimeRemaining = getBurnDuration(fuel, level);
+            blockEntity.litTimeRemaining = blockEntity.getBurnDuration(fuel, level);
             blockEntity.litTotalTime = blockEntity.litTimeRemaining;
 
             ItemStackTemplate remainder = fuel.getCraftingRemainder();
@@ -481,8 +496,8 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         input.read("front_direction", Direction.CODEC).ifPresent(direction -> this.frontDirection = direction);
     }
 
-    public static int getBurnDuration(ItemStack stack, Level level) {
-        return stack.getBurnTime(RECIPE_TYPE, level.fuelValues());
+    public int getBurnDuration(ItemStack stack, ServerLevel level) {
+        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.getLootContext(level, stack), 0);
     }
 
     public MaterialStorage getStoredMaterials() {
@@ -513,5 +528,18 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.essenceStorage = storage;
 
         this.setChanged();
+    }
+
+    //TODO: implement BaseContainerBlockEntity?
+    protected LootContext getLootContext(ServerLevel level, ItemStack queriedStack) {
+        return new LootContext.Builder(
+                new LootParams.Builder(level)
+                        .withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
+                        .withParameter(LootContextParams.BLOCK_ENTITY, this)
+                        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.getBlockPos()))
+                        .withOptionalParameter(net.neoforged.neoforge.common.loot.NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
+                        .create(LootContextParamSets.CONTAINER_PROCESS)
+        )
+                .create(Optional.empty());
     }
 }

@@ -6,7 +6,6 @@ import com.stal111.forbidden_arcanus.common.entity.lostsoul.AbstractLostSoul;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModEntities;
-import com.stal111.forbidden_arcanus.core.init.other.CompostableRegistry;
 import com.stal111.forbidden_arcanus.core.init.other.ModDispenseBehaviors;
 import com.stal111.forbidden_arcanus.core.init.other.ModFlammables;
 import com.stal111.forbidden_arcanus.core.init.other.ModWoodTypes;
@@ -37,17 +36,18 @@ public class CommonSetup {
         event.enqueueWork(() -> {
             ModWoodTypes.registerWoodTypes();
 
-            CompostableRegistry.register();
+//            CompostableRegistry.register();
 
             ModFlammables.registerFlammables();
             ModDispenseBehaviors.registerDispenseBehaviors();
 
+            //TODO
             FlowerPotBlock flowerPotBlock = (FlowerPotBlock) Blocks.FLOWER_POT;
 
-            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("fungyss"), ModBlocks.POTTED_FUNGYSS);
-            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("aurum_sapling"), ModBlocks.POTTED_AURUM_SAPLING);
-            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("growing_edelwood"), ModBlocks.POTTED_GROWING_EDELWOOD);
-            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("yellow_orchid"), ModBlocks.POTTED_YELLOW_ORCHID);
+//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("fungyss"), ModBlocks.POTTED_FUNGYSS);
+//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("aurum_sapling"), ModBlocks.POTTED_AURUM_SAPLING);
+//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("growing_edelwood"), ModBlocks.POTTED_GROWING_EDELWOOD);
+//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("yellow_orchid"), ModBlocks.POTTED_YELLOW_ORCHID);
 
             FARecipePropertySets.addToMap();
         });

@@ -38,7 +38,7 @@ public class ValidRitualIndicatorRenderer {
         poseStack.translate(0.5D, 0.0002D, 0.5D);
         poseStack.scale(0.65F, 1.0F, 0.65F);
 
-        nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TEXTURE.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, ARGB.colorFromFloat(Math.min(1.0F, easeOutBack(renderState.ageInTicks, 0.0F, 1.0F, ANIMATION_DURATION)), 1.0F, 1.0F, 1.0F), this.sprites.get(TEXTURE), 0, null);
+        nodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, TEXTURE.renderType(this.model::renderType), renderState.lightCoords, OverlayTexture.NO_OVERLAY, ARGB.colorFromFloat(Math.min(1.0F, easeOutBack(renderState.ageInTicks, 0.0F, 1.0F, ANIMATION_DURATION)), 1.0F, 1.0F, 1.0F), this.sprites.get(TEXTURE), 0);
 
         poseStack.popPose();
     }

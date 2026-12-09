@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block;
 
-import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.world.feature.BuiltInFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -12,7 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.EventHooks;
@@ -28,8 +27,6 @@ import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
  */
 public class GrowingEdelwoodBlock extends VegetationBlock implements BonemealableBlock {
 
-    public static final MapCodec<GrowingEdelwoodBlock> CODEC = simpleCodec(GrowingEdelwoodBlock::new);
-
     private static final float BONEMEAL_CHANCE = 0.45F;
     private static final int MAX_BRIGHTNESS = 9;
 
@@ -37,11 +34,6 @@ public class GrowingEdelwoodBlock extends VegetationBlock implements Bonemealabl
 
     public GrowingEdelwoodBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -60,7 +52,7 @@ public class GrowingEdelwoodBlock extends VegetationBlock implements Bonemealabl
     }
 
     public void growEdelwood(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
-        Holder<ConfiguredFeature<?, ?>> holder = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(BuiltInFeatures.EDELWOOD).orElse(null);
+        Holder<Feature> holder = level.registryAccess().lookupOrThrow(Registries.FEATURE).get(BuiltInFeatures.EDELWOOD).orElse(null);
         BlockGrowFeatureEvent event = EventHooks.fireBlockGrowFeature(level, random, pos, holder);
 
         if (event.isCanceled() || event.getFeature() == null) {
@@ -77,17 +69,17 @@ public class GrowingEdelwoodBlock extends VegetationBlock implements Bonemealabl
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return level.getRandom().nextFloat() < BONEMEAL_CHANCE;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         this.growEdelwood(level, pos, state, random);
     }
 }

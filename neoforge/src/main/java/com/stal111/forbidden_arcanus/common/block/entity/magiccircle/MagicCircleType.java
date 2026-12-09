@@ -4,8 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFileCodec;
 
 /**
  * @author stal111
@@ -18,5 +18,5 @@ public record MagicCircleType(Identifier innerTexture, Identifier outerTexture) 
             Identifier.CODEC.fieldOf("outer_texture").forGetter(MagicCircleType::outerTexture)
     ).apply(instance, MagicCircleType::new));
 
-    public static final Codec<Holder<MagicCircleType>> CODEC = RegistryFileCodec.create(FARegistries.MAGIC_CIRCLE, DIRECT_CODEC);
+    public static final Codec<Holder<MagicCircleType>> CODEC = RegistryCodecs.holder(FARegistries.MAGIC_CIRCLE, DIRECT_CODEC);
 }

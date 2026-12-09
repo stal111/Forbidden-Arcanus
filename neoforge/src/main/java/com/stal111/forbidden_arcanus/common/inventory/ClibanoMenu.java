@@ -39,7 +39,11 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public ClibanoMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buffer) {
-        this(containerId, playerInventory, new FuelItemHandler(stack -> ClibanoMainBlockEntity.getBurnDuration(stack, playerInventory.player.level()) > 0, stack -> {}), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
+        this(containerId, playerInventory, new FuelItemHandler(stack -> {
+            //TODO
+//            ClibanoMainBlockEntity.getBurnDuration(stack, playerInventory.player.level()) > 0
+            return false;
+        }, stack -> {}), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
     }
 
     public ClibanoMenu(int containerId, Inventory playerInventory, FuelItemHandler fuelHandler, ItemStacksResourceHandler inputInventory, ItemStacksResourceHandler essenceInputInventory, ResultSlotItemHandler resultInventory, ContainerData data, ContainerLevelAccess levelAccess, MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
@@ -117,7 +121,9 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     private boolean isFuel(ItemStack itemStack) {
-        return this.levelAccess.evaluate((level, _) -> ClibanoMainBlockEntity.getBurnDuration(itemStack, level) > 0, false);
+        //TODO
+        return false;
+//        return this.levelAccess.evaluate((level, _) -> ClibanoMainBlockEntity.getBurnDuration(itemStack, level) > 0, false);
     }
 
     private boolean isEctoplasm(ItemStack itemStack) {

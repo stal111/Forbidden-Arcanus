@@ -11,8 +11,8 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -21,6 +21,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -42,7 +43,7 @@ public record EntityCatcher(
 ) {
 
     public static final Codec<EntityCatcher> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("blacklisted_entities").forGetter(EntityCatcher::blacklistedEntities),
+            RegistryCodecs.holderSet(Registries.ENTITY_TYPE).fieldOf("blacklisted_entities").forGetter(EntityCatcher::blacklistedEntities),
             SoundEvent.CODEC.optionalFieldOf("pick_up_sound", ModSounds.QUANTUM_CATCHER_PICK_UP).forGetter(EntityCatcher::pickUpSound),
             SoundEvent.CODEC.optionalFieldOf("release_sound", ModSounds.QUANTUM_CATCHER_RELEASE).forGetter(EntityCatcher::releaseSound),
             CatchCost.CODEC.optionalFieldOf("catch_cost", CatchCost.DEFAULT).forGetter(EntityCatcher::catchCost)
@@ -131,7 +132,7 @@ public record EntityCatcher(
                 stack.consume(1, player);
 
                 if (!player.addItem(captured)) {
-                    player.drop(captured, false);
+                    player.drop(captured, false, Prediction.PREDICTED);
                 }
             }
 

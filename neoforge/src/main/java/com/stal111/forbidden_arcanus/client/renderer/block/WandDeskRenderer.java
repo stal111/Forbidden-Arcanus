@@ -59,8 +59,8 @@ public record WandDeskRenderer(ItemModelResolver itemModelResolver, MagicCircleR
         poseStack.pushPose();
 
         poseStack.translate(0.5F, 0.95F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.direction.toYRot()));
-        poseStack.mulPose(Axis.XN.rotationDegrees(12.5F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - state.direction.toYRot()));
+        poseStack.rotate(Axis.XN.rotationDegrees(12.5F));
 
         this.magicCircleRenderer.submit(state.magicCircleRenderState, poseStack, nodeCollector);
 
@@ -69,8 +69,8 @@ public record WandDeskRenderer(ItemModelResolver itemModelResolver, MagicCircleR
         poseStack.pushPose();
 
         poseStack.translate(0.5F, 1.1F + Mth.sin(state.ageInTicks / 10.0F) * 0.1F + 0.1F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.direction.toYRot()));
-        poseStack.mulPose(Axis.XP.rotationDegrees(22.5F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - state.direction.toYRot()));
+        poseStack.rotate(Axis.XP.rotationDegrees(22.5F));
         poseStack.scale(0.5F, 0.5F, 0.5F);
 
         state.itemStackRenderState.submit(poseStack, nodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

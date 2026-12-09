@@ -1,11 +1,8 @@
 package com.stal111.forbidden_arcanus.common.item.bucket;
 
-import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -14,22 +11,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BucketPickup;
-import net.minecraft.world.level.block.PowderSnowBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -86,64 +73,65 @@ public class CapacityBucketItem extends BucketItem implements CapacityFluidBucke
             return InteractionResult.FAIL;
         }
 
-        IFluidHandlerItem fluidHandlerItem = FluidUtil.getFluidHandler(stack.copyWithCount(1)).orElseThrow(() -> new IllegalStateException("CapacityBucketItem did not have a fluid handler capability!"));
-
-        BlockState state = level.getBlockState(pos);
-        FluidState fluid = level.getFluidState(pos);
-
-        boolean isEmpty = this.getFluid().isSame(Fluids.EMPTY);
-
-        if ((isEmpty || !this.isFull(stack)) && state.getBlock() instanceof BucketPickup bucketPickup && (!fluid.isEmpty() || bucketPickup instanceof PowderSnowBlock)) {
-            ItemStack filledBucket = this.fillBucket(fluidHandlerItem, fluid, bucketPickup, player, level, pos, state);
-
-            return InteractionResult.SUCCESS.heldItemTransformedTo(ItemUtils.createFilledResult(stack, player, filledBucket));
-        }
-
-        BlockPos placePos = this.canBlockContainFluid(player, level, pos, state) ? pos : relativePos;
-
-        if (this.emptyContents(player, level, placePos, hitResult, stack)) {
-            this.checkExtraContent(player, level, stack, placePos);
-
-            fluidHandlerItem.drain(FluidType.BUCKET_VOLUME, IFluidHandlerItem.FluidAction.EXECUTE);
-
-            if (player instanceof ServerPlayer serverPlayer) {
-                CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, placePos, stack);
-            }
-
-            player.awardStat(Stats.ITEM_USED.get(this));
-
-            ItemStack result = player.getAbilities().instabuild ? stack : fluidHandlerItem.getContainer();
-
-            return InteractionResult.SUCCESS;
-        }
+        //TODO
+//        IFluidHandlerItem fluidHandlerItem = FluidUtil.getFluidHandler(stack.copyWithCount(1)).orElseThrow(() -> new IllegalStateException("CapacityBucketItem did not have a fluid handler capability!"));
+//
+//        BlockState state = level.getBlockState(pos);
+//        FluidState fluid = level.getFluidState(pos);
+//
+//        boolean isEmpty = this.getFluid().isSame(Fluids.EMPTY);
+//
+//        if ((isEmpty || !this.isFull(stack)) && state.getBlock() instanceof BucketPickup bucketPickup && (!fluid.isEmpty() || bucketPickup instanceof PowderSnowBlock)) {
+//            ItemStack filledBucket = this.fillBucket(fluidHandlerItem, fluid, bucketPickup, player, level, pos, state);
+//
+//            return InteractionResult.SUCCESS.heldItemTransformedTo(ItemUtils.createFilledResult(stack, player, filledBucket));
+//        }
+//
+//        BlockPos placePos = this.canBlockContainFluid(player, level, pos, state) ? pos : relativePos;
+//
+//        if (this.emptyContents(player, level, placePos, hitResult, stack)) {
+//            this.checkExtraContent(player, level, stack, placePos);
+//
+//            fluidHandlerItem.drain(FluidType.BUCKET_VOLUME, IFluidHandlerItem.FluidAction.EXECUTE);
+//
+//            if (player instanceof ServerPlayer serverPlayer) {
+//                CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, placePos, stack);
+//            }
+//
+//            player.awardStat(Stats.ITEM_USED.get(this));
+//
+//            ItemStack result = player.getAbilities().instabuild ? stack : fluidHandlerItem.getContainer();
+//
+//            return InteractionResult.SUCCESS;
+//        }
 
         return InteractionResult.FAIL;
     }
 
-    private ItemStack fillBucket(IFluidHandlerItem fluidHandlerItem, FluidState fluid, BucketPickup bucketPickup, Player player, Level level, BlockPos pos, BlockState state) {
-        ItemStack filledBucket;
-
-        bucketPickup.pickupBlock(player, level, pos, state);
-
-        if (!fluid.isEmpty() && fluidHandlerItem.isFluidValid(0, new FluidStack(fluid.getType(), FluidType.BUCKET_VOLUME))) {
-            fluidHandlerItem.fill(new FluidStack(fluid.getType(), FluidType.BUCKET_VOLUME), IFluidHandlerItem.FluidAction.EXECUTE);
-
-            filledBucket = fluidHandlerItem.getContainer().copy();
-        } else {
-            filledBucket = new ItemStack(this.family.powderSnowBucket().get());
-        }
-
-        bucketPickup.getPickupSound(state).ifPresent(soundEvent -> player.playSound(soundEvent, 1.0F, 1.0F));
-
-        level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
-        player.awardStat(Stats.ITEM_USED.get(this));
-
-        if (player instanceof ServerPlayer serverPlayer) {
-            CriteriaTriggers.FILLED_BUCKET.trigger(serverPlayer, filledBucket);
-        }
-
-        return filledBucket;
-    }
+//    private ItemStack fillBucket(IFluidHandlerItem fluidHandlerItem, FluidState fluid, BucketPickup bucketPickup, Player player, Level level, BlockPos pos, BlockState state) {
+//        ItemStack filledBucket;
+//
+//        bucketPickup.pickupBlock(player, level, pos, state);
+//
+//        if (!fluid.isEmpty() && fluidHandlerItem.isFluidValid(0, new FluidStack(fluid.getType(), FluidType.BUCKET_VOLUME))) {
+//            fluidHandlerItem.fill(new FluidStack(fluid.getType(), FluidType.BUCKET_VOLUME), IFluidHandlerItem.FluidAction.EXECUTE);
+//
+//            filledBucket = fluidHandlerItem.getContainer().copy();
+//        } else {
+//            filledBucket = new ItemStack(this.family.powderSnowBucket().get());
+//        }
+//
+//        bucketPickup.getPickupSound(state).ifPresent(soundEvent -> player.playSound(soundEvent, 1.0F, 1.0F));
+//
+//        level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
+//        player.awardStat(Stats.ITEM_USED.get(this));
+//
+//        if (player instanceof ServerPlayer serverPlayer) {
+//            CriteriaTriggers.FILLED_BUCKET.trigger(serverPlayer, filledBucket);
+//        }
+//
+//        return filledBucket;
+//    }
 
     @Override
     public BucketFamily getFamily() {

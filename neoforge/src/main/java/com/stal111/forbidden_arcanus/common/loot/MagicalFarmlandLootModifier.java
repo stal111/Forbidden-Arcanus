@@ -6,6 +6,7 @@ import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.util.ModTags;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
 import javax.annotation.Nonnull;
+import java.util.Optional;
 
 /**
  * @author stal111
@@ -28,7 +30,7 @@ public class MagicalFarmlandLootModifier extends LootModifier {
 
     public static final MapCodec<MagicalFarmlandLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, MagicalFarmlandLootModifier::new));
 
-    public MagicalFarmlandLootModifier(LootItemCondition[] conditions, int priority) {
+    public MagicalFarmlandLootModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
         super(conditions, priority);
     }
 
@@ -39,8 +41,8 @@ public class MagicalFarmlandLootModifier extends LootModifier {
             return generatedLoot;
         }
 
-        BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
-        Vec3 pos = context.getOptionalParameter(LootContextParams.ORIGIN);
+        BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+        Vec3 pos = context.getOptional(LootContextParams.ORIGIN);
 
         if (state == null || pos == null || !state.is(BlockTags.CROPS) || state.is(ModTags.Blocks.MAGICAL_FARMLAND_BLACKLISTED)) {
             return generatedLoot;

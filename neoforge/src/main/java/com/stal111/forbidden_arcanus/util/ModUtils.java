@@ -1,10 +1,8 @@
 package com.stal111.forbidden_arcanus.util;
 
-import com.google.common.collect.Maps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,8 +14,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class ModUtils {
 
     public static void addStrippable(Block block, Block strippedBlock) {
-        AxeItem.STRIPPABLES = Maps.newHashMap(AxeItem.STRIPPABLES);
-        AxeItem.STRIPPABLES.put(block, strippedBlock);
+        //TODO
+//        AxeItem.STRIPPABLES = Maps.newHashMap(AxeItem.STRIPPABLES);
+//        AxeItem.STRIPPABLES.put(block, strippedBlock);
     }
 
     //    public static Collection<Recipe<?>> getRecipesByOutput(ItemStack targetOutput, Collection<RecipeSerializer<?>> recipeSerializer) {

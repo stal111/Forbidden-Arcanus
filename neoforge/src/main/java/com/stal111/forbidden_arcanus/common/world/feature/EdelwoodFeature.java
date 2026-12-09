@@ -1,38 +1,49 @@
 package com.stal111.forbidden_arcanus.common.world.feature;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
-import com.stal111.forbidden_arcanus.common.world.feature.config.EdelwoodConfiguration;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
-public class EdelwoodFeature extends Feature<EdelwoodConfiguration> {
+public record EdelwoodFeature(
+        IntProvider height,
+        float branchChance,
+        int branchMinHeight
+) implements Feature {
 
-    public EdelwoodFeature(Codec<EdelwoodConfiguration> codec) {
-        super(codec);
+    public static final MapCodec<EdelwoodFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            IntProviders.POSITIVE_CODEC.fieldOf("height").forGetter(EdelwoodFeature::height),
+            Codec.floatRange(0.0F, 1.0F).fieldOf("branch_chance").forGetter(EdelwoodFeature::branchChance),
+            ExtraCodecs.POSITIVE_INT.fieldOf("branch_min_height").forGetter(EdelwoodFeature::branchMinHeight)
+    ).apply(instance, EdelwoodFeature::new));
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<EdelwoodConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
-        RandomSource random = context.random();
-        EdelwoodConfiguration config = context.config();
-        int minHeight = config.height().minInclusive();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos pos) {
+        int minHeight = this.height().minInclusive();
 
         if (level.isOutsideBuildHeight(pos) || pos.getY() + minHeight - 1 > level.getMaxY()) {
             return false;
         }
 
-        int targetHeight = config.height().sample(random);
+        int targetHeight = this.height().sample(random);
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
         int height = 0;
@@ -68,7 +79,7 @@ public class EdelwoodFeature extends Feature<EdelwoodConfiguration> {
         this.setBlock(level, mutable, carvedLog);
 
 
-        if (height >= config.branchMinHeight() && random.nextFloat() < config.branchChance()) {
+        if (height >= this.branchMinHeight() && random.nextFloat() < this.branchChance()) {
             BlockState branch = ModBlocks.EDELWOOD_BRANCH.get().defaultBlockState();
 
             Direction branchDir = facing.getClockWise();

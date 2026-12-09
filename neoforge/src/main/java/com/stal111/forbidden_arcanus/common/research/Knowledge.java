@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.RegistryFileCodec;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 
 import java.util.List;
 
@@ -19,5 +19,5 @@ public record Knowledge(DisplayInfo displayInfo, List<Holder<Knowledge>> parents
             Codec.lazyInitialized(() -> Knowledge.CODEC).listOf().fieldOf("requirements").forGetter(Knowledge::parents)
     ).apply(instance, Knowledge::new));
 
-    public static final Codec<Holder<Knowledge>> CODEC = RegistryFileCodec.create(FARegistries.KNOWLEDGE, DIRECT_CODEC);
+    public static final Codec<Holder<Knowledge>> CODEC = RegistryCodecs.holder(FARegistries.KNOWLEDGE, DIRECT_CODEC);
 }

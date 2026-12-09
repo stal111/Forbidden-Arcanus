@@ -8,8 +8,8 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceValue;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -59,7 +59,7 @@ public record PreventsDamage(List<Rule> rules) {
     public record Rule(HolderSet<DamageType> damageTypes, EquipmentSlotGroup slot, Optional<EntityPredicate> predicate) {
 
         public static final Codec<Rule> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                RegistryCodecs.homogeneousList(Registries.DAMAGE_TYPE).fieldOf("damage_types").forGetter(Rule::damageTypes),
+                RegistryCodecs.holderSet(Registries.DAMAGE_TYPE).fieldOf("damage_types").forGetter(Rule::damageTypes),
                 EquipmentSlotGroup.CODEC.fieldOf("slot").forGetter(Rule::slot),
                 EntityPredicate.CODEC.optionalFieldOf("predicate").forGetter(Rule::predicate)
         ).apply(instance, Rule::new));

@@ -1,8 +1,10 @@
 package com.stal111.forbidden_arcanus.common.world.feature;
 
 import com.mojang.serialization.Codec;
-import com.stal111.forbidden_arcanus.common.world.feature.config.MeteoriteConfiguration;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -10,45 +12,60 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.function.Predicate;
 
-public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
+public record MeteoriteFeature(
+        int radius,
+        Holder<BlockStateProvider> blockStateProvider,
+        int craterRadius,
+        float magmaChance,
+        float fireChance,
+        int magmaRadiusOffset,
+        float coreRoughness
+) implements Feature {
 
     private static final double CRATER_DEPTH_RATIO = 0.6;
 
-    public MeteoriteFeature(Codec<MeteoriteConfiguration> codec) {
-        super(codec);
+    public static final MapCodec<MeteoriteFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.intRange(1, 15).fieldOf("radius").forGetter(MeteoriteFeature::radius),
+            BlockStateProvider.CODEC.fieldOf("block_state_provider").forGetter(MeteoriteFeature::blockStateProvider),
+            Codec.intRange(0, 16).fieldOf("crater_radius").forGetter(MeteoriteFeature::craterRadius),
+            Codec.floatRange(0F, 1F).fieldOf("magma_chance").forGetter(MeteoriteFeature::magmaChance),
+            Codec.floatRange(0F, 1F).fieldOf("fire_chance").forGetter(MeteoriteFeature::fireChance),
+            Codec.intRange(0, 16).fieldOf("magma_radius_offset").forGetter(MeteoriteFeature::magmaRadiusOffset),
+            Codec.floatRange(0F, 1F).fieldOf("core_roughness").forGetter(MeteoriteFeature::coreRoughness)
+    ).apply(instance, MeteoriteFeature::new));
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<MeteoriteConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos rawOrigin = context.origin();
-        RandomSource random = context.random();
-        MeteoriteConfiguration config = context.config();
-
-        int craterRadius = config.craterRadius();
-        int groundY = level.getHeight(Heightmap.Types.OCEAN_FLOOR, rawOrigin.getX(), rawOrigin.getZ());
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos pos) {
+        int craterRadius = this.craterRadius();
+        int groundY = level.getHeight(Heightmap.Types.OCEAN_FLOOR, pos.getX(), pos.getZ());
 
         if (groundY <= level.getMinY() + craterRadius + 4) {
             return false;
         }
 
-        BlockPos origin = new BlockPos(rawOrigin.getX(), groundY, rawOrigin.getZ());
-        Predicate<BlockState> replaceable = Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE);
+        BlockPos origin = new BlockPos(pos.getX(), groundY, pos.getZ());
+        Predicate<BlockState> replaceable = state -> !state.is(BlockTags.FEATURES_CANNOT_REPLACE);
 
         int centerCraterDepth = 0;
         if (craterRadius > 0) {
             centerCraterDepth = Math.max(0, (int) (craterRadius * CRATER_DEPTH_RATIO) + random.nextInt(3) - 1);
-            this.carveCrater(level, origin, random, config, replaceable);
+            this.carveCrater(level, origin, random, replaceable);
         }
 
         int meteorYOffset = Mth.ceil(centerCraterDepth * 0.5);
-        this.placeMeteoriteCore(level, origin.getX(), origin.getY() - meteorYOffset, origin.getZ(), random, config, replaceable);
+        this.placeMeteoriteCore(level, origin.getX(), origin.getY() - meteorYOffset, origin.getZ(), random, replaceable);
 
         return true;
     }
@@ -57,12 +74,11 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
             WorldGenLevel level,
             BlockPos origin,
             RandomSource random,
-            MeteoriteConfiguration config,
             Predicate<BlockState> replaceable
     ) {
-        int craterRadius = config.craterRadius();
+        int craterRadius = this.craterRadius();
         int craterRadiusSq = craterRadius * craterRadius;
-        int magmaRadius = config.radius() + config.magmaRadiusOffset();
+        int magmaRadius = this.radius() + this.magmaRadiusOffset();
         int craterCenter = origin.getY();
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
@@ -115,7 +131,7 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
                     }
                 }
 
-                this.decorateCraterFloor(level, mutable, x, bottomY, z, distFromCenter, magmaRadius, isUnderwater, random, config, replaceable);
+                this.decorateCraterFloor(level, mutable, x, bottomY, z, distFromCenter, magmaRadius, isUnderwater, random, replaceable);
             }
         }
     }
@@ -130,7 +146,6 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
             int magmaRadius,
             boolean isUnderwater,
             RandomSource random,
-            MeteoriteConfiguration config,
             Predicate<BlockState> replaceable
     ) {
         mutable.set(x, bottomY - 1, z);
@@ -146,11 +161,11 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
             if (normalizedMagmaDist <= 1.0) {
                 double probability = 1.0 - (normalizedMagmaDist * normalizedMagmaDist);
 
-                if (random.nextFloat() < probability * config.magmaChance()) {
+                if (random.nextFloat() < probability * this.magmaChance()) {
                     this.safeSetBlock(level, mutable, Blocks.MAGMA_BLOCK.defaultBlockState(), replaceable);
 
                     mutable.set(x, bottomY, z);
-                    if (!isUnderwater && level.getBlockState(mutable).isAir() && random.nextFloat() < config.fireChance()) {
+                    if (!isUnderwater && level.getBlockState(mutable).isAir() && random.nextFloat() < this.fireChance()) {
                         this.safeSetBlock(level, mutable, Blocks.FIRE.defaultBlockState(), replaceable);
                     }
                 }
@@ -164,10 +179,9 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
             int centerY,
             int centerZ,
             RandomSource random,
-            MeteoriteConfiguration config,
             Predicate<BlockState> replaceable
     ) {
-        int radius = config.radius();
+        int radius = this.radius();
         int radiusSq = radius * radius;
         int innerRadius = Math.max(0, radius - 1);
         int innerRadiusSq = innerRadius * innerRadius;
@@ -193,12 +207,12 @@ public class MeteoriteFeature extends Feature<MeteoriteConfiguration> {
                         continue;
                     }
 
-                    if (random.nextFloat() < config.coreRoughness() && weightedDistSq > innerRadiusSq) {
+                    if (random.nextFloat() < this.coreRoughness() && weightedDistSq > innerRadiusSq) {
                         continue;
                     }
 
                     mutable.set(centerX + dx, y, centerZ + dz);
-                    this.safeSetBlock(level, mutable, config.blockStateProvider().getState(level, random, mutable), replaceable);
+                    this.safeSetBlock(level, mutable, this.blockStateProvider().value().getState(level, random, mutable), replaceable);
                 }
             }
         }
