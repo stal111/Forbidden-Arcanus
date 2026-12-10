@@ -91,13 +91,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, ClibanoMeltingRecipe> quickCheck = RecipeManager.createCheck(RECIPE_TYPE);
 
-    private final FuelItemHandler fuelInventory = new FuelItemHandler(stack -> {
-        if (this.level instanceof ServerLevel serverLevel) {
-            return getBurnDuration(stack, serverLevel) > 0;
-        } else {
-            return false;
-        }
-    }, _ -> this.setChanged());
+    private final FuelItemHandler fuelInventory = new FuelItemHandler(_ -> this.setChanged());
     private final ItemStacksResourceHandler inputInventory = new ItemStacksResourceHandler(2) {
         @Override
         protected void onContentsChanged(int index, ItemStack previousContents) {
@@ -217,12 +211,14 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             blockEntity.litTimeRemaining = blockEntity.getBurnDuration(fuel, level);
             blockEntity.litTotalTime = blockEntity.litTimeRemaining;
 
-            ItemStackTemplate remainder = fuel.getCraftingRemainder();
+            if (blockEntity.isLit()) {
+                ItemStackTemplate remainder = fuel.getCraftingRemainder();
 
-            if (remainder != null) {
-                blockEntity.fuelInventory.setStack(remainder.create());
-            } else {
-                fuel.shrink(1);
+                if (remainder != null) {
+                    blockEntity.fuelInventory.setStack(remainder.create());
+                } else {
+                    fuel.shrink(1);
+                }
             }
         }
 

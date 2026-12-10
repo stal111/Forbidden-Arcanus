@@ -15,6 +15,7 @@ import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorages;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.other.ModMenuTypes;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -39,11 +40,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public ClibanoMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buffer) {
-        this(containerId, playerInventory, new FuelItemHandler(stack -> {
-            //TODO
-//            ClibanoMainBlockEntity.getBurnDuration(stack, playerInventory.player.level()) > 0
-            return false;
-        }, stack -> {}), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
+        this(containerId, playerInventory, new FuelItemHandler(), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
     }
 
     public ClibanoMenu(int containerId, Inventory playerInventory, FuelItemHandler fuelHandler, ItemStacksResourceHandler inputInventory, ItemStacksResourceHandler essenceInputInventory, ResultSlotItemHandler resultInventory, ContainerData data, ContainerLevelAccess levelAccess, MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
@@ -121,9 +118,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     private boolean isFuel(ItemStack itemStack) {
-        //TODO
-        return false;
-//        return this.levelAccess.evaluate((level, _) -> ClibanoMainBlockEntity.getBurnDuration(itemStack, level) > 0, false);
+        return itemStack.has(DataComponents.COOKING_FUEL);
     }
 
     private boolean isEctoplasm(ItemStack itemStack) {
