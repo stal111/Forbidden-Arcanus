@@ -26,6 +26,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.SlotProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -46,6 +48,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.loot.NeoForgeLootContextParams;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -57,7 +63,7 @@ import java.util.Optional;
  * @author stal111
  * @since 2022-05-22
  */
-public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider, SingleEssenceAccess {
+public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider, SingleEssenceAccess, SlotProvider {
 
     public static final int RESULT_TIME = 20;
 
@@ -362,14 +368,33 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.setChanged();
     }
 
-    //TODO: implement BaseContainerBlockEntity?
+    @Override
+    public @Nullable SlotAccess getSlot(int slot) {
+        return switch (slot) {
+            case 0 -> SlotAccess.of(this.smeltingLogic.getFuelInventory()::getStack, this.smeltingLogic.getFuelInventory()::setStack);
+            case 1 -> this.slotAccessFor(this.smeltingLogic.getInputInventory(), 0);
+            case 2 -> this.slotAccessFor(this.smeltingLogic.getInputInventory(), 1);
+            case 3 -> this.slotAccessFor(this.essenceInputInventory, 0);
+            case 4 -> SlotAccess.of(this.resultInventory::getStack, this.resultInventory::setStack);
+            default -> null;
+        };
+    }
+
+    private SlotAccess slotAccessFor(ItemStacksResourceHandler handler, int index) {
+        return SlotAccess.of(
+                () -> ItemUtil.getStack(handler, index),
+                stack -> handler.set(index, ItemResource.of(stack), stack.getCount())
+        );
+    }
+
     protected LootContext getLootContext(ServerLevel level, ItemStack queriedStack) {
         return new LootContext.Builder(
                 new LootParams.Builder(level)
                         .withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
                         .withParameter(LootContextParams.BLOCK_ENTITY, this)
                         .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.getBlockPos()))
-                        .withOptionalParameter(net.neoforged.neoforge.common.loot.NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
+                        .withParameter(LootContextParams.CONTAINER, this)
+                        .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
                         .create(LootContextParamSets.CONTAINER_PROCESS)
         )
                 .create(Optional.empty());
