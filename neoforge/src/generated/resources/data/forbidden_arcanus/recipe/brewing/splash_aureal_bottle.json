@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "forbidden_arcanus:aureal_bottle"
+  },
+  "output": {
+    "id": "forbidden_arcanus:splash_aureal_bottle"
+  },
+  "reagent": {
+    "item": "#c:gunpowders"
+  }
+}

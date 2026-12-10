@@ -73,6 +73,7 @@ class ProviderCollector : DataCollector() {
         addRecipeProvider(::SpecialRecipesProvider)
         addRecipeProvider(::ClibanoRecipeProvider)
         addRecipeProvider(::EssenceTransformRecipeProvider)
+        addRecipeProvider(::BrewingRecipeProvider)
 
         addRegistryProvider(FARegistries.ENHANCER_DEFINITION, ModEnhancerDefinitions)
         addRegistryProvider(FARegistries.MAGIC_CIRCLE, ModMagicCircles)

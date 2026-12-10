@@ -1,4 +1,4 @@
-// 26.3	2026-12-10T12:56:35.642444	Registries for Reloadable (forbidden_arcanus[0]): [forbidden_arcanus]
+// 26.3	2026-12-10T13:30:24.464103	Registries for Reloadable (forbidden_arcanus[0]): [forbidden_arcanus]
 7720bb8c698623213c52588c26b823df5cb35a50 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_crystal_from_arcane_crystal_block.json
 a7c959fcaf9385ad6cab25f846a82b027003fe17 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_edelwood_planks.json
 dc7e857513b35a92c9a029d39ce2eedd71d07a78 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_polished_darkstone_pillar.json
@@ -353,6 +353,7 @@ b11c6c6eed51104549df075578c7d2177de0f06c data/forbidden_arcanus/recipe/blacksmit
 92cc029314effa90e35f748e51079df15ceb4245 data/forbidden_arcanus/recipe/blasting/rune_from_blasting.json
 fb031de33992a5ba245b23f56681a8a07d0719f3 data/forbidden_arcanus/recipe/blue_quantum_catcher.json
 005fd4d88f16dc66c9a20d97308ae8b184a5ef81 data/forbidden_arcanus/recipe/boom_arrow.json
+8568e9146ee5045d8bd10eef35c663f72009a89b data/forbidden_arcanus/recipe/brewing/splash_aureal_bottle.json
 d1ac88978eec694509762af8a8700c8a32a18e71 data/forbidden_arcanus/recipe/brown_quantum_catcher.json
 5ccffce893613a90e4656dceb8b1a57a4e5ce2d7 data/forbidden_arcanus/recipe/chiseled_arcane_polished_darkstone.json
 eb08afb738033254bb2a5f2db68a7fe87197cc1b data/forbidden_arcanus/recipe/chiseled_polished_darkstone.json
