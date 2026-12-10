@@ -28,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -181,7 +182,14 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+
         if (this.level != null) {
+            Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), this.fuelInventory.getStack());
+            Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), this.resultInventory.getStack());
+            Containers.dropContents(this.level, pos, this.inputInventory.copyToList());
+            Containers.dropContents(this.level, pos, this.essenceInputInventory.copyToList());
+
             ClibanoMainPartBlock.dismantle(this.level, pos);
         }
     }
@@ -189,15 +197,18 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, ClibanoMainBlockEntity blockEntity) {
         ClibanoFireType nextFireType = blockEntity.fireType;
         boolean wasLit = blockEntity.isLit();
+        boolean changed = false;
 
         blockEntity.essenceInputInventory.tick(blockEntity);
 
         if (blockEntity.isLit()) {
             blockEntity.litTimeRemaining--;
+            changed = true;
         }
 
         if (blockEntity.ectoplasmTimeRemaining > 0) {
             blockEntity.ectoplasmTimeRemaining--;
+            changed = true;
 
             if (blockEntity.ectoplasmTimeRemaining == 0) {
                 nextFireType = ClibanoFireType.FIRE;
@@ -212,6 +223,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             blockEntity.litTotalTime = blockEntity.litTimeRemaining;
 
             if (blockEntity.isLit()) {
+                changed = true;
                 ItemStackTemplate remainder = fuel.getCraftingRemainder();
 
                 if (remainder != null) {
@@ -226,6 +238,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             if (blockEntity.ectoplasmTimeRemaining == 0 && !blockEntity.essenceStorage.isEmpty() && canSmelt) {
                 blockEntity.ectoplasmTimeRemaining = ECTOPLASM_DURATION;
                 nextFireType = ClibanoFireType.SOUL_FIRE;
+                changed = true;
 
                 blockEntity.addEssence(EssenceType.ECTOPLASM, -1);
             }
@@ -233,6 +246,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             for (int i = 0; i < blockEntity.cookingTimes.length; i++) {
                 if (blockEntity.cookingTotalTimes[i] != 0 && blockEntity.cookingTimes[i] < blockEntity.cookingTotalTimes[i]) {
                     blockEntity.cookingTimes[i]++;
+                    changed = true;
 
                     if (blockEntity.cookingTimes[i] >= blockEntity.cookingTotalTimes[i]) {
                         blockEntity.finishRecipe(i);
@@ -243,17 +257,27 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             for (int i = 0; i < blockEntity.cookingTimes.length; i++) {
                 if (blockEntity.cookingTimes[i] != 0) {
                     blockEntity.cookingTimes[i] = Mth.clamp(blockEntity.cookingTimes[i] - 2, 0, blockEntity.cookingTotalTimes[i]);
+                    changed = true;
                 }
             }
         }
 
+        int previousResultProgress = blockEntity.resultProgress;
         blockEntity.selectedSlotState.getSelected().ifPresent(either -> {
             either.ifLeft(type -> blockEntity.tryCreateResult(level, type));
             either.ifRight(resourceKey -> blockEntity.tryCreateAlloy(level, resourceKey));
         });
+        if (blockEntity.resultProgress != previousResultProgress) {
+            changed = true;
+        }
 
         if (wasLit != blockEntity.isLit() || nextFireType != blockEntity.fireType) {
             blockEntity.changeFireType(level, nextFireType);
+            changed = true;
+        }
+
+        if (changed) {
+            blockEntity.setChanged();
         }
     }
 
@@ -432,6 +456,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private void insertMaterial(ServerLevel level, MoltenMaterial material) {
         this.storedMaterials.insert(material);
+        this.setChanged();
 
         for (int i = 0; i < this.cookingTotalTimes.length; i++) {
             this.updateRecipe(level, i, false);
@@ -461,6 +486,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
         output.putInt("ectoplasm_time_remaining", this.ectoplasmTimeRemaining);
         output.putInt("result_progress", this.resultProgress);
+        output.putInt("result_duration", this.resultDuration);
 
         output.store("fire_type", ClibanoFireType.CODEC, this.fireType);
         output.store("front_direction", Direction.CODEC, this.frontDirection);
@@ -487,6 +513,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
         this.ectoplasmTimeRemaining = input.getIntOr("ectoplasm_time_remaining", 0);
         this.resultProgress = input.getIntOr("result_progress", 0);
+        this.resultDuration = input.getIntOr("result_duration", 0);
 
         input.read("fire_type", ClibanoFireType.CODEC).ifPresent(fireType -> this.fireType = fireType);
         input.read("front_direction", Direction.CODEC).ifPresent(direction -> this.frontDirection = direction);

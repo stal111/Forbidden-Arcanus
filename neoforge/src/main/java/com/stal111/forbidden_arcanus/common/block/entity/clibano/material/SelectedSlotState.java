@@ -37,7 +37,11 @@ public class SelectedSlotState implements ValueIOSerializable {
     }
 
     public void toggleSlot(@Nullable Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> type) {
-        this.activeType = type != null && type.equals(this.activeType) ? null : type;
+        this.setSelected(type != null && type.equals(this.activeType) ? null : type);
+    }
+
+    public void setSelected(@Nullable Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> type) {
+        this.activeType = type;
 
         this.onChanged.run();
     }

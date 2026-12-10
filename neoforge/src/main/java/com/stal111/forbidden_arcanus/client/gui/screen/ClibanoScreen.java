@@ -73,8 +73,7 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
 
-        int y = (this.height - this.imageHeight) / 2;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, this.leftPos, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         // Lit Progress
         float litProgress = this.menu.getLitProgress();
@@ -94,21 +93,21 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         int[] smeltProgress = new int[totalSmeltTimes.length];
 
         for (int i = 0; i < smeltProgress.length; i++) {
-            smeltProgress[i] = Math.round((float) smeltTimes[i] / (float) totalSmeltTimes[i] * 34.0F);
+            smeltProgress[i] = totalSmeltTimes[i] > 0 ? Math.round((float) smeltTimes[i] / (float) totalSmeltTimes[i] * 34.0F) : 0;
         }
 
         // Smelt Progress 1
         if (smeltProgress[0] > 0) {
-            int height = smeltProgress[0];
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - (height + 1), this.leftPos + 49, this.topPos + 19, 8, height + 1);
+            int height = Math.min(smeltProgress[0] + 1, 34);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + 49, this.topPos + 19, 8, height);
         }
 
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + 49, this.topPos + 18, 8, 3);
 
         // Smelt Progress 2
         if (smeltProgress[1] > 0) {
-            int height = smeltProgress[1];
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - (height + 1), this.leftPos + 119, this.topPos + 19, 8, height + 1);
+            int height = Math.min(smeltProgress[1] + 1, 34);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + 119, this.topPos + 19, 8, height);
         }
 
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + 119, this.topPos + 18, 8, 3);
@@ -156,6 +155,13 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         }
 
         return super.mouseDragged(mouseButtonEvent, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent mouseButtonEvent) {
+        this.materialList.mouseReleased(mouseButtonEvent);
+
+        return super.mouseReleased(mouseButtonEvent);
     }
 
     public MaterialListComponent getMaterialList() {

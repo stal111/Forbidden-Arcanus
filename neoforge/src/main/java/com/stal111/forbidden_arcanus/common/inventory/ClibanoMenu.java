@@ -96,10 +96,16 @@ public class ClibanoMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(stack, 3, 4, false)) {
                 return ItemStack.EMPTY;
             }
+        } else if (index >= 5 && index < 32) {
+            if (!this.moveItemStackTo(stack, 32, 41, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (index >= 32 && index < 41 && !this.moveItemStackTo(stack, 5, 32, false)) {
+            return ItemStack.EMPTY;
         }
 
         if (stack.isEmpty()) {
-            slot.set(ItemStack.EMPTY);
+            slot.setByPlayer(ItemStack.EMPTY);
         } else {
             slot.setChanged();
         }

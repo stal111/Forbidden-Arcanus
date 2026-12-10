@@ -198,6 +198,15 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (this.scrolling) {
+            this.scrolling = false;
+            return true;
+        }
+        return GuiEventListener.super.mouseReleased(event);
+    }
+
+    @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (!this.isMouseOverScrollArea(mouseX, mouseY) && !this.isMouseOverScrollbar(mouseX, mouseY)) {
             return GuiEventListener.super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

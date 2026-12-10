@@ -26,7 +26,7 @@ public record ToggleSlotPayload(SelectedSlotState state) implements CustomPacket
     public void handle(IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player().containerMenu instanceof ClibanoMenu menu) {
-                menu.getSelectedMaterialState().toggleSlot(this.state.getSelected().orElse(null));
+                menu.getSelectedMaterialState().setSelected(this.state.getSelected().orElse(null));
             }
         });
     }
