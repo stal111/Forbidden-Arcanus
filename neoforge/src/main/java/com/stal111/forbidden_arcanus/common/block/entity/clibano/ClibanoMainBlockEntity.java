@@ -5,6 +5,7 @@ import com.stal111.forbidden_arcanus.common.block.clibano.ClibanoMainPartBlock;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType;
+import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedOutput;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.FuelItemHandler;
@@ -255,9 +256,11 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         }
 
         int previousResultProgress = blockEntity.resultProgress;
-        blockEntity.selectedSlotState.getSelected().ifPresent(either -> {
-            either.ifLeft(type -> blockEntity.tryCreateResult(level, type));
-            either.ifRight(resourceKey -> blockEntity.tryCreateAlloy(level, resourceKey));
+        blockEntity.selectedSlotState.getSelected().ifPresent(selection -> {
+            switch (selection) {
+                case SelectedOutput.Material(var type) -> blockEntity.tryCreateResult(level, type);
+                case SelectedOutput.Alloy(var recipeKey) -> blockEntity.tryCreateAlloy(level, recipeKey);
+            }
         });
         if (blockEntity.resultProgress != previousResultProgress) {
             changed = true;

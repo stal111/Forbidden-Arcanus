@@ -1,14 +1,8 @@
 package com.stal111.forbidden_arcanus.common.block.entity.clibano.material;
 
-import com.mojang.datafixers.util.Either;
-import com.mojang.serialization.Codec;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
@@ -18,45 +12,46 @@ import java.util.Optional;
 
 public class SelectedSlotState implements ValueIOSerializable {
 
-    private static final Codec<Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>>> EITHER_CODEC = Codec.either(MoltenMaterialType.CODEC, ResourceKey.codec(Registries.RECIPE));
-
-    public static final StreamCodec<RegistryFriendlyByteBuf, SelectedSlotState> STREAM_CODEC = ByteBufCodecs.either(
-            MoltenMaterialType.STREAM_CODEC,
-            ResourceKey.streamCodec(Registries.RECIPE)
-    ).apply(ByteBufCodecs::optional).map(either -> {
-        SelectedSlotState state = new SelectedSlotState(() -> {});
-        state.toggleSlot(either.orElse(null));
-        return state;
-    }, SelectedSlotState::getSelected);
+    public static final StreamCodec<RegistryFriendlyByteBuf, SelectedSlotState> STREAM_CODEC = SelectedOutput.STREAM_CODEC
+            .apply(ByteBufCodecs::optional)
+            .map(selected -> {
+                SelectedSlotState state = new SelectedSlotState(() -> {});
+                state.setSelected(selected.orElse(null));
+                return state;
+            }, SelectedSlotState::getSelected);
 
     private final Runnable onChanged;
-    public @Nullable Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> activeType = null;
+    private @Nullable SelectedOutput selected;
 
     public SelectedSlotState(Runnable onChanged) {
         this.onChanged = onChanged;
     }
 
-    public void toggleSlot(@Nullable Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> type) {
-        this.setSelected(type != null && type.equals(this.activeType) ? null : type);
+    public void toggleSlot(@Nullable SelectedOutput output) {
+        this.setSelected(output != null && output.equals(this.selected) ? null : output);
     }
 
-    public void setSelected(@Nullable Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> type) {
-        this.activeType = type;
+    public void setSelected(@Nullable SelectedOutput output) {
+        this.selected = output;
 
         this.onChanged.run();
     }
 
-    public Optional<Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>>> getSelected() {
-        return Optional.ofNullable(this.activeType);
+    public boolean isSelected(SelectedOutput output) {
+        return output.equals(this.selected);
+    }
+
+    public Optional<SelectedOutput> getSelected() {
+        return Optional.ofNullable(this.selected);
     }
 
     @Override
     public void serialize(ValueOutput output) {
-        output.storeNullable("selected_slot", EITHER_CODEC, this.activeType);
+        output.storeNullable("selected_slot", SelectedOutput.CODEC, this.selected);
     }
 
     @Override
     public void deserialize(ValueInput input) {
-        this.activeType = input.read("selected_slot", EITHER_CODEC).orElse(null);
+        this.selected = input.read("selected_slot", SelectedOutput.CODEC).orElse(null);
     }
 }

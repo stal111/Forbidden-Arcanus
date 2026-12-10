@@ -1,8 +1,7 @@
 package com.stal111.forbidden_arcanus.client.gui.components.clibano;
 
-import com.mojang.datafixers.util.Either;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType;
+import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedOutput;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe;
 import net.minecraft.ChatFormatting;
@@ -10,13 +9,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
@@ -39,15 +35,8 @@ public class AlloySlot extends AbstractClibanoSlot {
     }
 
     @Override
-    protected Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> getSlotContent() {
-        return Either.right(this.recipeHolder.id());
-    }
-
-    @Override
-    protected boolean isSelected(Either<Holder<MoltenMaterialType>, ResourceKey<Recipe<?>>> either) {
-        return either.right()
-                .map(resourceKey -> resourceKey.equals(this.recipeHolder.id()))
-                .orElse(false);
+    protected SelectedOutput getSlotContent() {
+        return new SelectedOutput.Alloy(this.recipeHolder.id());
     }
 
     @Override
