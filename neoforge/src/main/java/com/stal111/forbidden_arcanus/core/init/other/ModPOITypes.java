@@ -26,7 +26,6 @@ public class ModPOITypes {
     public static final RegistryHelper<PoiType> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(Registries.POINT_OF_INTEREST_TYPE);
 
     public static final RegistryEntry<PoiType, PoiType> HEPHAESTUS_FORGE = HELPER.register("hephaestus_forge", () -> new PoiType(getStates(ModBlocks.HEPHAESTUS_FORGE.get(), state -> state.getValue(ModBlockStateProperties.ACTIVATED)), 0, 1));
-    public static final RegistryEntry<PoiType, PoiType> CLIBANO_MAIN_PART = HELPER.register("clibano_main_part", () -> new PoiType(getStates(ModBlocks.CLIBANO_MAIN_PART.get()), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> AUREAL_UTREM_JAR = HELPER.register("aureal_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.AUREAL), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> ECTOPLASM_UTREM_JAR = HELPER.register("ectoplasm_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.ECTOPLASM), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> BLOOD_UTREM_JAR = HELPER.register("blood_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.BLOOD), 0, 1));

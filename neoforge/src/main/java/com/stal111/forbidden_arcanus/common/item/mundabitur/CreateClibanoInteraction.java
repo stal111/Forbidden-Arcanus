@@ -78,12 +78,6 @@ public class CreateClibanoInteraction extends TransformPatternInteraction {
 
         if (level instanceof ServerLevel serverLevel && serverLevel.getBlockEntity(centerPos) instanceof ClibanoMainBlockEntity blockEntity) {
             blockEntity.setFrontDirection(frontDirection);
-
-            for (Direction direction : Direction.values()) {
-                if (serverLevel.getBlockEntity(centerPos.relative(direction)) instanceof ClibanoFrameBlockEntity clibanoBlockEntity) {
-                    clibanoBlockEntity.setMainDirection(direction.getOpposite());
-                }
-            }
         }
     }
 

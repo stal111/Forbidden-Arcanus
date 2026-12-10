@@ -3,16 +3,12 @@ package com.stal111.forbidden_arcanus.common.block.clibano;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFrameBlockEntity;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
-import com.stal111.forbidden_arcanus.core.init.other.ModPOITypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -65,16 +61,12 @@ public abstract class AbstractClibanoFrameBlock extends Block implements EntityB
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult result) {
-        if (level instanceof ServerLevel serverLevel) {
-            serverLevel.getPoiManager().find(poiType -> poiType.value() == ModPOITypes.CLIBANO_MAIN_PART.get(), blockPos -> !level.getBlockState(blockPos).isAir(), pos, 2, PoiManager.Occupancy.ANY).ifPresent(blockPos -> {
-                BlockEntity blockEntity = level.getBlockEntity(blockPos);
-
-                if (blockEntity instanceof ClibanoMainBlockEntity clibanoMainBlockEntity) {
-                    player.openMenu(clibanoMainBlockEntity, buffer -> {
-                        MaterialStorage.STREAM_CODEC.encode(buffer, clibanoMainBlockEntity.getStoredMaterials());
-                        SelectedSlotState.STREAM_CODEC.encode(buffer, clibanoMainBlockEntity.getSelectedSlotState());
-                    });
-                }
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ClibanoFrameBlockEntity frameBlockEntity) {
+            frameBlockEntity.getMainBlockEntity().ifPresent(mainBlockEntity -> {
+                player.openMenu(mainBlockEntity, buffer -> {
+                    MaterialStorage.STREAM_CODEC.encode(buffer, mainBlockEntity.getStoredMaterials());
+                    SelectedSlotState.STREAM_CODEC.encode(buffer, mainBlockEntity.getSelectedSlotState());
+                });
             });
         }
 

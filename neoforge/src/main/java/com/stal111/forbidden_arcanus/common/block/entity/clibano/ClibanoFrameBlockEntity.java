@@ -4,13 +4,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 /**
  * Clibano Block Entity <br>
@@ -21,7 +22,6 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ClibanoFrameBlockEntity extends BlockEntity {
 
-    private @Nullable Direction mainDirection;
     private @Nullable FrameData frameData;
 
     public ClibanoFrameBlockEntity(BlockPos pos, BlockState state) {
@@ -35,6 +35,14 @@ public class ClibanoFrameBlockEntity extends BlockEntity {
         }
     }
 
+    public Optional<ClibanoMainBlockEntity> getMainBlockEntity() {
+        if (this.level != null && this.frameData != null && this.level.getBlockEntity(this.frameData.mainPos()) instanceof ClibanoMainBlockEntity mainBlockEntity) {
+            return Optional.of(mainBlockEntity);
+        }
+
+        return Optional.empty();
+    }
+
     public void setFrameData(@Nullable FrameData frameData) {
         this.frameData = frameData;
     }
@@ -43,16 +51,11 @@ public class ClibanoFrameBlockEntity extends BlockEntity {
         return this.frameData == null ? FrameData.EMPTY : this.frameData;
     }
 
-    public void setMainDirection(@Nullable Direction mainDirection) {
-        this.mainDirection = mainDirection;
-    }
-
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
 
         output.storeNullable("frame_data", FrameData.CODEC, this.frameData);
-        output.storeNullable("main_direction", Direction.CODEC, this.mainDirection);
     }
 
     @Override
@@ -60,7 +63,6 @@ public class ClibanoFrameBlockEntity extends BlockEntity {
         super.loadAdditional(input);
 
         input.read("frame_data", FrameData.CODEC).ifPresent(frameData -> this.frameData = frameData);
-        input.read("main_direction", Direction.CODEC).ifPresent(direction -> this.mainDirection = direction);
     }
 
     public record FrameData(BlockState replaceState, BlockPos mainPos) {
@@ -73,20 +75,4 @@ public class ClibanoFrameBlockEntity extends BlockEntity {
         ).apply(instance, FrameData::new));
 
     }
-
-    //TODO: Fix this
-//    @Override
-//    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-//        if (this.level == null || this.mainDirection == null || this.getBlockState().getBlock() != ModBlocks.CLIBANO_CENTER.get()) {
-//            return super.getCapability(cap, side);
-//        }
-//
-//        BlockEntity blockEntity = this.level.getBlockEntity(this.worldPosition.relative(this.mainDirection));
-//
-//        if (blockEntity == null) {
-//            return super.getCapability(cap, side);
-//        }
-//
-//        return blockEntity.getCapability(cap, side);
-//    }
 }
