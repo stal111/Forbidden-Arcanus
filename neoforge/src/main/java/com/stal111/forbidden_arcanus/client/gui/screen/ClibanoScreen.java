@@ -88,35 +88,25 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
             guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ECTOPLASM_PROGRESS_SPRITE, 18, 18, 0, 16 - height, this.leftPos + 79, this.topPos + 58 + 16 - height, 18, height);
         }
 
-        int[] totalSmeltTimes = this.menu.getCookingTotalTimes();
-        int[] smeltTimes = this.menu.getCookingTimes();
-        int[] smeltProgress = new int[totalSmeltTimes.length];
-
-        for (int i = 0; i < smeltProgress.length; i++) {
-            smeltProgress[i] = totalSmeltTimes[i] > 0 ? Math.round((float) smeltTimes[i] / (float) totalSmeltTimes[i] * 34.0F) : 0;
-        }
-
-        // Smelt Progress 1
-        if (smeltProgress[0] > 0) {
-            int height = Math.min(smeltProgress[0] + 1, 34);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + 49, this.topPos + 19, 8, height);
-        }
-
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + 49, this.topPos + 18, 8, 3);
-
-        // Smelt Progress 2
-        if (smeltProgress[1] > 0) {
-            int height = Math.min(smeltProgress[1] + 1, 34);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + 119, this.topPos + 19, 8, height);
-        }
-
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + 119, this.topPos + 18, 8, 3);
+        this.extractSmeltProgress(guiGraphics, this.menu.getCookingProgress(0), 49);
+        this.extractSmeltProgress(guiGraphics, this.menu.getCookingProgress(1), 119);
 
         // Result Progress
         float resultProgress = this.menu.getResultProgress();
 
         int height = Math.round(resultProgress * 13.0F);
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, RESULT_PROGRESS_SPRITE, 10, 13, 0, 0, this.leftPos + 121, this.topPos + 63, 10, height);
+    }
+
+    private void extractSmeltProgress(GuiGraphicsExtractor guiGraphics, float progress, int xOffset) {
+        int progressPixels = Math.round(progress * 34.0F);
+
+        if (progressPixels > 0) {
+            int height = Math.min(progressPixels + 1, 34);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + xOffset, this.topPos + 19, 8, height);
+        }
+
+        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + xOffset, this.topPos + 18, 8, 3);
     }
 
     @Override

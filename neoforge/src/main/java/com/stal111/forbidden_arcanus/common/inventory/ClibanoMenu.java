@@ -32,6 +32,15 @@ public class ClibanoMenu extends AbstractContainerMenu {
     public static final Identifier FUEL_SLOT_BACKGROUND = ForbiddenArcanus.identifier("slot/clibano/fuel");
     public static final Identifier ECTOPLASM_SLOT_BACKGROUND = ForbiddenArcanus.identifier("slot/clibano/ectoplasm");
 
+    private static final int FUEL_SLOT = 0;
+    private static final int INPUT_SLOT_START = 1;
+    private static final int INPUT_SLOT_END = 3;
+    private static final int ECTOPLASM_SLOT = 3;
+    private static final int RESULT_SLOT = 4;
+    private static final int INV_SLOT_START = 5;
+    private static final int HOTBAR_SLOT_START = 32;
+    private static final int INV_SLOT_END = 41;
+
     private final ContainerLevelAccess levelAccess;
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
@@ -76,31 +85,31 @@ public class ClibanoMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         result = stack.copy();
 
-        if (index <= 4) {
-            if (!this.moveItemStackTo(stack, 5, 41, true)) {
+        if (index <= RESULT_SLOT) {
+            if (!this.moveItemStackTo(stack, INV_SLOT_START, INV_SLOT_END, true)) {
                 return ItemStack.EMPTY;
             }
 
-            if (index == 4) {
+            if (index == RESULT_SLOT) {
                 slot.onQuickCraft(stack, result);
             }
         } else if (this.canSmelt(stack)) {
-            if (!this.moveItemStackTo(stack, 1, 3, false)) {
+            if (!this.moveItemStackTo(stack, INPUT_SLOT_START, INPUT_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (this.isFuel(stack)) {
-            if (!this.moveItemStackTo(stack, 0, 1, false)) {
+            if (!this.moveItemStackTo(stack, FUEL_SLOT, FUEL_SLOT + 1, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (this.isEctoplasm(stack)) {
-            if (!this.moveItemStackTo(stack, 3, 4, false)) {
+            if (!this.moveItemStackTo(stack, ECTOPLASM_SLOT, ECTOPLASM_SLOT + 1, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (index >= 5 && index < 32) {
-            if (!this.moveItemStackTo(stack, 32, 41, false)) {
+        } else if (index < HOTBAR_SLOT_START) {
+            if (!this.moveItemStackTo(stack, HOTBAR_SLOT_START, INV_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (index >= 32 && index < 41 && !this.moveItemStackTo(stack, 5, 32, false)) {
+        } else if (index < INV_SLOT_END && !this.moveItemStackTo(stack, INV_SLOT_START, HOTBAR_SLOT_START, false)) {
             return ItemStack.EMPTY;
         }
 
@@ -166,12 +175,15 @@ public class ClibanoMenu extends AbstractContainerMenu {
         return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_RESULT_PROGRESS) / resultDuration, 0.0F, 1.0F);
     }
 
-    public int[] getCookingTimes() {
-        return new int[]{this.data.get(ClibanoMainBlockEntity.DATA_COOKING_TIME_1), this.data.get(ClibanoMainBlockEntity.DATA_COOKING_TIME_2)};
-    }
+    public float getCookingProgress(int slot) {
+        int cookingTime = this.data.get(slot == 0 ? ClibanoMainBlockEntity.DATA_COOKING_TIME_1 : ClibanoMainBlockEntity.DATA_COOKING_TIME_2);
+        int totalTime = this.data.get(slot == 0 ? ClibanoMainBlockEntity.DATA_COOKING_TOTAL_TIME_1 : ClibanoMainBlockEntity.DATA_COOKING_TOTAL_TIME_2);
 
-    public int[] getCookingTotalTimes() {
-        return new int[]{this.data.get(ClibanoMainBlockEntity.DATA_COOKING_TOTAL_TIME_1), this.data.get(ClibanoMainBlockEntity.DATA_COOKING_TOTAL_TIME_2)};
+        if (totalTime <= 0) {
+            return 0.0F;
+        }
+
+        return Mth.clamp((float) cookingTime / totalTime, 0.0F, 1.0F);
     }
 
     public ClibanoFireType getFireType() {
