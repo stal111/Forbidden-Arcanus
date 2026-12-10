@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.block.*;
 
 import java.util.Optional;
@@ -116,13 +117,13 @@ public class ModBlocks {
     public static final BlockRegistryEntry<StairBlock> POLISHED_SOULLESS_SANDSTONE_STAIRS = HELPER.register("polished_soulless_sandstone_stairs", (properties) -> new StairBlock(POLISHED_SOULLESS_SANDSTONE.get().defaultBlockState(), properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SANDSTONE_STAIRS)).withItem();
     public static final BlockRegistryEntry<WallBlock> SOULLESS_SANDSTONE_WALL = HELPER.register("soulless_sandstone_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SANDSTONE_WALL)).withItem();
 
-    public static final BlockRegistryEntry<FungyssBlock> FUNGYSS = HELPER.register("fungyss", FungyssBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.WARPED_FUNGUS).sound(SoundType.GRASS)).withItem();
-    public static final BlockRegistryEntry<SaplingBlock> AURUM_SAPLING = HELPER.register("aurum_sapling", (properties) -> new SaplingBlock(FATreeGrower.AURUM, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_SAPLING)).withItem();
+    public static final BlockRegistryEntry<FungyssBlock> FUNGYSS = HELPER.register("fungyss", FungyssBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.WARPED_FUNGUS).sound(SoundType.GRASS)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final BlockRegistryEntry<SaplingBlock> AURUM_SAPLING = HELPER.register("aurum_sapling", (properties) -> new SaplingBlock(FATreeGrower.AURUM, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_SAPLING)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final BlockRegistryEntry<GrowingEdelwoodBlock> GROWING_EDELWOOD = HELPER.register("growing_edelwood", GrowingEdelwoodBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_SAPLING)).withItem();
     public static final BlockRegistryEntry<HugeMushroomBlock> FUNGYSS_BLOCK = HELPER.register("fungyss_block", HugeMushroomBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.2F).sound(SoundType.WOOD)).withItem();
 
-    public static final BlockRegistryEntry<TintedParticleLeavesBlock> AURUM_LEAVES = HELPER.register("aurum_leaves", properties -> new TintedParticleLeavesBlock(0.0F, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LEAVES)).withItem();
-    public static final BlockRegistryEntry<TintedParticleLeavesBlock> NUGGETY_AURUM_LEAVES = HELPER.register("nuggety_aurum_leaves", properties -> new TintedParticleLeavesBlock(0.0F, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LEAVES)).withItem();
+    public static final BlockRegistryEntry<TintedParticleLeavesBlock> AURUM_LEAVES = HELPER.register("aurum_leaves", properties -> new TintedParticleLeavesBlock(0.0F, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LEAVES)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final BlockRegistryEntry<TintedParticleLeavesBlock> NUGGETY_AURUM_LEAVES = HELPER.register("nuggety_aurum_leaves", properties -> new TintedParticleLeavesBlock(0.0F, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LEAVES)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
     public static final BlockRegistryEntry<RotatedPillarBlock> FUNGYSS_STEM = HELPER.register("fungyss_stem", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(2.0F).sound(SoundType.STEM)).withItem();
     public static final BlockRegistryEntry<MysterywoodLogBlock> AURUM_LOG = HELPER.register("aurum_log", MysterywoodLogBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LOG)).withItem();
@@ -192,7 +193,7 @@ public class ModBlocks {
 
     public static final BlockRegistryEntry<Block> BLACK_HOLE = HELPER.register("black_hole", BlackHoleBlock::new, () -> Block.Properties.ofLegacyCopy(Blocks.STONE).strength(2.0F, 8.0F).noOcclusion());
     public static final BlockRegistryEntry<ChainBlock> DEORUM_CHAIN = HELPER.register("deorum_chain", ChainBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_CHAIN)).withItem();
-    public static final BlockRegistryEntry<FlowerBlock> YELLOW_ORCHID = HELPER.register("yellow_orchid", (properties) -> new FlowerBlock(MobEffects.GLOWING, 10, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLUE_ORCHID)).withItem();
+    public static final BlockRegistryEntry<FlowerBlock> YELLOW_ORCHID = HELPER.register("yellow_orchid", (properties) -> new FlowerBlock(MobEffects.GLOWING, 10, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLUE_ORCHID)).withItem(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final BlockRegistryEntry<FarmlandBlock> MAGICAL_FARMLAND = HELPER.register("magical_farmland", properties -> new FarmlandBlock(Blocks.DIRT, properties), () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.FARMLAND).randomTicks()).withItem();
     public static final BlockRegistryEntry<WhirlwindBlock> WHIRLWIND = HELPER.register("whirlwind", WhirlwindBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SHORT_GRASS));
     public static final BlockRegistryEntry<UpwindBlock> UPWIND = HELPER.register("upwind", UpwindBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.SHORT_GRASS));
