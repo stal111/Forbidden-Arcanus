@@ -3,6 +3,7 @@ package com.stal111.forbidden_arcanus.common.inventory;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
+import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoSmeltingLogic;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
@@ -195,7 +196,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     public float getEctoplasmProgress() {
-        return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoMainBlockEntity.ECTOPLASM_DURATION, 0.0F, 1.0F);
+        return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.ECTOPLASM_DURATION, 0.0F, 1.0F);
     }
 
     public float getResultProgress() {

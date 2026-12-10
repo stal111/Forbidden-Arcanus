@@ -8,7 +8,6 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.Molten
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedOutput;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
-import com.stal111.forbidden_arcanus.common.block.entity.transfer.FuelItemHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.ResultSlotItemHandler;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorage;
@@ -47,12 +46,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemUtil;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -64,7 +59,6 @@ import java.util.Optional;
  */
 public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider, SingleEssenceAccess {
 
-    public static final int ECTOPLASM_DURATION = 150;
     public static final int RESULT_TIME = 20;
 
     public static final int DATA_LIT_TIME_REMAINING = 0;
@@ -83,13 +77,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private static final Component NAME = Component.translatable("container.forbidden_arcanus.clibano");
 
-    private final FuelItemHandler fuelInventory = new FuelItemHandler(_ -> this.setChanged());
-    private final ItemStacksResourceHandler inputInventory = new ItemStacksResourceHandler(2) {
-        @Override
-        protected void onContentsChanged(int index, ItemStack previousContents) {
-            ClibanoMainBlockEntity.this.onInputChange(index, previousContents);
-        }
-    };
+    private final ClibanoSmeltingLogic smeltingLogic = new ClibanoSmeltingLogic(this::getLevel, this::getStoredMaterials, this::setChanged);
     private final EssenceInputResourceHandler essenceInputInventory = new EssenceInputResourceHandler(EssenceType.ECTOPLASM);
     private final ResultSlotItemHandler resultInventory = new ResultSlotItemHandler(_ -> this.setChanged());
 
@@ -100,16 +88,8 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.setChanged();
     });
 
-    private int litTimeRemaining;
-    private int litTotalTime;
-
-    private List<MeltingSlot> meltingSlots = List.of(new MeltingSlot(), new MeltingSlot());
-
-    private int ectoplasmTimeRemaining = 0;
     private int resultProgress = 0;
     private int resultDuration = 0;
-
-    private ClibanoFireType fireType = ClibanoFireType.FIRE;
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -117,17 +97,17 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             ClibanoMainBlockEntity blockEntity = ClibanoMainBlockEntity.this;
 
             return switch (index) {
-                case DATA_LIT_TIME_REMAINING -> blockEntity.litTimeRemaining;
-                case DATA_LIT_TOTAL_TIME -> blockEntity.litTotalTime;
-                case DATA_COOKING_TIME_1 -> blockEntity.meltingSlots.get(0).getCookingTime();
-                case DATA_COOKING_TIME_2 -> blockEntity.meltingSlots.get(1).getCookingTime();
-                case DATA_COOKING_TOTAL_TIME_1 -> blockEntity.meltingSlots.get(0).getTotalTime();
-                case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.meltingSlots.get(1).getTotalTime();
+                case DATA_LIT_TIME_REMAINING -> blockEntity.smeltingLogic.getLitTimeRemaining();
+                case DATA_LIT_TOTAL_TIME -> blockEntity.smeltingLogic.getLitTotalTime();
+                case DATA_COOKING_TIME_1 -> blockEntity.smeltingLogic.getMeltingSlot(0).getCookingTime();
+                case DATA_COOKING_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).getCookingTime();
+                case DATA_COOKING_TOTAL_TIME_1 -> blockEntity.smeltingLogic.getMeltingSlot(0).getTotalTime();
+                case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).getTotalTime();
                 case DATA_ECTOPLASM_AMOUNT -> blockEntity.getEssenceAmount(EssenceType.ECTOPLASM);
-                case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.ectoplasmTimeRemaining;
+                case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.smeltingLogic.getEctoplasmTimeRemaining();
                 case DATA_RESULT_PROGRESS -> blockEntity.resultProgress;
                 case DATA_RESULT_DURATION -> blockEntity.resultDuration;
-                case DATA_FIRE_TYPE -> blockEntity.fireType.ordinal();
+                case DATA_FIRE_TYPE -> blockEntity.smeltingLogic.getFireType().ordinal();
                 default -> 0;
             };
         }
@@ -137,17 +117,17 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             ClibanoMainBlockEntity blockEntity = ClibanoMainBlockEntity.this;
 
             switch (index) {
-                case DATA_LIT_TIME_REMAINING -> blockEntity.litTimeRemaining = value;
-                case DATA_LIT_TOTAL_TIME -> blockEntity.litTotalTime = value;
-                case DATA_COOKING_TIME_1 -> blockEntity.meltingSlots.get(0).setCookingTime(value);
-                case DATA_COOKING_TIME_2 -> blockEntity.meltingSlots.get(1).setCookingTime(value);
-                case DATA_COOKING_TOTAL_TIME_1 -> blockEntity.meltingSlots.get(0).setTotalTime(value);
-                case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.meltingSlots.get(1).setTotalTime(value);
+                case DATA_LIT_TIME_REMAINING -> blockEntity.smeltingLogic.setLitTimeRemaining(value);
+                case DATA_LIT_TOTAL_TIME -> blockEntity.smeltingLogic.setLitTotalTime(value);
+                case DATA_COOKING_TIME_1 -> blockEntity.smeltingLogic.getMeltingSlot(0).setCookingTime(value);
+                case DATA_COOKING_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).setCookingTime(value);
+                case DATA_COOKING_TOTAL_TIME_1 -> blockEntity.smeltingLogic.getMeltingSlot(0).setTotalTime(value);
+                case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).setTotalTime(value);
                 case DATA_ECTOPLASM_AMOUNT -> blockEntity.setEssenceAmount(EssenceType.ECTOPLASM, value);
-                case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.ectoplasmTimeRemaining = value;
+                case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.smeltingLogic.setEctoplasmTimeRemaining(value);
                 case DATA_RESULT_PROGRESS -> blockEntity.resultProgress = value;
                 case DATA_RESULT_DURATION -> blockEntity.resultDuration = value;
-                case DATA_FIRE_TYPE -> blockEntity.fireType = ClibanoFireType.values()[value];
+                case DATA_FIRE_TYPE -> blockEntity.smeltingLogic.setFireType(ClibanoFireType.values()[value]);
             }
         }
 
@@ -168,9 +148,8 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         super.preRemoveSideEffects(pos, state);
 
         if (this.level != null) {
-            Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), this.fuelInventory.getStack());
+            this.smeltingLogic.dropContents(this.level, pos);
             Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), this.resultInventory.getStack());
-            Containers.dropContents(this.level, pos, this.inputInventory.copyToList());
             Containers.dropContents(this.level, pos, this.essenceInputInventory.copyToList());
 
             ClibanoMainPartBlock.dismantle(this.level, pos);
@@ -178,72 +157,16 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, ClibanoMainBlockEntity blockEntity) {
-        ClibanoFireType nextFireType = blockEntity.fireType;
-        boolean wasLit = blockEntity.isLit();
-        boolean changed = false;
-
         blockEntity.essenceInputInventory.tick(blockEntity);
 
-        if (blockEntity.isLit()) {
-            blockEntity.litTimeRemaining--;
-            changed = true;
-        }
-
-        if (blockEntity.ectoplasmTimeRemaining > 0) {
-            blockEntity.ectoplasmTimeRemaining--;
-            changed = true;
-
-            if (blockEntity.ectoplasmTimeRemaining == 0) {
-                nextFireType = ClibanoFireType.FIRE;
-            }
-        }
-
-        ItemStack fuel = blockEntity.fuelInventory.getStack();
-        boolean canSmelt = blockEntity.meltingSlots.stream().anyMatch(MeltingSlot::canSmelt);
-
-        if (!blockEntity.isLit() && !fuel.isEmpty() && canSmelt) {
-            blockEntity.litTimeRemaining = blockEntity.getBurnDuration(fuel, level);
-            blockEntity.litTotalTime = blockEntity.litTimeRemaining;
-
-            if (blockEntity.isLit()) {
-                changed = true;
-                ItemStackTemplate remainder = fuel.getCraftingRemainder();
-
-                if (remainder != null) {
-                    blockEntity.fuelInventory.setStack(remainder.create());
-                } else {
-                    fuel.shrink(1);
-                }
-            }
-        }
-
-        if (blockEntity.isLit()) {
-            if (blockEntity.ectoplasmTimeRemaining == 0 && !blockEntity.essenceStorage.isEmpty() && canSmelt) {
-                blockEntity.ectoplasmTimeRemaining = ECTOPLASM_DURATION;
-                nextFireType = ClibanoFireType.SOUL_FIRE;
-                changed = true;
-
-                blockEntity.addEssence(EssenceType.ECTOPLASM, -1);
-            }
-
-            for (int i = 0; i < blockEntity.meltingSlots.size(); i++) {
-                MeltingSlot slot = blockEntity.meltingSlots.get(i);
-
-                if (slot.advance()) {
-                    changed = true;
-
-                    if (slot.isComplete()) {
-                        blockEntity.finishRecipe(i);
-                    }
-                }
-            }
-        } else {
-            for (MeltingSlot slot : blockEntity.meltingSlots) {
-                if (slot.coolDown()) {
-                    changed = true;
-                }
-            }
-        }
+        ClibanoSmeltingLogic.TickResult smeltingResult = blockEntity.smeltingLogic.tick(
+                level,
+                blockEntity.storedMaterials,
+                blockEntity,
+                fuel -> blockEntity.getBurnDuration(fuel, level),
+                material -> blockEntity.insertMaterial(level, material)
+        );
+        boolean changed = smeltingResult.changed();
 
         int previousResultProgress = blockEntity.resultProgress;
         blockEntity.selectedSlotState.getSelected().ifPresent(selection -> {
@@ -256,69 +179,13 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             changed = true;
         }
 
-        if (wasLit != blockEntity.isLit() || nextFireType != blockEntity.fireType) {
-            blockEntity.changeFireType(level, nextFireType);
-            changed = true;
+        if (smeltingResult.appearanceChanged()) {
+            blockEntity.updateAppearance(level);
         }
 
         if (changed) {
             blockEntity.setChanged();
         }
-    }
-
-    private boolean isLit() {
-        return this.litTimeRemaining > 0;
-    }
-
-    private void onInputChange(int index, ItemStack oldStack) {
-        ItemStack stack = ItemUtil.getStack(this.inputInventory, index);
-
-        if (!ItemStack.isSameItemSameComponents(stack, oldStack) && this.level instanceof ServerLevel serverLevel) {
-            this.updateRecipe(serverLevel, index, true);
-        }
-
-        this.setChanged();
-    }
-
-    public void finishRecipe(int index) {
-        ItemStack stack = ItemUtil.getStack(this.inputInventory, index);
-
-        if (this.level instanceof ServerLevel serverLevel) {
-            this.meltingSlots.get(index).findRecipe(serverLevel, stack).ifPresent(recipe -> {
-                this.insertMaterial(serverLevel, recipe.result());
-            });
-
-            ItemStack input = stack.copy();
-            input.shrink(1);
-
-            this.inputInventory.set(index, ItemResource.of(input), input.getCount());
-
-            for (int i = 0; i < this.meltingSlots.size(); i++) {
-                this.updateRecipe(serverLevel, i, i == index);
-            }
-        }
-    }
-
-    private void updateRecipe(ServerLevel level, int index, boolean resetProgress) {
-        this.meltingSlots.get(index).updateRecipe(level, ItemUtil.getStack(this.inputInventory, index), this.storedMaterials, this.fireType, resetProgress);
-    }
-
-    /**
-     * Changes the current {@link ClibanoFireType} of the clibano and updates the cooking durations accordingly.
-     *
-     * @param level    the level the clibano is in
-     * @param fireType the new ClibanoFireType
-     */
-    private void changeFireType(ServerLevel level, ClibanoFireType fireType) {
-        for (int i = 0; i < this.meltingSlots.size(); i++) {
-            this.meltingSlots.get(i).rescaleForFireType(level, ItemUtil.getStack(this.inputInventory, i), fireType);
-        }
-
-        this.fireType = fireType;
-
-        this.updateAppearance(level);
-
-        this.setChanged();
     }
 
     /**
@@ -348,7 +215,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         BlockState state = level.getBlockState(pos);
 
         if (state.getBlock() instanceof AbstractClibanoFrameBlock clibanoFrameBlock) {
-            level.setBlockAndUpdate(pos, clibanoFrameBlock.updateAppearance(state, this.isLit(), this.fireType));
+            level.setBlockAndUpdate(pos, clibanoFrameBlock.updateAppearance(state, this.smeltingLogic.isLit(), this.smeltingLogic.getFireType()));
         }
     }
 
@@ -422,34 +289,24 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.storedMaterials.insert(material);
         this.setChanged();
 
-        for (int i = 0; i < this.meltingSlots.size(); i++) {
-            this.updateRecipe(level, i, false);
-        }
+        this.smeltingLogic.updateAllRecipes(level, this.storedMaterials);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
 
+        this.smeltingLogic.serialize(output.child("smelting"));
         this.essenceInputInventory.serialize(output.child("essence_inputs"));
-        this.fuelInventory.serialize(output.child("fuel"));
-        this.inputInventory.serialize(output.child("input"));
         this.resultInventory.serialize(output.child("result"));
 
         output.store("stored_materials", MaterialStorage.CODEC, this.storedMaterials);
         output.store("ectoplasm", EssenceStorage.codec(EssenceType.ECTOPLASM).codec(), this.essenceStorage);
         this.selectedSlotState.serialize(output);
 
-        output.putInt("lit_time_remaining", this.litTimeRemaining);
-        output.putInt("lit_total_time", this.litTotalTime);
-
-        output.store("melting_slots", MeltingSlot.CODEC.listOf(2, 2), this.meltingSlots);
-
-        output.putInt("ectoplasm_time_remaining", this.ectoplasmTimeRemaining);
         output.putInt("result_progress", this.resultProgress);
         output.putInt("result_duration", this.resultDuration);
 
-        output.store("fire_type", ClibanoFireType.CODEC, this.fireType);
         output.store("front_direction", Direction.CODEC, this.frontDirection);
     }
 
@@ -457,25 +314,17 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
 
+        this.smeltingLogic.deserialize(input.childOrEmpty("smelting"));
         this.essenceInputInventory.deserialize(input.childOrEmpty("essence_inputs"));
-        this.fuelInventory.deserialize(input.childOrEmpty("fuel"));
-        this.inputInventory.deserialize(input.childOrEmpty("input"));
         this.resultInventory.deserialize(input.childOrEmpty("result"));
 
         this.storedMaterials = input.read("stored_materials", MaterialStorage.CODEC).orElse(MaterialStorage.createEmpty());
         this.essenceStorage = input.read("ectoplasm", EssenceStorage.codec(EssenceType.ECTOPLASM).codec()).orElse(EssenceStorages.CLIBANO_ECTOPLASM_EMPTY);
         this.selectedSlotState.deserialize(input);
 
-        this.litTimeRemaining = input.getIntOr("lit_time_remaining", 0);
-        this.litTotalTime = input.getIntOr("lit_total_time", 0);
-
-        this.meltingSlots = input.read("melting_slots", MeltingSlot.CODEC.listOf(2, 2)).orElseGet(() -> List.of(new MeltingSlot(), new MeltingSlot()));
-
-        this.ectoplasmTimeRemaining = input.getIntOr("ectoplasm_time_remaining", 0);
         this.resultProgress = input.getIntOr("result_progress", 0);
         this.resultDuration = input.getIntOr("result_duration", 0);
 
-        input.read("fire_type", ClibanoFireType.CODEC).ifPresent(fireType -> this.fireType = fireType);
         input.read("front_direction", Direction.CODEC).ifPresent(direction -> this.frontDirection = direction);
     }
 
@@ -498,7 +347,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
-        return new ClibanoMenu(containerId, playerInventory, this.fuelInventory, this.inputInventory, this.essenceInputInventory, this.resultInventory, this.containerData, ContainerLevelAccess.create(this.level, this.getBlockPos()), this.storedMaterials, this.selectedSlotState);
+        return new ClibanoMenu(containerId, playerInventory, this.smeltingLogic.getFuelInventory(), this.smeltingLogic.getInputInventory(), this.essenceInputInventory, this.resultInventory, this.containerData, ContainerLevelAccess.create(this.level, this.getBlockPos()), this.storedMaterials, this.selectedSlotState);
     }
 
     @Override
