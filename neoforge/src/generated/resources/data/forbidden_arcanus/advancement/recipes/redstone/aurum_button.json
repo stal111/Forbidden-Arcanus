@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:aurum_button"
+        "recipes": "forbidden_arcanus:aurum_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:soulless_sandstone_slab_from_soulless_sandstone_stonecutting"
+        "recipes": "forbidden_arcanus:soulless_sandstone_slab_from_soulless_sandstone_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

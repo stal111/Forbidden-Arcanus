@@ -11,7 +11,7 @@ import java.util.function.BiConsumer
 class ModEquipmentAssetProvider(context: DataProviderContext) : EquipmentAssetProvider(context.packOutput) {
 
     override fun registerModels(output: BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo>) {
-        output.accept(FAEquipmentAssets.DRACO_ARCANUS, onlyHumanoid("forbidden_arcanus:draco_arcanus"))
-        output.accept(FAEquipmentAssets.TYR, onlyHumanoid("forbidden_arcanus:tyr"))
+        output.accept(FAEquipmentAssets.DRACO_ARCANUS, onlyHumanoid("forbidden_arcanus:draco_arcanus").build())
+        output.accept(FAEquipmentAssets.TYR, onlyHumanoid("forbidden_arcanus:tyr").build())
     }
 }

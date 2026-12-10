@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:weighted",
+  "entries": [
+    {
+      "data": "forbidden_arcanus:darkstone",
+      "weight": 3
+    },
+    {
+      "data": "forbidden_arcanus:asterite_debris",
+      "weight": 1
+    }
+  ]
+}

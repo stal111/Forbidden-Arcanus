@@ -13,12 +13,12 @@ object ModTreePlacements : RegistryDataProvider<PlacedFeature> {
     val TREE_THRESHOLD: PlacementModifier = SurfaceWaterDepthFilter.forMaxDepth(0)
 
     override fun bootstrap(context: BootstrapContext<PlacedFeature>) {
-        val configuredFeatureRegistry = context.lookup(Registries.CONFIGURED_FEATURE)
+        val features = context.lookup(Registries.FEATURE)
 
         PlacementUtils.register(
             context,
             BuiltInTreePlacements.EDELWOOD_TREES,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.EDELWOOD),
+            features.getOrThrow(BuiltInFeatures.EDELWOOD),
             PlacementUtils.countExtra(18, 0.25f, 3),
             InSquarePlacement.spread(),
             TREE_THRESHOLD,
@@ -28,7 +28,7 @@ object ModTreePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInTreePlacements.AURUM_TREES,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.AURUM),
+            features.getOrThrow(BuiltInFeatures.AURUM),
             PlacementUtils.countExtra(1, 0.2f, 1),
             InSquarePlacement.spread(),
             TREE_THRESHOLD,

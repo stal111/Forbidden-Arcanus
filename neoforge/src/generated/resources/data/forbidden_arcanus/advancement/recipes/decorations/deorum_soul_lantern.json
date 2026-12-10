@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_soul_lantern"
+        "recipes": "forbidden_arcanus:deorum_soul_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

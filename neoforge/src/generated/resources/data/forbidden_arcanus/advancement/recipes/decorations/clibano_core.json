@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:clibano_core"
+        "recipes": "forbidden_arcanus:clibano_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

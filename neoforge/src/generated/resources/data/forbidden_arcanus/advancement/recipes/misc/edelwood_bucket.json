@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:edelwood_bucket"
+        "recipes": "forbidden_arcanus:edelwood_bucket"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

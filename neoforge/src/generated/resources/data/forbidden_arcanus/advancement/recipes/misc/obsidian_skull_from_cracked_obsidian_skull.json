@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:obsidian_skull_from_cracked_obsidian_skull"
+        "recipes": "forbidden_arcanus:obsidian_skull_from_cracked_obsidian_skull"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

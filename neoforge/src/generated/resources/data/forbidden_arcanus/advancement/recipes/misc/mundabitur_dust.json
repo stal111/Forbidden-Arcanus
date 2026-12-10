@@ -63,7 +63,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:mundabitur_dust"
+        "recipes": "forbidden_arcanus:mundabitur_dust"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

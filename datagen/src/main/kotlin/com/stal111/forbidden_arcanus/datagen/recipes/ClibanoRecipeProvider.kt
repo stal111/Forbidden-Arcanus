@@ -3,28 +3,35 @@ package com.stal111.forbidden_arcanus.datagen.recipes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.BuiltinMoltenMaterialTypes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType
+import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.core.init.ModItems
+import com.stal111.forbidden_arcanus.core.registry.FARegistries
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoAlloyingRecipeBuilder
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoMeltingRecipeBuilder
 import com.stal111.forbidden_arcanus.util.ModTags
+import net.minecraft.advancements.Advancement
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.recipes.RecipeBuilder
 import net.minecraft.data.recipes.RecipeOutput
+import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.common.Tags
 import net.valhelsia.dataforge.recipe.RecipeSubProvider
 
 class ClibanoRecipeProvider(
-    provider: HolderLookup.Provider,
-    recipeOutput: RecipeOutput,
-) : RecipeSubProvider(provider, recipeOutput) {
+    recipeOutput: BootstrapContext<Recipe<*>>,
+    advancementOutput: BootstrapContext<Advancement>,
+    val moltenMaterials: HolderGetter<MoltenMaterialType> = recipeOutput.lookup(FARegistries.MOLTEN_MATERIAL_TYPE)
+) : RecipeSubProvider(recipeOutput, advancementOutput) {
 
     override fun buildRecipes() {
         add(melting(BuiltinMoltenMaterialTypes.ARCANE_CRYSTAL, ModItems.ARCANE_CRYSTAL))
@@ -86,13 +93,13 @@ class ClibanoRecipeProvider(
 
     private fun addSuffixed(builder: RecipeBuilder, suffix: String) = super.add(
         builder,
-        builder.defaultId().identifier().path + "_" + suffix,
+        builder.defaultId()?.identifier()?.path + "_" + suffix,
     )
 
     private fun material(
         type: ResourceKey<MoltenMaterialType>,
         amount: Int = 9,
-    ) = MoltenMaterial(registries.getOrThrow(type), amount)
+    ) = MoltenMaterial(moltenMaterials.getOrThrow(type), amount)
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,

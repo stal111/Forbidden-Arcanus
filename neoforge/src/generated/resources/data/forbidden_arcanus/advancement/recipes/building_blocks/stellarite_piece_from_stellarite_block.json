@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:stellarite_piece_from_stellarite_block"
+        "recipes": "forbidden_arcanus:stellarite_piece_from_stellarite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

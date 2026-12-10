@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:corrupti_dust"
+        "recipes": "forbidden_arcanus:corrupti_dust"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

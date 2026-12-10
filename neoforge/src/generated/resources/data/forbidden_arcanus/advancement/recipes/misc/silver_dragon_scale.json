@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:silver_dragon_scale"
+        "recipes": "forbidden_arcanus:silver_dragon_scale"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

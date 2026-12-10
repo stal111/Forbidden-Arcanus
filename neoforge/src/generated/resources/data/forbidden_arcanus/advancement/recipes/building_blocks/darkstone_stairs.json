@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:darkstone_stairs"
+        "recipes": "forbidden_arcanus:darkstone_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

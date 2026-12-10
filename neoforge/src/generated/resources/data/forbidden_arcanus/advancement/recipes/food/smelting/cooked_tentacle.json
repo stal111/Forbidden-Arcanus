@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:smelting/cooked_tentacle"
+        "recipes": "forbidden_arcanus:smelting/cooked_tentacle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:black_dye"
+        "recipes": "forbidden_arcanus:black_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

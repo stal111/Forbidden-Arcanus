@@ -8,15 +8,18 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
-import java.util.function.BiConsumer
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
-class ModBlockLootAdditions() : LootTableSubProvider {
-    override fun generate(consumer: BiConsumer<ResourceKey<LootTable>, LootTable.Builder>) {
-        consumer.accept(
-            SPAWNER_SCRAP_ADDITION, LootTable.lootTable().withPool(
+class ModBlockLootAdditions(
+    val context: LootTableSubProvider.Context,
+) : LootTableSubProvider {
+
+    override fun run() {
+        context.accept(
+            SPAWNER_SCRAP_ADDITION,
+            LootTable.lootTable().withPool(
                 LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1.0f))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.SPAWNER_SCRAP))
             )
         )

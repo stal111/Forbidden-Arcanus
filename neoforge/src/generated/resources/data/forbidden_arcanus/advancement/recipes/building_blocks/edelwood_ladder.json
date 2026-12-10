@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:edelwood_ladder"
+        "recipes": "forbidden_arcanus:edelwood_ladder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

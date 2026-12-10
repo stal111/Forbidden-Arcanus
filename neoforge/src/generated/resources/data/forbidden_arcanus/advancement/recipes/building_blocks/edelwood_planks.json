@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:edelwood_planks"
+        "recipes": "forbidden_arcanus:edelwood_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

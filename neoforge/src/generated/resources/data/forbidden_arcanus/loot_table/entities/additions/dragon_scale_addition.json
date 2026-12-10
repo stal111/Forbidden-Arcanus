@@ -8,26 +8,26 @@
           "name": "forbidden_arcanus:dragon_scale"
         }
       ],
-      "functions": [
+      "modifier": [
         {
+          "type": "minecraft:set_count",
           "count": {
             "type": "minecraft:uniform",
-            "max": 3.0,
-            "min": 1.0
-          },
-          "function": "minecraft:set_count"
+            "max": 3,
+            "min": 1
+          }
         },
         {
+          "type": "minecraft:enchanted_count_increase",
           "count": {
             "type": "minecraft:uniform",
             "max": 2.0,
             "min": 0.0
           },
-          "enchantment": "minecraft:looting",
-          "function": "minecraft:enchanted_count_increase"
+          "enchantment": "minecraft:looting"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "forbidden_arcanus:entities/additions/dragon_scale_addition"

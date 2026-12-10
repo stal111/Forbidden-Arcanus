@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:wax"
+        "recipes": "forbidden_arcanus:wax"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

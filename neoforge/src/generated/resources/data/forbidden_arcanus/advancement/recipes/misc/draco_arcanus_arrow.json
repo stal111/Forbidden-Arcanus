@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:draco_arcanus_arrow"
+        "recipes": "forbidden_arcanus:draco_arcanus_arrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

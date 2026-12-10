@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:aureal_bottle"
+        "recipes": "forbidden_arcanus:aureal_bottle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

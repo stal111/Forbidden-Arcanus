@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:spectral_eye_amulet"
+        "recipes": "forbidden_arcanus:spectral_eye_amulet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

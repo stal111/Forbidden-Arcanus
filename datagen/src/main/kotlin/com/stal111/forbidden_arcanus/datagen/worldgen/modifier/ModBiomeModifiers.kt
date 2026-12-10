@@ -9,6 +9,7 @@ import net.minecraft.core.HolderSet
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.util.random.Weighted
 import net.minecraft.util.random.WeightedList
+import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.level.levelgen.GenerationStep
@@ -68,7 +69,7 @@ object ModBiomeModifiers : DataForgeBiomeModifierProvider() {
         context.registerSpawn(
             BuiltInBiomeModifiers.ADD_LOST_SOUL_OVERWORLD,
             context.overWorldBiomes,
-            WeightedList.of(Weighted(MobSpawnSettings.SpawnerData(ModEntities.LOST_SOUL.get(), 1, 3), 35))
+            WeightedList.of(Weighted(MobSpawnSettings.SpawnerData(ModEntities.LOST_SOUL.get(), UniformInt(1, 3)), 35))
         )
     }
 }

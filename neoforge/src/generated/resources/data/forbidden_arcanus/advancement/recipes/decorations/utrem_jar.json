@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:utrem_jar"
+        "recipes": "forbidden_arcanus:utrem_jar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

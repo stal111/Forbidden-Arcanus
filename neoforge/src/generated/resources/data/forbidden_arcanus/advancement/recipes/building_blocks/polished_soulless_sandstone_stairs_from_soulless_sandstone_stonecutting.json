@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:polished_soulless_sandstone_stairs_from_soulless_sandstone_stonecutting"
+        "recipes": "forbidden_arcanus:polished_soulless_sandstone_stairs_from_soulless_sandstone_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

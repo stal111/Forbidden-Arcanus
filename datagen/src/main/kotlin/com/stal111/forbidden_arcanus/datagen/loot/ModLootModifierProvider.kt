@@ -11,6 +11,7 @@ import net.minecraft.advancements.predicates.DataComponentMatchers
 import net.minecraft.advancements.predicates.EnchantmentPredicate
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.predicates.MinMaxBounds
+import net.minecraft.core.Holder
 import net.minecraft.core.component.DataComponentExactPredicate
 import net.minecraft.core.component.predicates.DataComponentPredicates
 import net.minecraft.core.component.predicates.EnchantmentsPredicate
@@ -22,6 +23,7 @@ import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.storage.loot.BuiltInLootTables
 import net.minecraft.world.level.storage.loot.LootTable
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance
@@ -31,6 +33,7 @@ import net.neoforged.neoforge.common.loot.AddTableLootModifier
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier
 import net.neoforged.neoforge.common.loot.LootTableIdCondition
 import net.valhelsia.dataforge.DataProviderContext
+import java.util.Optional
 
 class ModLootModifierProvider(
     context: DataProviderContext.Server
@@ -42,7 +45,7 @@ class ModLootModifierProvider(
         addTable(
             name = "spawner_additions",
             lootTable = ModBlockLootAdditions.SPAWNER_SCRAP_ADDITION,
-            conditions = arrayOf(
+            conditions = AllOfCondition.allOf(
                 lootTableId(Blocks.SPAWNER.lootTable.orElseThrow()),
                 doesNotHaveSilkTouch()
             )
@@ -51,23 +54,19 @@ class ModLootModifierProvider(
         addTable(
             name = "enderman_additions",
             lootTable = ModEntityLootAdditions.ENDER_PEARL_FRAGMENT_ADDITION,
-            conditions = arrayOf(
-                lootTableId(EntityTypes.ENDERMAN)
-            )
+            conditions = lootTableId(EntityTypes.ENDERMAN)
         )
 
         addTable(
             name = "bat_additions",
             lootTable = ModEntityLootAdditions.BAT_WING_ADDITION,
-            conditions = arrayOf(
-                lootTableId(EntityTypes.BAT)
-            )
+            conditions = lootTableId(EntityTypes.BAT)
         )
 
         addTable(
             name = "squid_additions",
             lootTable = ModEntityLootAdditions.TENTACLE_ADDITION,
-            conditions = arrayOf(
+            conditions = AllOfCondition.allOf(
                 lootTableId(EntityTypes.SQUID),
                 randomChance(0.7f)
             )
@@ -76,96 +75,88 @@ class ModLootModifierProvider(
         addTable(
             name = "ender_dragon_additions",
             lootTable = ModEntityLootAdditions.DRAGON_SCALE_ADDITION,
-            conditions = arrayOf(
-                lootTableId(EntityTypes.ENDER_DRAGON)
-            )
+            conditions = lootTableId(EntityTypes.ENDER_DRAGON)
         )
 
         // Chests
         addTable(
             name = "simple_dungeon_additions",
             lootTable = ModChestLootAdditions.AUREAL_BOTTLE_ADDITION,
-            conditions = arrayOf(
-                lootTableId(BuiltInLootTables.SIMPLE_DUNGEON)
-            )
+            conditions = lootTableId(BuiltInLootTables.SIMPLE_DUNGEON)
         )
 
         addTable(
             name = "end_city_treasure_additions",
             lootTable = ModChestLootAdditions.DRAGON_SCALE_ADDITION,
-            conditions = arrayOf(
-                lootTableId(BuiltInLootTables.END_CITY_TREASURE)
-            )
+            conditions = lootTableId(BuiltInLootTables.END_CITY_TREASURE)
         )
 
         addTable(
             name = "artisan_relic_additions",
             lootTable = ModChestLootAdditions.ARTISAN_RELIC_ADDITION,
-            conditions = arrayOf(
-                anyLootTableId(
-                    BuiltInLootTables.VILLAGE_ARMORER,
-                    BuiltInLootTables.VILLAGE_TOOLSMITH,
-                    BuiltInLootTables.VILLAGE_WEAPONSMITH
-                )
+            conditions = anyLootTableId(
+                BuiltInLootTables.VILLAGE_ARMORER,
+                BuiltInLootTables.VILLAGE_TOOLSMITH,
+                BuiltInLootTables.VILLAGE_WEAPONSMITH
             )
         )
 
         addTable(
             name = "crimson_stone_addition",
             lootTable = ModChestLootAdditions.CRIMSON_STONE_ADDITION,
-            conditions = arrayOf(
-                lootTableId(BuiltInLootTables.PILLAGER_OUTPOST)
-            )
+            conditions = lootTableId(BuiltInLootTables.PILLAGER_OUTPOST)
         )
 
         addTable(
             name = "elementarium_addition",
             lootTable = ModChestLootAdditions.ELEMENTARIUM_ADDITION,
-            conditions = arrayOf(
-                anyLootTableId(
-                    BuiltInLootTables.JUNGLE_TEMPLE,
-                    BuiltInLootTables.DESERT_PYRAMID,
-                    BuiltInLootTables.UNDERWATER_RUIN_SMALL,
-                    BuiltInLootTables.UNDERWATER_RUIN_BIG
-                )
+            conditions = anyLootTableId(
+                BuiltInLootTables.JUNGLE_TEMPLE,
+                BuiltInLootTables.DESERT_PYRAMID,
+                BuiltInLootTables.UNDERWATER_RUIN_SMALL,
+                BuiltInLootTables.UNDERWATER_RUIN_BIG
             )
         )
 
         addTable(
             name = "maledictus_pact_addition",
             lootTable = ModChestLootAdditions.MALEDICTUS_PACT_ADDITION,
-            conditions = arrayOf(
-                lootTableId(BuiltInLootTables.BASTION_TREASURE)
-            )
+            conditions = lootTableId(BuiltInLootTables.BASTION_TREASURE)
         )
 
         // Items
         this.add(
             "fiery_modifier",
             FieryLootModifier(
-                arrayOf(
-                    MatchTool.toolMatches(
-                        ItemPredicate.Builder.item().withComponents(
-                            DataComponentMatchers.Builder.components().exact(
-                                DataComponentExactPredicate.expect(
-                                    ModDataComponents.ITEM_MODIFIER.get(),
-                                    this.registries.holderOrThrow(BuiltInItemModifiers.FIERY)
-                                )
-                            ).build()
-                        )
-                    ).build()
+                Optional.of(
+                    Holder.direct(
+                        MatchTool.toolMatches(
+                            ItemPredicate.Builder.item().withComponents(
+                                DataComponentMatchers.Builder.components().exact(
+                                    DataComponentExactPredicate.expect(
+                                        ModDataComponents.ITEM_MODIFIER.get(),
+                                        this.registries.holderOrThrow(BuiltInItemModifiers.FIERY)
+                                    )
+                                ).build()
+                            )
+                        ).build()
+                    )
                 ), IGlobalLootModifier.DEFAULT_PRIORITY
             )
         )
         this.add(
             "blacksmith_gavel_ore_doubling",
             BlacksmithGavelLootModifier(
-                arrayOf(
-                    MatchTool.toolMatches(
-                        ItemPredicate.Builder.item().of(itemGetter, ModTags.Items.BLACKSMITH_GAVEL)
-                    ).build(),
-                    doesNotHaveSilkTouch().build(),
-                    randomChance(0.3f).build()
+                Optional.of(
+                    Holder.direct(
+                        AllOfCondition.allOf(
+                            MatchTool.toolMatches(
+                                ItemPredicate.Builder.item().of(itemGetter, ModTags.Items.BLACKSMITH_GAVEL)
+                            ),
+                            doesNotHaveSilkTouch(),
+                            randomChance(0.3f)
+                        ).build()
+                    )
                 ),
                 IGlobalLootModifier.DEFAULT_PRIORITY
             )
@@ -174,18 +165,18 @@ class ModLootModifierProvider(
         // Blocks
         this.add(
             "magical_farmland_crop_doubling",
-            MagicalFarmlandLootModifier(arrayOf(), IGlobalLootModifier.DEFAULT_PRIORITY)
+            MagicalFarmlandLootModifier(Optional.empty(), IGlobalLootModifier.DEFAULT_PRIORITY)
         )
     }
 
     private fun addTable(
         name: String,
         lootTable: ResourceKey<LootTable>,
-        vararg conditions: LootItemCondition.Builder
+        conditions: LootItemCondition.Builder? = null,
     ) = this.add(
         name,
         AddTableLootModifier(
-            conditions.map { it.build() }.toTypedArray(),
+            Optional.ofNullable(conditions).map { Holder.direct(it.build()) },
             IGlobalLootModifier.DEFAULT_PRIORITY,
             lootTable
         )

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:corrupted_arcane_crystal_block_from_corrupted_arcane_crystal"
+        "recipes": "forbidden_arcanus:corrupted_arcane_crystal_block_from_corrupted_arcane_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

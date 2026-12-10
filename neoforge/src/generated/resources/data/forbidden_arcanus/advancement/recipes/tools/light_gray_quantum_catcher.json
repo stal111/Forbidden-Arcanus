@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:light_gray_quantum_catcher"
+        "recipes": "forbidden_arcanus:light_gray_quantum_catcher"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

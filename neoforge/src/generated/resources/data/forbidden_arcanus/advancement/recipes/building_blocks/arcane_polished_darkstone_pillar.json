@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:arcane_polished_darkstone_pillar"
+        "recipes": "forbidden_arcanus:arcane_polished_darkstone_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

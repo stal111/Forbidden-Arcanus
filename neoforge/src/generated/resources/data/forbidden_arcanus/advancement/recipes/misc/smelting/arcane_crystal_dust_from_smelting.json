@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:smelting/arcane_crystal_dust_from_smelting"
+        "recipes": "forbidden_arcanus:smelting/arcane_crystal_dust_from_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

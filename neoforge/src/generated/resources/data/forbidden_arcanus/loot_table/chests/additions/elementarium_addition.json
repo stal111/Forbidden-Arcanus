@@ -2,19 +2,17 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "conditions": [
-        {
-          "chance": 0.21,
-          "condition": "minecraft:random_chance"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.21
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "forbidden_arcanus:elementarium"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "forbidden_arcanus:chests/additions/elementarium_addition"

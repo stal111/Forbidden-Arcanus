@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_glass_pane"
+        "recipes": "forbidden_arcanus:deorum_glass_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

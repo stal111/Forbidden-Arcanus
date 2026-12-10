@@ -2,29 +2,25 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "conditions": [
-        {
-          "chance": 0.56,
-          "condition": "minecraft:random_chance"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.56
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "forbidden_arcanus:dragon_scale"
         }
       ],
-      "functions": [
-        {
-          "count": {
-            "type": "minecraft:uniform",
-            "max": 2.0,
-            "min": 1.0
-          },
-          "function": "minecraft:set_count"
+      "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+          "type": "minecraft:uniform",
+          "max": 2,
+          "min": 1
         }
-      ],
-      "rolls": 1.0
+      },
+      "rolls": 1
     }
   ],
   "random_sequence": "forbidden_arcanus:chests/additions/dragon_scale_addition"

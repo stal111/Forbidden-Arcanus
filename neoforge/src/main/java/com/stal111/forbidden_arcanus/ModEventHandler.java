@@ -29,6 +29,5 @@ public final class ModEventHandler extends ValhelsiaForgeEventHandler {
         eventBus.register(new DeathEvents());
         eventBus.register(new TooltipEvents());
         eventBus.register(new PlayerEvents());
-        eventBus.register(new RecipeEvents());
     }
 }

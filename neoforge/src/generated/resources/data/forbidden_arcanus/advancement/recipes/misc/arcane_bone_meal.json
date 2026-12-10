@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:arcane_bone_meal"
+        "recipes": "forbidden_arcanus:arcane_bone_meal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

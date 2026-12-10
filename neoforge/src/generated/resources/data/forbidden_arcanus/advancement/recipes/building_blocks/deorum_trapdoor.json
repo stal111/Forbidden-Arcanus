@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_trapdoor"
+        "recipes": "forbidden_arcanus:deorum_trapdoor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

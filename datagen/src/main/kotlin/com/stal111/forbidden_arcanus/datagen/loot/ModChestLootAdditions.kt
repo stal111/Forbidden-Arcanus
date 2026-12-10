@@ -10,58 +10,59 @@ import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
-import java.util.function.BiConsumer
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
-class ModChestLootAdditions() : LootTableSubProvider {
-    override fun generate(consumer: BiConsumer<ResourceKey<LootTable>, LootTable.Builder>) {
-        consumer.accept(
+class ModChestLootAdditions(
+    val context: LootTableSubProvider.Context,
+) : LootTableSubProvider {
+
+    override fun run() {
+        context.accept(
             ARTISAN_RELIC_ADDITION, LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.ARTISAN_RELIC))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.28f))
             )
         )
-        consumer.accept(
+        context.accept(
             CRIMSON_STONE_ADDITION, LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.CRIMSON_STONE))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.18f))
             )
         )
-        consumer.accept(
+        context.accept(
             ELEMENTARIUM_ADDITION,
             LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.ELEMENTARIUM))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.21f))
             )
         )
-        consumer.accept(
+        context.accept(
             MALEDICTUS_PACT_ADDITION,
             LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.MALEDICTUS_PACT))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.18f))
             )
         )
-        consumer.accept(
+        context.accept(
             DRAGON_SCALE_ADDITION,
             LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.DRAGON_SCALE))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.56f))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 2.0f)))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
             )
         )
-        consumer.accept(
+        context.accept(
             AUREAL_BOTTLE_ADDITION,
             LootTable.lootTable().withPool(
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(ModItems.AUREAL_BOTTLE))
                     .`when`(LootItemRandomChanceCondition.randomChance(0.2f))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 2.0f)))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
             )
         )
     }

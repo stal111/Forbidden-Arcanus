@@ -2,27 +2,23 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "block": "forbidden_arcanus:hephaestus_forge",
-              "function": "minecraft:copy_state",
-              "properties": [
-                "forge_tier"
-              ]
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "forbidden_arcanus:hephaestus_forge",
+            "properties": [
+              "forge_tier"
+            ]
+          },
           "name": "forbidden_arcanus:hephaestus_forge"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "forbidden_arcanus:blocks/hephaestus_forge"

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:runic_glass"
+        "recipes": "forbidden_arcanus:runic_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:rune_from_rune_block"
+        "recipes": "forbidden_arcanus:rune_from_rune_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

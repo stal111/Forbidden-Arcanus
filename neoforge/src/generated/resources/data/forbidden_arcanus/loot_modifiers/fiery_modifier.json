@@ -1,13 +1,11 @@
 {
   "type": "forbidden_arcanus:fiery",
-  "conditions": [
-    {
-      "condition": "minecraft:match_tool",
-      "predicate": {
-        "components": {
-          "forbidden_arcanus:modifier": "forbidden_arcanus:fiery"
-        }
+  "condition": {
+    "type": "minecraft:match_tool",
+    "predicate": {
+      "components": {
+        "forbidden_arcanus:modifier": "forbidden_arcanus:fiery"
       }
     }
-  ]
+  }
 }

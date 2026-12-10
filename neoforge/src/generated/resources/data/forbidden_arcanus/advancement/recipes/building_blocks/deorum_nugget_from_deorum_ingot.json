@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_nugget_from_deorum_ingot"
+        "recipes": "forbidden_arcanus:deorum_nugget_from_deorum_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

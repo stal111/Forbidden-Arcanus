@@ -1,0 +1,26 @@
+{
+  "type": "forbidden_arcanus:big_fungyss",
+  "cap_provider": {
+    "id": "forbidden_arcanus:fungyss_block",
+    "properties": {
+      "down": "false",
+      "east": "true",
+      "north": "true",
+      "south": "true",
+      "up": "true",
+      "west": "true"
+    }
+  },
+  "cap_style": "large",
+  "height": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 7,
+    "min_inclusive": 6
+  },
+  "stem_provider": {
+    "id": "forbidden_arcanus:fungyss_stem",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

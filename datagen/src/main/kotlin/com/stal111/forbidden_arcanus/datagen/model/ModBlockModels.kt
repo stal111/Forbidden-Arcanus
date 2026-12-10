@@ -151,7 +151,10 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
         this.createHollowLog(ModBlocks.EDELWOOD_LOG.get())
         this.createHollowLogWithFace(ModBlocks.CARVED_EDELWOOD_LOG.get())
         this.createEdelwoodBranch()
-        this.createMagicalFarmland()
+        defaultGenerators.createFarmland(ModBlocks.MAGICAL_FARMLAND.get(),
+            Material(ForbiddenArcanus.identifier("block/magical_dirt")),
+            TextureMapping.getBlockTexture(Blocks.DIRT),
+            ModelTemplates.CUBE_BOTTOM_TOP_INDENTED)
         defaultGenerators.createNonTemplateHorizontalBlock(ModBlocks.EDELWOOD_LADDER.get())
         this.createMortar(ModBlocks.MORTAR.get())
 
@@ -522,38 +525,4 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
         )
     }
 
-    private fun createMagicalFarmland() {
-        val textureMapping = TextureMapping()
-            .put(TextureSlot.DIRT, Material(ForbiddenArcanus.identifier("block/magical_dirt")))
-            .put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.MAGICAL_FARMLAND.get()))
-        val moistTextureMapping = TextureMapping()
-            .put(TextureSlot.DIRT, Material(ForbiddenArcanus.identifier("block/magical_dirt")))
-            .put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.MAGICAL_FARMLAND.get(), "_moist"))
-
-        val model = plainVariant(
-            ModelTemplates.FARMLAND.create(
-                ModBlocks.MAGICAL_FARMLAND.get(),
-                textureMapping,
-                this.modelOutput
-            )
-        )
-        val moistModel = plainVariant(
-            ModelTemplates.FARMLAND.create(
-                ModelLocationUtils.getModelLocation(ModBlocks.MAGICAL_FARMLAND.get(), "_moist"),
-                moistTextureMapping,
-                this.modelOutput
-            )
-        )
-
-        this.blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(ModBlocks.MAGICAL_FARMLAND.get()).with(
-                BlockModelGenerators.createEmptyOrFullDispatch(
-                    BlockStateProperties.MOISTURE,
-                    7,
-                    moistModel,
-                    model
-                )
-            )
-        )
-    }
 }

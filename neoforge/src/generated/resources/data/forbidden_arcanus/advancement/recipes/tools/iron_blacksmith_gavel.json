@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:iron_blacksmith_gavel"
+        "recipes": "forbidden_arcanus:iron_blacksmith_gavel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

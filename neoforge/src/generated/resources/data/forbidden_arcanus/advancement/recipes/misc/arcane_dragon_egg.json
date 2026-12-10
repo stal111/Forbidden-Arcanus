@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:arcane_dragon_egg"
+        "recipes": "forbidden_arcanus:arcane_dragon_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

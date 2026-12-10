@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_glass"
+        "recipes": "forbidden_arcanus:deorum_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

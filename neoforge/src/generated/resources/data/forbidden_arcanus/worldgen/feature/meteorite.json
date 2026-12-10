@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": {
+          "type": "forbidden_arcanus:meteorite",
+          "block_state_provider": "forbidden_arcanus:meteorite",
+          "core_roughness": 0.12,
+          "crater_radius": 8,
+          "fire_chance": 0.3,
+          "magma_chance": 0.4,
+          "magma_radius_offset": 3,
+          "radius": 2
+        },
+        "placement": []
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "feature": {
+          "type": "forbidden_arcanus:meteorite",
+          "block_state_provider": "forbidden_arcanus:meteorite",
+          "core_roughness": 0.12,
+          "crater_radius": 12,
+          "fire_chance": 0.3,
+          "magma_chance": 0.45,
+          "magma_radius_offset": 4,
+          "radius": 3
+        },
+        "placement": []
+      },
+      "weight": 2
+    },
+    {
+      "data": {
+        "feature": {
+          "type": "forbidden_arcanus:meteorite",
+          "block_state_provider": "forbidden_arcanus:meteorite",
+          "core_roughness": 0.12,
+          "crater_radius": 15,
+          "fire_chance": 0.3,
+          "magma_chance": 0.45,
+          "magma_radius_offset": 5,
+          "radius": 4
+        },
+        "placement": []
+      },
+      "weight": 1
+    }
+  ]
+}

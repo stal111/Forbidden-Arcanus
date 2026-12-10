@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:ecto_blaster"
+        "recipes": "forbidden_arcanus:ecto_blaster"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

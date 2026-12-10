@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:deorum_chain"
+        "recipes": "forbidden_arcanus:deorum_chain"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

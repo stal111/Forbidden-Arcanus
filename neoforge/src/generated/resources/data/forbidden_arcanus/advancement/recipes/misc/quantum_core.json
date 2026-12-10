@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:quantum_core"
+        "recipes": "forbidden_arcanus:quantum_core"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

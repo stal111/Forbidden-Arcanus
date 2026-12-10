@@ -3,8 +3,11 @@
   "biomes": "#minecraft:is_overworld",
   "spawners": {
     "type": "forbidden_arcanus:lost_soul",
-    "maxCount": 3,
-    "minCount": 1,
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 1
+    },
     "weight": 35
   }
 }

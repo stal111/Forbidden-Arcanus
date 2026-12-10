@@ -23,6 +23,7 @@ import com.stal111.forbidden_arcanus.datagen.tags.ModBlockTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModEnchantmentTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModEntityTypeTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModItemTagsProvider
+import com.stal111.forbidden_arcanus.datagen.worldgen.ModBlockStateProviders
 import com.stal111.forbidden_arcanus.datagen.worldgen.feature.ModConfiguredFeatures
 import com.stal111.forbidden_arcanus.datagen.worldgen.modifier.ModBiomeModifiers
 import com.stal111.forbidden_arcanus.datagen.worldgen.placement.ModOrePlacements
@@ -30,14 +31,11 @@ import com.stal111.forbidden_arcanus.datagen.worldgen.placement.ModTreePlacement
 import com.stal111.forbidden_arcanus.datagen.worldgen.placement.ModVegetationPlacements
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.loot.LootTableProvider
-import net.minecraft.resources.ResourceKey
-import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.valhelsia.dataforge.DataCollector
 import net.valhelsia.dataforge.DataProviderContext
 import net.valhelsia.dataforge.model.DataForgeModelProvider
-import net.valhelsia.dataforge.recipe.DataForgeRecipeRunner
 
 class ProviderCollector : DataCollector() {
 
@@ -51,39 +49,31 @@ class ProviderCollector : DataCollector() {
     }
 
     override fun collectServerProviders(context: DataProviderContext.Server) {
-        val blocks = ForbiddenArcanus.REGISTRY_MANAGER.blockHelper.registryEntries.map { { it.value() } }
-
         addServerProvider(ModBlockTagsProvider(context))
         addServerProvider(ModItemTagsProvider(context))
         addServerProvider(ModEnchantmentTagsProvider(context))
         addServerProvider(ModEntityTypeTagsProvider(context))
-        addServerProvider(
-            DataForgeRecipeRunner(
-                context,
-                ::CraftingRecipeProvider,
-                ::StonecutterRecipeProvider,
-                ::ApplyModifierRecipeProvider,
-                ::SpecialRecipesProvider,
-                ::ClibanoRecipeProvider,
-                ::EssenceTransformRecipeProvider
-            )
-        )
-        addServerProvider(
-            LootTableProvider(
-                context.packOutput, setOf<ResourceKey<LootTable>>(), listOf(
-                    LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK),
-                    LootTableProvider.SubProviderEntry({ ModEntityLoot(it) }, LootContextParamSets.ENTITY),
-                    LootTableProvider.SubProviderEntry({ ModBlockLootAdditions() }, LootContextParamSets.BLOCK),
-                    LootTableProvider.SubProviderEntry({ ModChestLootAdditions() }, LootContextParamSets.CHEST),
-                    LootTableProvider.SubProviderEntry({ ModEntityLootAdditions(it) }, LootContextParamSets.ENTITY),
-                ),
-                context.lookupProvider
-            )
-        )
         addServerProvider(ModLootModifierProvider(context))
     }
 
     override fun collectRegistryProviders() {
+        val blocks = ForbiddenArcanus.REGISTRY_MANAGER.blockHelper.registryEntries.map { { it.value() } }
+
+        addLootTableProvider(
+            LootTableProvider.SubProviderEntry({ ModBlockLoot(it, blocks) }, LootContextParamSets.BLOCK),
+            LootTableProvider.SubProviderEntry(::ModEntityLoot, LootContextParamSets.ENTITY),
+            LootTableProvider.SubProviderEntry(::ModBlockLootAdditions, LootContextParamSets.BLOCK),
+            LootTableProvider.SubProviderEntry(::ModChestLootAdditions, LootContextParamSets.CHEST),
+            LootTableProvider.SubProviderEntry(::ModEntityLootAdditions, LootContextParamSets.ENTITY)
+        )
+
+        addRecipeProvider(::CraftingRecipeProvider)
+        addRecipeProvider(::StonecutterRecipeProvider)
+        addRecipeProvider(::ApplyModifierRecipeProvider)
+        addRecipeProvider(::SpecialRecipesProvider)
+        addRecipeProvider(::ClibanoRecipeProvider)
+        addRecipeProvider(::EssenceTransformRecipeProvider)
+
         addRegistryProvider(FARegistries.ENHANCER_DEFINITION, ModEnhancerDefinitions)
         addRegistryProvider(FARegistries.MAGIC_CIRCLE, ModMagicCircles)
         addRegistryProvider(FARegistries.RITUAL, ModRituals)
@@ -96,5 +86,6 @@ class ProviderCollector : DataCollector() {
         addRegistryProvider(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers)
         addRegistryProvider(Registries.FEATURE, ModConfiguredFeatures)
         addRegistryProvider(Registries.PLACED_FEATURE, ModOrePlacements, ModTreePlacements, ModVegetationPlacements)
+        addRegistryProvider(Registries.BLOCK_STATE_PROVIDER, ModBlockStateProviders)
     }
 }

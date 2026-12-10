@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:stygian_steel_block_from_stygian_steel_ingot"
+        "recipes": "forbidden_arcanus:stygian_steel_block_from_stygian_steel_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

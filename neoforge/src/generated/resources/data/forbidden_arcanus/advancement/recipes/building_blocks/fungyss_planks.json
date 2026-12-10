@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:fungyss_planks"
+        "recipes": "forbidden_arcanus:fungyss_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

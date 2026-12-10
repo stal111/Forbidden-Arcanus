@@ -22,12 +22,12 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
     }
 
     override fun bootstrap(context: BootstrapContext<PlacedFeature>) {
-        val configuredFeatureRegistry = context.lookup(Registries.CONFIGURED_FEATURE)
+        val features = context.lookup(Registries.FEATURE)
 
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.ARCANE_CRYSTAL_ORE,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.ARCANE_CRYSTAL_ORE),
+            features.getOrThrow(BuiltInFeatures.ARCANE_CRYSTAL_ORE),
             this.commonOrePlacement(
                 3,
                 HeightRangePlacement.triangle(VerticalAnchor.absolute(-40), VerticalAnchor.absolute(14))
@@ -36,7 +36,7 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.RUNIC_STONE,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.RUNIC_STONE),
+            features.getOrThrow(BuiltInFeatures.RUNIC_STONE),
             this.commonOrePlacement(
                 3,
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(2))
@@ -45,7 +45,7 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.RUNIC_STONE_LOWER,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.RUNIC_STONE_LOWER),
+            features.getOrThrow(BuiltInFeatures.RUNIC_STONE_LOWER),
             this.commonOrePlacement(
                 5,
                 HeightRangePlacement.triangle(VerticalAnchor.absolute(-85), VerticalAnchor.absolute(-20))
@@ -54,7 +54,7 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.DARKSTONE,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.DARKSTONE),
+            features.getOrThrow(BuiltInFeatures.DARKSTONE),
             this.commonOrePlacement(
                 28,
                 HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(13))
@@ -63,7 +63,7 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.STELLA_ARCANUM,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.STELLA_ARCANUM),
+            features.getOrThrow(BuiltInFeatures.STELLA_ARCANUM),
             this.commonOrePlacement(
                 2,
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(-44), VerticalAnchor.absolute(42))
@@ -73,7 +73,7 @@ object ModOrePlacements : RegistryDataProvider<PlacedFeature> {
         PlacementUtils.register(
             context,
             BuiltInOrePlacements.METEORITE,
-            configuredFeatureRegistry.getOrThrow(BuiltInFeatures.METEORITE),
+            features.getOrThrow(BuiltInFeatures.METEORITE),
             RarityFilter.onAverageOnceEvery(600),
             InSquarePlacement.spread(),
             PlacementUtils.HEIGHTMAP,

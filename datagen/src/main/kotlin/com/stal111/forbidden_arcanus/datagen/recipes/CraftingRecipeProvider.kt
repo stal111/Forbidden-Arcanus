@@ -4,12 +4,14 @@ import com.stal111.forbidden_arcanus.core.init.ModBlocks
 import com.stal111.forbidden_arcanus.core.init.ModItems
 import com.stal111.forbidden_arcanus.data.FABlockFamilies
 import com.stal111.forbidden_arcanus.util.ModTags
+import net.minecraft.advancements.Advancement
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
 import net.minecraft.data.recipes.SingleItemRecipeBuilder
+import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
@@ -21,6 +23,7 @@ import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.item.crafting.CookingBookCategory
 import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.common.Tags
@@ -28,9 +31,9 @@ import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.valhelsia.dataforge.recipe.*
 
 class CraftingRecipeProvider(
-    lookupProvider: HolderLookup.Provider,
-    recipeOutput: RecipeOutput
-) : RecipeSubProvider(lookupProvider, recipeOutput) {
+    recipeOutput: BootstrapContext<Recipe<*>>,
+    advancementOutput: BootstrapContext<Advancement>
+) : RecipeSubProvider(recipeOutput, advancementOutput) {
     override fun buildRecipes() {
         FABlockFamilies.getAllFamilies()
             .filter { it.shouldGenerateCraftingRecipe() }

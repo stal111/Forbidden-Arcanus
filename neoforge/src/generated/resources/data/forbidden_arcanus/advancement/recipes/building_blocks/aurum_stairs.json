@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:aurum_stairs"
+        "recipes": "forbidden_arcanus:aurum_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

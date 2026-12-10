@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:oak_wand"
+        "recipes": "forbidden_arcanus:oak_wand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

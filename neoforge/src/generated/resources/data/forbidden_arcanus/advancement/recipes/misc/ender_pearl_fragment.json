@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:ender_pearl_fragment"
+        "recipes": "forbidden_arcanus:ender_pearl_fragment"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

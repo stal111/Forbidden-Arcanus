@@ -8,7 +8,7 @@
           "name": "forbidden_arcanus:spawner_scrap"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "forbidden_arcanus:blocks/additions/spawner_scrap_addition"

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:arcane_edelwood_trapdoor"
+        "recipes": "forbidden_arcanus:arcane_edelwood_trapdoor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

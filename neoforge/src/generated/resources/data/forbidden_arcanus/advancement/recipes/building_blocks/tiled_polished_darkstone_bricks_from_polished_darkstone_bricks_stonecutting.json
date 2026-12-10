@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:tiled_polished_darkstone_bricks_from_polished_darkstone_bricks_stonecutting"
+        "recipes": "forbidden_arcanus:tiled_polished_darkstone_bricks_from_polished_darkstone_bricks_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

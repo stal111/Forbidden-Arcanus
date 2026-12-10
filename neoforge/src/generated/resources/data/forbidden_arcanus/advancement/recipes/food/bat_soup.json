@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:bat_soup"
+        "recipes": "forbidden_arcanus:bat_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

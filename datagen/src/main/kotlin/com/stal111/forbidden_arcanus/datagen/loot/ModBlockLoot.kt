@@ -6,9 +6,8 @@ import com.stal111.forbidden_arcanus.common.block.properties.ObeliskPart
 import com.stal111.forbidden_arcanus.core.init.ModBlocks
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents
 import com.stal111.forbidden_arcanus.core.init.ModItems
-import net.minecraft.core.HolderLookup
-import net.minecraft.core.registries.Registries
 import net.minecraft.data.loot.BlockLootSubProvider
+import net.minecraft.data.loot.LootTableSubProvider
 import net.minecraft.world.flag.FeatureFlags
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
@@ -25,14 +24,14 @@ import net.minecraft.world.level.storage.loot.functions.CopyBlockState
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
 class ModBlockLoot(
-    lookupProvider: HolderLookup.Provider,
-    val blocks: List<() -> Block>
-) : BlockLootSubProvider(setOf(), FeatureFlags.DEFAULT_FLAGS, lookupProvider) {
+    context: LootTableSubProvider.Context,
+    val blockList: List<() -> Block>
+) : BlockLootSubProvider(setOf(), FeatureFlags.DEFAULT_FLAGS, context) {
 
     override fun generate() {
         dropSelf(ModBlocks.DARKSTONE.get())
@@ -217,22 +216,21 @@ class ModBlockLoot(
         dropPottedContents(ModBlocks.POTTED_YELLOW_ORCHID.get())
     }
 
-    private fun hasShearsOrSilkTouch() = this.hasShears().or(this.hasSilkTouch())
+    private fun hasShearsOrSilkTouch() = AnyOfCondition.Builder().or(this.hasShears()).or(this.hasSilkTouch());
 
     private fun doesNotHaveShearsOrSilkTouch() = this.hasShearsOrSilkTouch().invert()
 
     private fun createNuggetyAurumLeavesDrops(leaves: Block, sapling: Block, vararg chances: Float): LootTable.Builder {
-        val registryLookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT)
 
         return this.createLeavesDrops(leaves, sapling, *chances).withPool(
             LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1f))
+                .setRolls(ContextIntProviders.exactly(1))
                 .`when`(this.doesNotHaveShearsOrSilkTouch())
                 .add(
                     this.applyExplosionCondition(
                         leaves, LootItem.lootTableItem(Items.GOLD_NUGGET).`when`(
                             BonusLevelTableCondition.bonusLevelFlatChance(
-                                registryLookup.getOrThrow(Enchantments.FORTUNE),
+                                enchantments.getOrThrow(Enchantments.FORTUNE),
                                 0.005f, 0.0055555557f, 0.00625f, 0.008333334f, 0.025f
                             )
                         )
@@ -244,7 +242,7 @@ class ModBlockLoot(
     private fun createHephaestusForge(block: Block) = LootTable.lootTable().withPool(
         this.applyExplosionCondition(
             block, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1f))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(
                     LootItem.lootTableItem(block).apply(
                         CopyBlockState.copyState(block).copy(ModBlockStateProperties.FORGE_TIER)
@@ -256,7 +254,7 @@ class ModBlockLoot(
     private fun createUtremJarDrops(block: Block) = LootTable.lootTable().withPool(
         this.applyExplosionCondition(
             block, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1f))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(
                     LootItem.lootTableItem(block).apply(
                         CopyComponentsFunction
@@ -269,7 +267,7 @@ class ModBlockLoot(
 
     private fun createClibanoFrameTable() = LootTable.lootTable().withPool(
         LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1f))
+            .setRolls(ContextIntProviders.exactly(1))
             .add(DynamicLoot.dynamicEntry(AbstractClibanoFrameBlock.DYNAMIC_DROP_ID))
     )
 
@@ -278,14 +276,10 @@ class ModBlockLoot(
         applyExplosionDecay(
             block,
             LootItem.lootTableItem(ModItems.ASTERITE_CHUNK)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
-                .apply(
-                    ApplyBonusCount.addOreBonusCount(
-                        this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)
-                    )
-                )
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
+                .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
         )
     )
 
-    override fun getKnownBlocks() = blocks.map { it() }
+    override fun getKnownBlocks() = blockList.map { it() }
 }

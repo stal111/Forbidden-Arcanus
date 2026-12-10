@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:dark_nether_star"
+        "recipes": "forbidden_arcanus:dark_nether_star"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -38,7 +38,7 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addHelper(Registries.CREATIVE_MODE_TAB, ModCreativeModeTabs.class);
         this.addHelper(Registries.MENU, ModMenuTypes.class);
         this.addHelper(Registries.POINT_OF_INTEREST_TYPE, ModPOITypes.class);
-        this.addHelper(Registries.FEATURE, ModFeatureTypes.class);
+        this.addHelper(Registries.FEATURE_TYPE, ModFeatureTypes.class);
         this.addHelper(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities.class);
         this.addHelper(Registries.MOB_EFFECT, ModMobEffects.class);
         this.addHelper(Registries.RECIPE_TYPE, ModRecipeTypes.class);

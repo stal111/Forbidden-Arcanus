@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:weighted",
+  "entries": [
+    {
+      "data": "forbidden_arcanus:aurum_leaves",
+      "weight": 4
+    },
+    {
+      "data": "forbidden_arcanus:nuggety_aurum_leaves",
+      "weight": 1
+    }
+  ]
+}

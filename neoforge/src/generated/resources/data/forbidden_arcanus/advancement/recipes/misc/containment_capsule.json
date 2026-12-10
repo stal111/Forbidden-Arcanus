@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "forbidden_arcanus:containment_capsule"
+        "recipes": "forbidden_arcanus:containment_capsule"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
