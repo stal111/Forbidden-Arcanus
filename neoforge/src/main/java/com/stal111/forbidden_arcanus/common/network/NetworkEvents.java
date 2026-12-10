@@ -19,7 +19,7 @@ public class NetworkEvents {
     private void registerPackets(RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar(ForbiddenArcanus.MOD_ID).versioned("1.0");
 
-        registrar.playToClient(InsertMoltenMaterialPayload.TYPE, InsertMoltenMaterialPayload.STREAM_CODEC, InsertMoltenMaterialPayload::handle);
+        registrar.playToClient(SyncClibanoMaterialsPayload.TYPE, SyncClibanoMaterialsPayload.STREAM_CODEC, SyncClibanoMaterialsPayload::handle);
         registrar.playToClient(SpawnParticlePayload.TYPE, SpawnParticlePayload.STREAM_CODEC, SpawnParticlePayload::handle);
 
         registrar.playToServer(CraftWandPayload.TYPE, CraftWandPayload.STREAM_CODEC, CraftWandPayload::handle);

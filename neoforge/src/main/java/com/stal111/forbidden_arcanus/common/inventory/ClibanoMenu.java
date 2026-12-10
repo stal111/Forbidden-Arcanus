@@ -13,19 +13,23 @@ import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorage;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorages;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
+import com.stal111.forbidden_arcanus.common.network.clientbound.SyncClibanoMaterialsPayload;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.other.ModMenuTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipePropertySet;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import org.jspecify.annotations.Nullable;
 
 public class ClibanoMenu extends AbstractContainerMenu {
 
@@ -42,11 +46,13 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private static final int INV_SLOT_END = 41;
 
     private final ContainerLevelAccess levelAccess;
+    private final @Nullable ServerPlayer serverPlayer;
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
     private final RecipePropertySet acceptedInputs;
 
     private final ContainerData data;
+    private int lastSyncedMaterialRevision;
 
     public ClibanoMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buffer) {
         this(containerId, playerInventory, new FuelItemHandler(), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
@@ -55,7 +61,9 @@ public class ClibanoMenu extends AbstractContainerMenu {
     public ClibanoMenu(int containerId, Inventory playerInventory, FuelItemHandler fuelHandler, ItemStacksResourceHandler inputInventory, ItemStacksResourceHandler essenceInputInventory, ResultSlotItemHandler resultInventory, ContainerData data, ContainerLevelAccess levelAccess, MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
         super(ModMenuTypes.CLIBANO.get(), containerId);
         this.levelAccess = levelAccess;
+        this.serverPlayer = playerInventory.player instanceof ServerPlayer player ? player : null;
         this.materialStorage = materialStorage;
+        this.lastSyncedMaterialRevision = materialStorage.getRevision();
         this.selectedSlotState = selectedSlotState;
         this.acceptedInputs = playerInventory.player.level().recipeAccess().propertySet(FARecipePropertySets.CLIBANO_MELTING_INPUT);
 
@@ -143,6 +151,29 @@ public class ClibanoMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return stillValid(this.levelAccess, player, ModBlocks.CLIBANO_MAIN_PART.get());
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+
+        if (this.serverPlayer != null && this.materialStorage.getRevision() != this.lastSyncedMaterialRevision) {
+            this.syncMaterials();
+        }
+    }
+
+    @Override
+    public void sendAllDataToRemote() {
+        super.sendAllDataToRemote();
+
+        if (this.serverPlayer != null) {
+            this.syncMaterials();
+        }
+    }
+
+    private void syncMaterials() {
+        this.lastSyncedMaterialRevision = this.materialStorage.getRevision();
+        PacketDistributor.sendToPlayer(this.serverPlayer, new SyncClibanoMaterialsPayload(this.containerId, this.materialStorage));
     }
 
     public MaterialStorage getStoredMaterials() {

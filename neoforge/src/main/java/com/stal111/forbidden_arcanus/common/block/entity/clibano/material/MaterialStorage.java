@@ -30,6 +30,7 @@ public class MaterialStorage {
     ).map(MaterialStorage::new, storage -> storage.map);
 
     private final Object2IntLinkedOpenHashMap<Holder<MoltenMaterialType>> map;
+    private int revision;
 
     public MaterialStorage(Object2IntLinkedOpenHashMap<Holder<MoltenMaterialType>> map) {
         this.map = map;
@@ -43,10 +44,21 @@ public class MaterialStorage {
         int newAmount = Mth.clamp(this.map.getInt(material) + amount, 0, material.value().maxAmount());
 
         this.map.put(material, newAmount);
+        this.revision++;
     }
 
     public void insert(MoltenMaterial material) {
         this.insert(material.type(), material.amount());
+    }
+
+    public void copyFrom(MaterialStorage other) {
+        this.map.clear();
+        this.map.putAll(other.map);
+        this.revision++;
+    }
+
+    public int getRevision() {
+        return this.revision;
     }
 
     public boolean canFit(MoltenMaterial material) {

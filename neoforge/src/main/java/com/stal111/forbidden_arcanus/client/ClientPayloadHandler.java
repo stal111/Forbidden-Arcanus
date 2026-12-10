@@ -2,7 +2,7 @@ package com.stal111.forbidden_arcanus.client;
 
 import com.stal111.forbidden_arcanus.client.gui.screen.ClibanoScreen;
 import com.stal111.forbidden_arcanus.common.inventory.ClibanoMenu;
-import com.stal111.forbidden_arcanus.common.network.clientbound.InsertMoltenMaterialPayload;
+import com.stal111.forbidden_arcanus.common.network.clientbound.SyncClibanoMaterialsPayload;
 import com.stal111.forbidden_arcanus.common.network.clientbound.SpawnParticlePayload;
 import com.stal111.forbidden_arcanus.core.init.ModParticles;
 import net.minecraft.client.Minecraft;
@@ -37,11 +37,11 @@ public final class ClientPayloadHandler {
         return INSTANCE;
     }
 
-    public void handle(InsertMoltenMaterialPayload payload, IPayloadContext context) {
+    public void handle(SyncClibanoMaterialsPayload payload, IPayloadContext context) {
         Player player = context.player();
 
-        if (player.hasContainerOpen() && player.containerMenu instanceof ClibanoMenu menu) {
-            menu.getStoredMaterials().insert(payload.material());
+        if (player.hasContainerOpen() && player.containerMenu instanceof ClibanoMenu menu && menu.containerId == payload.containerId()) {
+            menu.getStoredMaterials().copyFrom(payload.materials());
 
             if (this.minecraft.gui.screen() instanceof ClibanoScreen screen) {
                 screen.getMaterialList().updateSlots();
