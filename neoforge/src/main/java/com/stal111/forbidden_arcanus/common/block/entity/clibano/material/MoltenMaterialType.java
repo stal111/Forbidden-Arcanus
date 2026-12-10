@@ -20,5 +20,5 @@ public record MoltenMaterialType(ItemStackTemplate result, int maxAmount) {
 
     public static final Codec<Holder<MoltenMaterialType>> CODEC = RegistryCodecs.holder(FARegistries.MOLTEN_MATERIAL_TYPE, DIRECT_CODEC);
 
-    public static StreamCodec<RegistryFriendlyByteBuf, Holder<MoltenMaterialType>> STREAM_CODEC = ByteBufCodecs.holderRegistry(FARegistries.MOLTEN_MATERIAL_TYPE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, Holder<MoltenMaterialType>> STREAM_CODEC = ByteBufCodecs.holderRegistry(FARegistries.MOLTEN_MATERIAL_TYPE);
 }

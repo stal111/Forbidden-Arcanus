@@ -16,7 +16,6 @@ import com.stal111.forbidden_arcanus.common.essence.storage.SingleEssenceAccess;
 import com.stal111.forbidden_arcanus.common.inventory.ClibanoMenu;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoAlloyingRecipeInput;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.network.clientbound.InsertMoltenMaterialPayload;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
@@ -102,7 +101,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     private final EssenceInputResourceHandler essenceInputInventory = new EssenceInputResourceHandler(EssenceType.ECTOPLASM);
     private final ResultSlotItemHandler resultInventory = new ResultSlotItemHandler(_ -> this.setChanged());
 
-    public MaterialStorage storedMaterials = MaterialStorage.createEmpty();
+    private MaterialStorage storedMaterials = MaterialStorage.createEmpty();
     private EssenceStorage essenceStorage = EssenceStorages.CLIBANO_ECTOPLASM_EMPTY;
     private final SelectedSlotState selectedSlotState = new SelectedSlotState(() -> {
         this.resultProgress = 0;
@@ -169,15 +168,8 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private Direction frontDirection = Direction.NORTH;
 
-    private @Nullable Holder<EnhancerDefinition> enhancer;
-
     public ClibanoMainBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CLIBANO_MAIN.get(), pos, state);
-    }
-
-    @Override
-    public void onLoad() {
-//        this.enhancer = this.updateEnhancer();
     }
 
     @Override
@@ -393,7 +385,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     private void tryCreateResult(ServerLevel level, Holder<MoltenMaterialType> type) {
-        if (this.storedMaterials.getAmount(type) >= 9 && this.canAddToResultSlot(type.value().result())) {
+        if (this.storedMaterials.getAmount(type) >= MoltenMaterial.INGOT_AMOUNT && this.canAddToResultSlot(type.value().result())) {
             ItemStack result = this.resultInventory.getStack();
 
             this.resultProgress++;
@@ -407,7 +399,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
                     this.resultInventory.setStack(result);
                 }
 
-                this.insertMaterial(level, new MoltenMaterial(type, -9));
+                this.insertMaterial(level, new MoltenMaterial(type, -MoltenMaterial.INGOT_AMOUNT));
                 this.resultProgress = 0;
             }
         } else {
@@ -424,11 +416,11 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             return false;
         }
 
-        return this.resultInventory.getStack().getCount() < result.getMaxStackSize();
+        return result.getCount() < result.getMaxStackSize();
     }
 
     private void tryCreateAlloy(ServerLevel level, ResourceKey<Recipe<?>> resourceKey) {
-        level.recipeAccess().getRecipeFor(ModRecipeTypes.CLIBANO_ALLOYING.get(), new ClibanoAlloyingRecipeInput(this.storedMaterials.getAll()), level, resourceKey)
+        level.recipeAccess().getRecipeFor(ModRecipeTypes.CLIBANO_ALLOYING.get(), new ClibanoAlloyingRecipeInput(this.storedMaterials), level, resourceKey)
                 .map(RecipeHolder::value)
                 .filter(recipe -> this.canAddToResultSlot(recipe.result()))
                 .ifPresentOrElse(recipe -> {

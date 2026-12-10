@@ -43,7 +43,7 @@ public record ClibanoAlloyingRecipe(
     @Override
     public boolean matches(ClibanoAlloyingRecipeInput input, Level level) {
         for (MoltenMaterial requiredMaterial : this.requiredMaterials) {
-            if (input.materials().stream().noneMatch(material -> material.type().equals(requiredMaterial.type()) && material.amount() >= requiredMaterial.amount())) {
+            if (input.storage().getAmount(requiredMaterial.type()) < requiredMaterial.amount()) {
                 return false;
             }
         }

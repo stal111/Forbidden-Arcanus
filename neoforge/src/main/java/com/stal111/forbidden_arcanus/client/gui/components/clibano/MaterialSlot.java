@@ -48,7 +48,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
 
         if (this.isHovered()) {
             Component amount = getAmountComponent(this.material);
-            MutableComponent capacity = Component.literal("Capacity: " + this.material.type().value().maxAmount() / 9).withStyle(ChatFormatting.GRAY);
+            MutableComponent capacity = Component.literal("Capacity: " + this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT).withStyle(ChatFormatting.GRAY);
 
             guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, List.of(amount, capacity), Optional.empty(), x, y);
         }
@@ -56,8 +56,8 @@ public class MaterialSlot extends AbstractClibanoSlot {
 
     public static Component getAmountComponent(MoltenMaterial material) {
         int amount = material.amount();
-        int ingots = amount / 9;
-        int residue = amount % 9;
+        int ingots = amount / MoltenMaterial.INGOT_AMOUNT;
+        int residue = amount % MoltenMaterial.INGOT_AMOUNT;
 
         MutableComponent component = Component.literal(ingots + " ").append(material.type().value().result().create().getItemName());
 

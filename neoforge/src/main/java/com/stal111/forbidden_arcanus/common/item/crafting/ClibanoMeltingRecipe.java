@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.common.item.crafting;
 
-import com.google.errorprone.annotations.DoNotCall;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoCookingTimes;
@@ -11,7 +10,6 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -59,15 +57,10 @@ public class ClibanoMeltingRecipe implements Recipe<SingleRecipeInput> {
 
     public static final ClibanoCookingTimes DEFAULT_COOKING_TIMES = ClibanoCookingTimes.of(100);
 
-    private boolean enhancerMatches(HolderSet<EnhancerDefinition> enhancers) {
-        return this.requiredEnhancer == null || enhancers.contains(this.requiredEnhancer);
-    }
-
     public Ingredient ingredient() {
         return this.ingredient;
     }
 
-    @DoNotCall
     @Override
     public boolean matches(@NotNull SingleRecipeInput recipeInput, @NotNull Level level) {
         return this.ingredient.test(recipeInput.item());

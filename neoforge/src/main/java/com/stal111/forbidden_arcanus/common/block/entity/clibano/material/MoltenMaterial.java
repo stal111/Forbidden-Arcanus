@@ -11,6 +11,8 @@ import net.minecraft.util.ExtraCodecs;
 
 public record MoltenMaterial(Holder<MoltenMaterialType> type, int amount) {
 
+    public static final int INGOT_AMOUNT = 9;
+
     public static final Codec<MoltenMaterial> CODEC = RecordCodecBuilder.<MoltenMaterial>create(instance -> instance.group(
             MoltenMaterialType.CODEC.fieldOf("type").forGetter(MoltenMaterial::type),
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("amount").forGetter(MoltenMaterial::amount)

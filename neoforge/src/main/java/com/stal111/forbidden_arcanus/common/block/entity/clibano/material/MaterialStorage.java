@@ -12,7 +12,7 @@ import java.util.List;
 
 public class MaterialStorage {
 
-    public static Codec<MaterialStorage> CODEC = MoltenMaterial.CODEC.listOf().xmap(
+    public static final Codec<MaterialStorage> CODEC = MoltenMaterial.CODEC.listOf().xmap(
             list -> {
                 var map = new Object2IntLinkedOpenHashMap<Holder<MoltenMaterialType>>();
                 for (var material : list) {
@@ -46,9 +46,7 @@ public class MaterialStorage {
     }
 
     public void insert(MoltenMaterial material) {
-        int newAmount = Mth.clamp(this.map.getInt(material.type()) + material.amount(), 0, material.type().value().maxAmount());
-
-        this.map.put(material.type(), newAmount);
+        this.insert(material.type(), material.amount());
     }
 
     public boolean canFit(MoltenMaterial material) {
