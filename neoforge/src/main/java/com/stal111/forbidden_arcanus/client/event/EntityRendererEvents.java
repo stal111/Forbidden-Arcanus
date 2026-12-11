@@ -4,6 +4,8 @@ import com.stal111.forbidden_arcanus.client.model.*;
 import com.stal111.forbidden_arcanus.client.renderer.block.BlackHoleRenderer;
 import com.stal111.forbidden_arcanus.client.renderer.block.ObsidianSkullRenderer;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.object.boat.BoatModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -41,5 +43,13 @@ public class EntityRendererEvents {
         event.registerLayerDefinition(FAModelLayers.OBSIDIAN_SKULL, ObsidianSkullRenderer::createObsidianSkullLayer);
         event.registerLayerDefinition(FAModelLayers.DETAILED_OBSIDIAN_SKULL, ObsidianSkullRenderer::createDetailedObsidianSkullLayer);
         event.registerLayerDefinition(FAModelLayers.FORBIDDENOMICON, AbstractForbiddenomiconModel::createBodyLayer);
+
+        LayerDefinition boatModel = BoatModel.createBoatModel();
+        LayerDefinition chestBoatModel = BoatModel.createChestBoatModel();
+
+        event.registerLayerDefinition(FAModelLayers.AURUM_BOAT, () -> boatModel);
+        event.registerLayerDefinition(FAModelLayers.AURUM_CHEST_BOAT, () -> chestBoatModel);
+        event.registerLayerDefinition(FAModelLayers.EDELWOOD_BOAT, () -> boatModel);
+        event.registerLayerDefinition(FAModelLayers.EDELWOOD_CHEST_BOAT, () -> chestBoatModel);
     }
 }

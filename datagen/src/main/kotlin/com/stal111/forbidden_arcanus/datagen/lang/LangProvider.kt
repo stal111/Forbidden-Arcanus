@@ -237,10 +237,10 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, ForbiddenArcan
         addItem(ModItems.BOOM_ARROW, "Boom Arrow")
         addItem(ModItems.DRACO_ARCANUS_ARROW, "Draco Arcanus Arrow")
         addItem(ModItems.EDELWOOD_OIL, "Edelwood Oil")
-        //        addItem(ModItems.AURUM_BOAT, "Aurum Boat");
-//        addItem(ModItems.AURUM_CHEST_BOAT, "Aurum Chest Boat");
-//        addItem(ModItems.EDELWOOD_BOAT, "Edelwood Boat");
-//        addItem(ModItems.EDELWOOD_CHEST_BOAT, "Edelwood Chest Boat");
+        addItem(ModItems.AURUM_BOAT, "Aurum Boat")
+        addItem(ModItems.AURUM_CHEST_BOAT, "Aurum Boat with Chest")
+        addItem(ModItems.EDELWOOD_BOAT, "Edelwood Boat")
+        addItem(ModItems.EDELWOOD_CHEST_BOAT, "Edelwood Boat with Chest")
         addItem(ModItems.DRACO_ARCANUS_STAFF, "Draco Arcanus Staff")
         //        addItem(ModItems.DRACO_ARCANUS_SWORD, "Draco Arcanus Sword");
 //        addItem(ModItems.DRACO_ARCANUS_PICKAXE, "Draco Arcanus Pickaxe");

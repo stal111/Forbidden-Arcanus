@@ -16,9 +16,7 @@ public class ModDispenseBehaviors {
         DispenserBlock.registerBehavior(ModItems.ARCANE_BONE_MEAL.get(), new ArcaneBoneMealDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.AURUM_BOAT, new BoatDispenseItemBehavior(ModEntities.AURUM_BOAT.get()));
         DispenserBlock.registerBehavior(ModItems.EDELWOOD_BOAT, new BoatDispenseItemBehavior(ModEntities.EDELWOOD_BOAT.get()));
-        DispenserBlock.registerBehavior(ModItems.FUNGYSS_BOAT, new BoatDispenseItemBehavior(ModEntities.FUNGYSS_BOAT.get()));
         DispenserBlock.registerBehavior(ModItems.AURUM_CHEST_BOAT, new BoatDispenseItemBehavior(ModEntities.AURUM_CHEST_BOAT.get()));
         DispenserBlock.registerBehavior(ModItems.EDELWOOD_CHEST_BOAT, new BoatDispenseItemBehavior(ModEntities.EDELWOOD_CHEST_BOAT.get()));
-        DispenserBlock.registerBehavior(ModItems.FUNGYSS_CHEST_BOAT, new BoatDispenseItemBehavior(ModEntities.FUNGYSS_CHEST_BOAT.get()));
     }
 }

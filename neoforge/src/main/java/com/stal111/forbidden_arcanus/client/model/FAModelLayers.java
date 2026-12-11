@@ -23,5 +23,8 @@ public class FAModelLayers {
     public static final ModelLayerLocation QUANTUM_LIGHT_DOOR = new ModelLayerLocation(ForbiddenArcanus.identifier("quantum_light_door"), "main");
     public static final ModelLayerLocation QUANTUM_INJECTOR = new ModelLayerLocation(ForbiddenArcanus.identifier("quantum_injector"), "main");
     public static final ModelLayerLocation FORBIDDENOMICON = new ModelLayerLocation(ForbiddenArcanus.identifier("forbiddenomicon"), "main");
-
+    public static final ModelLayerLocation AURUM_BOAT = new ModelLayerLocation(ForbiddenArcanus.identifier("boat/aurum"), "main");
+    public static final ModelLayerLocation AURUM_CHEST_BOAT = new ModelLayerLocation(ForbiddenArcanus.identifier("chest_boat/aurum"), "main");
+    public static final ModelLayerLocation EDELWOOD_BOAT = new ModelLayerLocation(ForbiddenArcanus.identifier("boat/edelwood"), "main");
+    public static final ModelLayerLocation EDELWOOD_CHEST_BOAT = new ModelLayerLocation(ForbiddenArcanus.identifier("chest_boat/edelwood"), "main");
 }

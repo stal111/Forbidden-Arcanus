@@ -9,6 +9,7 @@ import com.stal111.forbidden_arcanus.client.gui.screen.ClibanoScreen;
 import com.stal111.forbidden_arcanus.client.gui.screen.HephaestusForgeScreen;
 import com.stal111.forbidden_arcanus.client.gui.screen.research.ResearchScreen;
 import com.stal111.forbidden_arcanus.client.gui.screen.wand.WandDeskScreen;
+import com.stal111.forbidden_arcanus.client.model.FAModelLayers;
 import com.stal111.forbidden_arcanus.client.particle.*;
 import com.stal111.forbidden_arcanus.client.renderer.EssenceBox;
 import com.stal111.forbidden_arcanus.client.renderer.block.*;
@@ -30,6 +31,7 @@ import com.stal111.forbidden_arcanus.core.init.other.ModMenuTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.object.skull.SkullModel;
 import net.minecraft.client.particle.HugeExplosionParticle;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.bus.api.IEventBus;
@@ -78,6 +80,10 @@ public class ClientSetup {
         helper.registerEntityRenderer(ModEntities.AUREAL_BOTTLE, ThrownItemRenderer::new);
         helper.registerEntityRenderer(ModEntities.DARK_TRADER, DarkTraderRenderer::new);
         helper.registerEntityRenderer(ModEntities.AUREAL_MISSILE, AurealMissileRenderer::new);
+        helper.registerEntityRenderer(ModEntities.AURUM_BOAT, context -> new BoatRenderer(context, FAModelLayers.AURUM_BOAT));
+        helper.registerEntityRenderer(ModEntities.AURUM_CHEST_BOAT, context -> new BoatRenderer(context, FAModelLayers.AURUM_CHEST_BOAT));
+        helper.registerEntityRenderer(ModEntities.EDELWOOD_BOAT, context -> new BoatRenderer(context, FAModelLayers.EDELWOOD_BOAT));
+        helper.registerEntityRenderer(ModEntities.EDELWOOD_CHEST_BOAT, context -> new BoatRenderer(context, FAModelLayers.EDELWOOD_CHEST_BOAT));
 
         for (ObsidianSkullType type : ObsidianSkullType.values()) {
             helper.registerSkullModel(type, (modelSet) -> new SkullModel(modelSet.bakeLayer(type.hasDetailedModel() ? DETAILED_OBSIDIAN_SKULL : OBSIDIAN_SKULL)), type.getTexture().texturePath());

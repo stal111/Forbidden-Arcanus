@@ -227,8 +227,6 @@ public class ModCreativeModeTabs {
                             output.accept(ModItems.AURUM_CHEST_BOAT);
                             output.accept(ModItems.EDELWOOD_BOAT);
                             output.accept(ModItems.EDELWOOD_CHEST_BOAT);
-                            output.accept(ModItems.FUNGYSS_BOAT);
-                            output.accept(ModItems.FUNGYSS_CHEST_BOAT);
 
                             output.accept(ModItems.BOOM_ARROW.get());
                             output.accept(ModItems.DRACO_ARCANUS_ARROW.get());
