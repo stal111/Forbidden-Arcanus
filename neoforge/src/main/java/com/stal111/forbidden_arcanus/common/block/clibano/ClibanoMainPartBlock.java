@@ -40,23 +40,6 @@ public class ClibanoMainPartBlock extends Block implements EntityBlock {
         return RenderShape.INVISIBLE;
     }
 
-    //TODO
-//
-//    @Override
-//    public void onRemove(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState newState, boolean isMoving) {
-//        if (state.is(newState.getBlock())) {
-//            return;
-//        }
-//
-//        if (level instanceof ServerLevel serverLevel && serverLevel.getBlockEntity(pos) instanceof ClibanoMainBlockEntity blockEntity) {
-//            Containers.dropContents(level, pos, blockEntity.getStacks());
-//
-//            blockEntity.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
-//
-//            super.onRemove(state, level, pos, newState, isMoving);
-//        }
-//    }
-
     public static void dismantle(Level level, BlockPos mainPos) {
         var positions = BlockPos.betweenClosed(mainPos.offset(-1, -1, -1), mainPos.offset(1, 1, 1));
 
