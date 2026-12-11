@@ -223,6 +223,13 @@ public class ModCreativeModeTabs {
                             output.accept(ModItems.EDELWOOD_MILK_BUCKET.get());
                             output.accept(ModItems.EDELWOOD_POWDER_SNOW_BUCKET.get());
 
+                            output.accept(ModItems.AURUM_BOAT);
+                            output.accept(ModItems.AURUM_CHEST_BOAT);
+                            output.accept(ModItems.EDELWOOD_BOAT);
+                            output.accept(ModItems.EDELWOOD_CHEST_BOAT);
+                            output.accept(ModItems.FUNGYSS_BOAT);
+                            output.accept(ModItems.FUNGYSS_CHEST_BOAT);
+
                             output.accept(ModItems.BOOM_ARROW.get());
                             output.accept(ModItems.DRACO_ARCANUS_ARROW.get());
                             output.accept(ModItems.EDELWOOD_OIL.get());

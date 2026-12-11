@@ -291,6 +291,14 @@ class CraftingRecipeProvider(
             it.requires(Items.ENDER_PEARL).unlockedBy(Items.ENDER_PEARL)
         }
 
+        woodenBoat(ModItems.AURUM_BOAT, ModBlocks.AURUM_PLANKS)
+        woodenBoat(ModItems.EDELWOOD_BOAT, ModBlocks.EDELWOOD_PLANKS)
+        woodenBoat(ModItems.FUNGYSS_BOAT, ModBlocks.FUNGYSS_PLANKS)
+
+        chestBoat(ModItems.AURUM_CHEST_BOAT, ModItems.AURUM_BOAT)
+        chestBoat(ModItems.EDELWOOD_CHEST_BOAT, ModItems.EDELWOOD_BOAT)
+        chestBoat(ModItems.FUNGYSS_CHEST_BOAT, ModItems.FUNGYSS_BOAT)
+
         //Smelting Recipes
         this.add(
             SimpleCookingRecipeBuilder.smelting(

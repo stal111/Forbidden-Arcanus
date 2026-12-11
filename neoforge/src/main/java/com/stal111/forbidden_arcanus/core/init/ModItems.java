@@ -30,6 +30,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.item.ItemEntrySet;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.item.ItemRegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.item.ItemRegistryHelper;
@@ -133,13 +134,12 @@ public class ModItems {
     public static final ItemRegistryEntry<Item> EDELWOOD_OIL = HELPER.register("edelwood_oil", Item::new, () -> new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
     public static final ItemRegistryEntry<Item> APPLY_MODIFIER_SMITHING_TEMPLATE = HELPER.register("apply_modifier_smithing_template", SmithingTemplateConstants::createApplyModifierTemplate, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final ItemRegistryEntry<Item> OMEGA_ARCOIN = HELPER.register("omega_arcoin", Item::new, Item.Properties::new);
-    //TODO: boats
-//    public static final ItemRegistryEntry<BoatItem> AURUM_BOAT = HELPER.register("aurum_boat", () -> new ModBoatItem(false, ModBoat.Type.AURUM, new Item.Properties().stacksTo(1)));
-//    public static final ItemRegistryEntry<BoatItem> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", () -> new ModBoatItem(true, ModBoat.Type.AURUM, new Item.Properties().stacksTo(1)));
-//    public static final ItemRegistryEntry<BoatItem> EDELWOOD_BOAT = HELPER.register("edelwood_boat", () -> new ModBoatItem(false, ModBoat.Type.EDELWOOD, new Item.Properties().stacksTo(1)));
-//    public static final ItemRegistryEntry<BoatItem> EDELWOOD_CHEST_BOAT = HELPER.register("edelwood_chest_boat", () -> new ModBoatItem(true, ModBoat.Type.EDELWOOD, new Item.Properties().stacksTo(1)));
-    //public static final ItemRegistryEntry<BoatItem> FUNGYSS_BOAT = HELPER.register("fungyss_boat", () -> new ModBoatItem(false, ModBoat.Type.FUNGYSS, new Item.Properties().stacksTo(1)));
-    //public static final ItemRegistryEnftry<BoatItem> FUNGYSS_CHEST_BOAT = HELPER.register("fungyss_chest_boat", () -> new ModBoatItem(true, ModBoat.Type.FUNGYSS, new Item.Properties().stacksTo(1)));
+    public static final ItemRegistryEntry<Item> AURUM_BOAT = HELPER.register("aurum_boat", () -> new BoatItem(ModEntities.AURUM_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+    public static final ItemRegistryEntry<Item> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", () -> new BoatItem(ModEntities.AURUM_CHEST_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+    public static final ItemRegistryEntry<Item> EDELWOOD_BOAT = HELPER.register("edelwood_boat", () -> new BoatItem(ModEntities.EDELWOOD_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+    public static final ItemRegistryEntry<Item> EDELWOOD_CHEST_BOAT = HELPER.register("edelwood_chest_boat", () -> new BoatItem(ModEntities.EDELWOOD_CHEST_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+    public static final ItemRegistryEntry<Item> FUNGYSS_BOAT = HELPER.register("fungyss_boat", () -> new BoatItem(ModEntities.FUNGYSS_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
+    public static final ItemRegistryEntry<Item> FUNGYSS_CHEST_BOAT = HELPER.register("fungyss_chest_boat", () -> new BoatItem(ModEntities.FUNGYSS_CHEST_BOAT.get(), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)));
 
     public static final ItemRegistryEntry<EctoplasmExtractorItem> ECTO_BLASTER = HELPER.register("ecto_blaster", EctoplasmExtractorItem::new, () -> new Item.Properties().stacksTo(1).component(ModDataComponents.ESSENCE_STORAGE, EssenceStorages.ECTO_BLASTER_EMPTY));
     public static final ItemRegistryEntry<MagicWandItem> OAK_WAND = HELPER.register("oak_wand", MagicWandItem::new, () -> new Item.Properties().stacksTo(1).requiredFeatures(ForbiddenArcanus.PREVIEW).component(ModDataComponents.SHOWS_AUREAL_METER, Unit.INSTANCE).component(ModDataComponents.ESSENCE_COST, EssenceCosts.WAND));

@@ -10,6 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.EntityRegistryHelper;
 
@@ -34,5 +36,10 @@ public class ModEntities {
     public static final RegistryEntry<EntityType<?>, EntityType<ThrownAurealBottle>> AUREAL_BOTTLE = HELPER.register("aureal_bottle", EntityType.Builder.<ThrownAurealBottle>of(ThrownAurealBottle::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
     public static final RegistryEntry<EntityType<?>, EntityType<DarkTrader>> DARK_TRADER = HELPER.register("dark_trader", EntityType.Builder.of(DarkTrader::new, MobCategory.CREATURE).requiredFeatures().sized(0.35F, 0.6F).clientTrackingRange(8));
     public static final RegistryEntry<EntityType<?>, EntityType<AurealMissile>> AUREAL_MISSILE = HELPER.register("aureal_missile", EntityType.Builder.<AurealMissile>of(AurealMissile::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(4).updateInterval(10));
-
+    public static final RegistryEntry<EntityType<?>, EntityType<Boat>> AURUM_BOAT = HELPER.register("aurum_boat", EntityType.Builder.<Boat>of((entityType, level) -> new Boat(entityType, level, ModItems.AURUM_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final RegistryEntry<EntityType<?>, EntityType<ChestBoat>> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", EntityType.Builder.<ChestBoat>of((entityType, level) -> new ChestBoat(entityType, level, ModItems.AURUM_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final RegistryEntry<EntityType<?>, EntityType<Boat>> EDELWOOD_BOAT = HELPER.register("edelwood_boat", EntityType.Builder.<Boat>of((entityType, level) -> new Boat(entityType, level, ModItems.EDELWOOD_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final RegistryEntry<EntityType<?>, EntityType<ChestBoat>> EDELWOOD_CHEST_BOAT = HELPER.register("edelwood_chest_boat", EntityType.Builder.<ChestBoat>of((entityType, level) -> new ChestBoat(entityType, level, ModItems.EDELWOOD_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final RegistryEntry<EntityType<?>, EntityType<Boat>> FUNGYSS_BOAT = HELPER.register("fungyss_boat", EntityType.Builder.<Boat>of((entityType, level) -> new Boat(entityType, level, ModItems.FUNGYSS_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final RegistryEntry<EntityType<?>, EntityType<ChestBoat>> FUNGYSS_CHEST_BOAT = HELPER.register("fungyss_chest_boat", EntityType.Builder.<ChestBoat>of((entityType, level) -> new ChestBoat(entityType, level, ModItems.FUNGYSS_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
 }
