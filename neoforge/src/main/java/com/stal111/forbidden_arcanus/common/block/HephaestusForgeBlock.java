@@ -35,18 +35,18 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Hephaestus Forge Block <br>
@@ -89,14 +89,13 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
 
     public static ItemStack createItem(HephaestusForgeTier tier) {
         ItemStack stack = new ItemStack(ModBlocks.HEPHAESTUS_FORGE.get());
-        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(ModBlockStateProperties.FORGE_TIER, tier));
+        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(FORGE_TIER, tier));
 
         return stack;
     }
 
-    @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new HephaestusForgeBlockEntity(pos, state);
     }
 
@@ -104,7 +103,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         ItemStack stack = super.getCloneItemStack(level, pos, state, includeData, player);
 
-        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(FORGE_TIER, state.getValue(FORGE_TIER)));
+        stack.update(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY, properties -> properties.with(FORGE_TIER, state.getValue(FORGE_TIER)));
 
         return stack;
     }
@@ -114,10 +113,14 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         return SHAPE;
     }
 
-    @Nullable
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+
+        return this.defaultBlockState()
+                .setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER)
+                .setValue(ACTIVATED, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN.matches(level, pos.below()));
     }
 
     @Override
@@ -146,14 +149,18 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult result) {
-        state = this.updateState(state, level, pos);
-
         RitualStarter ritualStarter = stack.get(ModDataComponents.RITUAL_STARTER);
 
-        if (state.getValue(ACTIVATED) && ritualStarter != null && level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
-            level.playSound(player, pos, ritualStarter.soundEvent().value(), SoundSource.PLAYERS, 0.85F, level.getRandom().nextFloat() * 0.15F + 0.9F);
+        if (ritualStarter == null) {
+            return super.useItemOn(stack, state, level, pos, player, hand, result);
+        }
 
+        state = this.updateState(state, level, pos);
+
+        if (state.getValue(ACTIVATED) && level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity && blockEntity.canStartRitual() && !blockEntity.hasActiveRitual()) {
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer && blockEntity.startRitual(serverLevel, serverPlayer)) {
+                level.playSound(null, pos, ritualStarter.soundEvent().value(), SoundSource.PLAYERS, 0.85F, level.getRandom().nextFloat() * 0.15F + 0.9F);
+
                 stack.hurtAndBreak(ritualStarter.damagePerRitual(), player, hand.asEquipmentSlot());
             }
 
@@ -164,24 +171,23 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
     }
 
     public BlockState updateState(BlockState state, Level level, BlockPos pos) {
-        if (level.isClientSide()) {
-            return state;
-        }
-
         boolean matches = ModBlockPatterns.BASE_HEPHAESTUS_PATTERN.matches(level, pos.below());
 
         if (state.getValue(ACTIVATED) != matches) {
             BlockState updated = state.setValue(ACTIVATED, matches);
-            level.setBlockAndUpdate(pos, updated);
+
+            if (!level.isClientSide()) {
+                level.setBlockAndUpdate(pos, updated);
+            }
+
             return updated;
         }
 
         return state;
     }
 
-    @Nullable
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
         if (level.isClientSide()) {
             return BaseEntityBlock.createTickerHelper(blockEntityType, ModBlockEntities.HEPHAESTUS_FORGE.get(), HephaestusForgeBlockEntity::clientTick);
         }
@@ -189,12 +195,8 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
     }
 
     @Override
-    public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
-        super.triggerEvent(state, level, pos, id, param);
-
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-
-        return blockEntity != null && blockEntity.triggerEvent(id, param);
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+        return false;
     }
 
     @Override
