@@ -474,14 +474,26 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
     }
 
     private fun createPillar(block: Block) {
-        val dispatch = PropertyDispatch.initial(ModBlockStateProperties.PILLAR_TYPE, RotatedPillarBlock.AXIS)
-            .generate { part, axis ->
-                plainVariant(ForbiddenArcanus.identifier("block/arcane_polished_darkstone_pillar" + (if (part == PillarType.SINGLE) "" else "_" + (if (axis === Direction.Axis.Z) part.opposite else part).serializedName)))
-                    .with(if (axis === Direction.Axis.X) BlockModelGenerators.Y_ROT_90 else BlockModelGenerators.NOP)
-                    .with(if (axis === Direction.Axis.Y) BlockModelGenerators.NOP else BlockModelGenerators.X_ROT_90)
+        val modelDispatch = PropertyDispatch.initial(ModBlockStateProperties.PILLAR_TYPE)
+            .generate { part ->
+                val model = if (part == PillarType.SINGLE) {
+                    ModelLocationUtils.getModelLocation(block)
+                } else {
+                    ModelLocationUtils.getModelLocation(block, "_${part.serializedName}")
+                }
+                plainVariant(model)
             }
 
-        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(dispatch))
+        val rotationDispatch = PropertyDispatch.modify(RotatedPillarBlock.AXIS)
+            .select(Direction.Axis.Y, BlockModelGenerators.NOP)
+            .select(Direction.Axis.X, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_90))
+            .select(Direction.Axis.Z, BlockModelGenerators.X_ROT_270)
+
+        this.blockStateOutput.accept(
+            MultiVariantGenerator.dispatch(block)
+                .with(modelDispatch)
+                .with(rotationDispatch)
+        )
     }
 
     private fun createHollowLog(block: Block) {
