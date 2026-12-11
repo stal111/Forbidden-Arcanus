@@ -5,13 +5,14 @@ import com.stal111.forbidden_arcanus.common.block.properties.PillarType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Util;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -25,9 +26,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.EnumMap;
 import java.util.Map;
-import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * @author stal111
@@ -38,41 +38,70 @@ public class PillarBlock extends RotatedPillarBlock implements SimpleWaterlogged
     public static final EnumProperty<PillarType> TYPE = ModBlockStateProperties.PILLAR_TYPE;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    private static final VoxelShape[] SHAPE_PARTS = {
-            Block.box(0, 0, 14, 16, 16, 16),
-            Block.box(1, 1, 13, 15, 15, 14),
-            Block.box(2, 2, 0, 14, 14, 16),
-            Block.box(0, 0, 0, 16, 16, 2),
-            Block.box(1, 1, 2, 15, 15, 3)
-    };
+    private static final Map<Direction.Axis, VoxelShape> SHAFTS = Shapes.rotateAllAxis(Block.boxZ(12.0, 0.0, 16.0));
+    private static final Map<Direction, VoxelShape> CAPS = Shapes.rotateAll(Shapes.or(
+            Block.boxZ(16.0, 0.0, 2.0),
+            Block.boxZ(14.0, 2.0, 3.0)
+    ));
 
-    private static final EnumMap<PillarType, Map<Direction.Axis, VoxelShape>> SHAPES = Util.make(new EnumMap<>(PillarType.class), map -> {
-        map.put(PillarType.MIDDLE, Shapes.rotateAllAxis(SHAPE_PARTS[2]));
-        map.put(PillarType.TOP, Shapes.rotateAllAxis(Shapes.or(SHAPE_PARTS[0], SHAPE_PARTS[1], SHAPE_PARTS[2])));
-        map.put(PillarType.BOTTOM, Shapes.rotateAllAxis(Shapes.or(SHAPE_PARTS[3], SHAPE_PARTS[4], SHAPE_PARTS[2])));
-        map.put(PillarType.SINGLE, Shapes.rotateAllAxis(Shapes.or(SHAPE_PARTS[0], SHAPE_PARTS[1], SHAPE_PARTS[2], SHAPE_PARTS[3], SHAPE_PARTS[4])));
-    });
+    private final Function<BlockState, VoxelShape> shapes;
 
     public PillarBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(TYPE, PillarType.SINGLE).setValue(AXIS, Direction.Axis.Y).setValue(WATERLOGGED, false));
+        this.shapes = this.makeShapes();
+    }
+
+    private Function<BlockState, VoxelShape> makeShapes() {
+        return this.getShapeForEachState(state -> {
+            Direction.Axis axis = state.getValue(AXIS);
+            VoxelShape shaft = SHAFTS.get(axis);
+
+            return switch (state.getValue(TYPE)) {
+                case MIDDLE -> shaft;
+                case TOP -> Shapes.or(shaft, CAPS.get(Direction.get(Direction.AxisDirection.POSITIVE, axis)));
+                case BOTTOM -> Shapes.or(shaft, CAPS.get(Direction.get(Direction.AxisDirection.NEGATIVE, axis)));
+                case SINGLE -> Shapes.or(
+                        shaft,
+                        CAPS.get(Direction.get(Direction.AxisDirection.POSITIVE, axis)),
+                        CAPS.get(Direction.get(Direction.AxisDirection.NEGATIVE, axis))
+                );
+            };
+        }, WATERLOGGED);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        PillarType type = state.getValue(TYPE);
-
-        if (state.getValue(AXIS) == Direction.Axis.X) {
-            type = type.getOpposite();
-        }
-
-        return SHAPES.get(type).get(state.getValue(AXIS));
+        return this.shapes.apply(state);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean flag = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return Objects.requireNonNull(super.getStateForPlacement(context)).setValue(WATERLOGGED, flag);
+        LevelReader level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = this.defaultBlockState()
+                .setValue(AXIS, context.getClickedFace().getAxis())
+                .setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER);
+
+        return state.setValue(TYPE, calculatePillarType(state, level, pos));
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        Direction rotated = rotation.rotate(Direction.get(Direction.AxisDirection.POSITIVE, state.getValue(AXIS)));
+
+        return state
+                .setValue(AXIS, rotated.getAxis())
+                .setValue(TYPE, rotated.getAxisDirection() == Direction.AxisDirection.NEGATIVE ? state.getValue(TYPE).getOpposite() : state.getValue(TYPE));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        Direction mirrored = mirror.mirror(Direction.get(Direction.AxisDirection.POSITIVE, state.getValue(AXIS)));
+
+        return mirrored.getAxisDirection() == Direction.AxisDirection.NEGATIVE
+                ? state.setValue(TYPE, state.getValue(TYPE).getOpposite())
+                : state;
     }
 
     @Override
