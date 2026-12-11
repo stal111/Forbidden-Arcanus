@@ -13,8 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerPotBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -35,18 +33,8 @@ public class CommonSetup {
         event.enqueueWork(() -> {
             ModWoodTypes.registerWoodTypes();
 
-//            CompostableRegistry.register();
-
             ModFlammables.registerFlammables();
             ModDispenseBehaviors.registerDispenseBehaviors();
-
-            //TODO
-            FlowerPotBlock flowerPotBlock = (FlowerPotBlock) Blocks.FLOWER_POT;
-
-//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("fungyss"), ModBlocks.POTTED_FUNGYSS);
-//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("aurum_sapling"), ModBlocks.POTTED_AURUM_SAPLING);
-//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("growing_edelwood"), ModBlocks.POTTED_GROWING_EDELWOOD);
-//            flowerPotBlock.addPlant(ForbiddenArcanus.identifier("yellow_orchid"), ModBlocks.POTTED_YELLOW_ORCHID);
 
             FARecipePropertySets.addToMap();
         });
