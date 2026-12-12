@@ -33,6 +33,7 @@ public class ModEnchantmentTagsProvider extends EnchantmentTagsProvider {
         this.tag(ModTags.Enchantments.MAGNETIZED_INCOMPATIBLE);
         this.tag(ModTags.Enchantments.DEMOLISHING_INCOMPATIBLE);
         this.tag(ModTags.Enchantments.AQUATIC_INCOMPATIBLE);
+        this.tag(ModTags.Enchantments.SOULBOUND_INCOMPATIBLE);
         this.tag(EnchantmentTags.NON_TREASURE).add(ModEnchantments.SOUL_LOOTING);
     }
 
