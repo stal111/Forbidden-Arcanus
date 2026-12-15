@@ -1,9 +1,10 @@
 package com.stal111.forbidden_arcanus.client.gui.screen.animation;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 public class ScreenAnimation implements Renderable {
 
@@ -53,10 +54,10 @@ public class ScreenAnimation implements Renderable {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         if (!this.active) {
             return;
         }
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.textures[(int) (this.animationTick / this.frameDuration)], this.x, this.y, this.width, this.height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.textures[(int) (this.animationTick / this.frameDuration)], this.x, this.y, this.width, this.height);
     }
 }

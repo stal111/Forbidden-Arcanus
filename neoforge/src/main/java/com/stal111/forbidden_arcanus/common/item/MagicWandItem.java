@@ -5,7 +5,6 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.ModSounds;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,6 +78,6 @@ public class MagicWandItem extends Item {
         if (!entity.isUsingItem() || !(entity.getUseItem().getItem() instanceof MagicWandItem)) {
             return 0.0F;
         }
-        return Mth.clamp(entity.getTicksUsingItem(partialTick) / CHARGE_DURATION, 0.0F, 1.0F);
+        return Math.clamp(entity.getTicksUsingItem(partialTick) / CHARGE_DURATION, 0.0F, 1.0F);
     }
 }

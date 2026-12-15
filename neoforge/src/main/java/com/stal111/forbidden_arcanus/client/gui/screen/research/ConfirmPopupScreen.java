@@ -3,10 +3,10 @@ package com.stal111.forbidden_arcanus.client.gui.screen.research;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,16 +43,16 @@ public class ConfirmPopupScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         guiGraphics.centeredText(this.font, this.title, this.width / 2, this.height / 2 - 10, -1);
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.width / 2 - 40, this.height / 2 - 17, 0, 0, 80, 34, 80, 34);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.width / 2 - 40, this.height / 2 - 17, 0, 0, 80, 34, 80, 34);
     }
 }

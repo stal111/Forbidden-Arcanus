@@ -1,13 +1,11 @@
 package com.stal111.forbidden_arcanus.core.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.stal111.forbidden_arcanus.common.item.modifier.ModifierHelper;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
@@ -34,8 +32,8 @@ public abstract class ScreenMixin {
     @Shadow
     public abstract int guiHeight();
 
-    @Shadow
-    public abstract void blitSprite(RenderPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height);
+//    @Shadow
+//    public abstract void blitSprite(RenderPipeline renderPipeline, Identifier location, int spriteWidth, int spriteHeight, int textureX, int textureY, int x, int y, int width, int height);
 
     //TODO
    // @Inject(at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;popMatrix()Lorg/joml/Matrix3x2fStack;"), method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Lnet/minecraft/world/item/ItemStack;)V")
@@ -66,16 +64,16 @@ public abstract class ScreenMixin {
 
             var texture = modifier.displaySettings().decorationTexture();
 
-            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 9, 9, j2 - 8, k2 - 8, 7, 7);
-            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 98, 9, j2 + width + 1, k2 - 8, 7, 7);
-
-            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 9, 17, j2 - 8, k2 + height + 1, 7, 7);
-            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 98, 17, j2 + width + 1, k2 + height + 1, 7, 7);
-
-            if (width >= 94) {
-                this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 26, 0, j2 + (width / 2) - 31, k2 - 16, 62, 15);
-                this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 26, 17, j2 + (width / 2) - 31, k2 + height + 1, 62, 15);
-            }
+//            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 9, 9, j2 - 8, k2 - 8, 7, 7);
+//            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 98, 9, j2 + width + 1, k2 - 8, 7, 7);
+//
+//            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 9, 17, j2 - 8, k2 + height + 1, 7, 7);
+//            this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 98, 17, j2 + width + 1, k2 + height + 1, 7, 7);
+//
+//            if (width >= 94) {
+//                this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 26, 0, j2 + (width / 2) - 31, k2 - 16, 62, 15);
+//                this.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 128, 32, 26, 17, j2 + (width / 2) - 31, k2 + height + 1, 62, 15);
+//            }
         });
     }
 }

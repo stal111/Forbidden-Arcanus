@@ -6,9 +6,9 @@ import com.stal111.forbidden_arcanus.client.gui.components.EssenceBarType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.inventory.ClibanoMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -63,29 +63,30 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
-        super.extractRenderState(guiGraphics, x, y, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
-        this.extractTooltip(guiGraphics, x, y);
+        //TODO
+//        this.extractTooltip(guiGraphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         // Lit Progress
         float litProgress = this.menu.getLitProgress();
         if (litProgress > 0.0F) {
             int height = Mth.ceil(litProgress * 17.0F);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITES.get(this.menu.getFireType()), 18, 18, 0, 17 - height, this.leftPos + 79, this.topPos + 58 + 17 - height, 18, height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITES.get(this.menu.getFireType()), 18, 18, 0, 17 - height, this.leftPos + 79, this.topPos + 58 + 17 - height, 18, height);
         }
 
         float ectoplasmProgress = this.menu.getEctoplasmProgress();
         if (ectoplasmProgress > 0.0F) {
             int height = Mth.ceil(ectoplasmProgress * 15.0F);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ECTOPLASM_PROGRESS_SPRITE, 18, 18, 0, 16 - height, this.leftPos + 79, this.topPos + 58 + 16 - height, 18, height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, ECTOPLASM_PROGRESS_SPRITE, 18, 18, 0, 16 - height, this.leftPos + 79, this.topPos + 58 + 16 - height, 18, height);
         }
 
         this.extractSmeltProgress(guiGraphics, this.menu.getCookingProgress(0), 49);
@@ -95,7 +96,7 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         float resultProgress = this.menu.getResultProgress();
 
         int height = Math.round(resultProgress * 13.0F);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, RESULT_PROGRESS_SPRITE, 10, 13, 0, 0, this.leftPos + 121, this.topPos + 63, 10, height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, RESULT_PROGRESS_SPRITE, 10, 13, 0, 0, this.leftPos + 121, this.topPos + 63, 10, height);
     }
 
     private void extractSmeltProgress(GuiGraphicsExtractor guiGraphics, float progress, int xOffset) {
@@ -103,20 +104,20 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
 
         if (progressPixels > 0) {
             int height = Math.min(progressPixels + 1, 34);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + xOffset, this.topPos + 19, 8, height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SMELT_PROGRESS_SPRITE, 8, 34, 0, 34 - height, this.leftPos + xOffset, this.topPos + 19, 8, height);
         }
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + xOffset, this.topPos + 18, 8, 3);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + xOffset, this.topPos + 18, 8, 3);
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
-
-        if (this.hoveredSlot != null && !this.hoveredSlot.hasItem() && TOOLTIP_FOR_SLOT.containsKey(this.hoveredSlot.getNoItemIcon())) {
-            graphics.setTooltipForNextFrame(this.font, this.font.split(TOOLTIP_FOR_SLOT.get(this.hoveredSlot.getNoItemIcon()), 115), mouseX, mouseY);
-        }
-    }
+//    @Override
+//    protected void extractTooltip(GuiGraphicsExtractor graphics) {
+//        super.extractTooltip(graphics);
+//
+//        if (this.hoveredSlot != null && !this.hoveredSlot.hasItem() && TOOLTIP_FOR_SLOT.containsKey(this.hoveredSlot.getNoItemIcon())) {
+//            graphics.setTooltipForNextFrame(this.font, this.font.split(TOOLTIP_FOR_SLOT.get(this.hoveredSlot.getNoItemIcon()), 115), mouseX, mouseY);
+//        }
+//    }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent mouseButtonEvent, boolean isDoubleClick) {

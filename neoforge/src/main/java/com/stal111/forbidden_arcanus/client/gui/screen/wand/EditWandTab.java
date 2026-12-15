@@ -7,11 +7,11 @@ import com.stal111.forbidden_arcanus.client.gui.screen.animation.ScreenAnimation
 import com.stal111.forbidden_arcanus.common.inventory.wand.WandDeskMenu;
 import com.stal111.forbidden_arcanus.common.network.serverbound.CraftWandPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -55,8 +55,8 @@ public class EditWandTab extends AbstractTab {
     }
 
     @Override
-    public void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics, float partialTick, int mouseX, int mouseY) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, screen.getGuiLeft(), screen.getGuiTop(), 0, 0, screen.getWidth(), screen.getHeight(), 256, 256);
+    public void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blit(GuiPipeline.TEXTURED, BACKGROUND, screen.getGuiLeft(), screen.getGuiTop(), 0, 0, screen.getWidth(), screen.getHeight(), 256, 256);
     }
 
     @Override
@@ -85,7 +85,7 @@ public class EditWandTab extends AbstractTab {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        this.createAnimation.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        this.createAnimation.extractRenderState(graphics);
     }
 }

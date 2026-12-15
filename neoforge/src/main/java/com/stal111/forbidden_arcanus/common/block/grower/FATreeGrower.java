@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 public class FATreeGrower {
 
     public static final TreeGrower AURUM = new TreeGrower(
-            "aurum",
             WeightedList.of(BuiltInFeatures.AURUM),
             WeightedList.of(),
             WeightedList.of(),

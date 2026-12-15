@@ -7,8 +7,8 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.Select
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -35,18 +35,18 @@ public class MaterialSlot extends AbstractClibanoSlot {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTick) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.getSprite(), this.getX(), this.getY(), this.width, this.height);
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.getSprite(), this.getX(), this.getY(), this.width, this.height);
         guiGraphics.fakeItem(this.result, this.getX() + 4, this.getY() + 4);
 
         int width = Mth.ceil(this.material.getFullnessPercentage() * 20.0F);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, this.getX() + 2, this.getY() + 27, width, 5);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, this.getX() + 2, this.getY() + 27, width, 5);
 
         if (this.isHovered()) {
             Component amount = getAmountComponent(this.material);
             MutableComponent capacity = Component.literal("Capacity: " + this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT).withStyle(ChatFormatting.GRAY);
 
-            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, List.of(amount, capacity), Optional.empty(), x, y);
+            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, List.of(amount, capacity), Optional.empty(), guiGraphics.mouseX(), guiGraphics.mouseY());
         }
     }
 

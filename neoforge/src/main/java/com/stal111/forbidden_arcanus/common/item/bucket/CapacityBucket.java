@@ -1,7 +1,6 @@
 package com.stal111.forbidden_arcanus.common.item.bucket;
 
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -45,7 +44,7 @@ public interface CapacityBucket {
             return this.getEmptyBucket().getDefaultInstance();
         }
 
-        stack.set(ModDataComponents.STORED_FLUID_AMOUNT, Mth.clamp(fullness, 1, this.getCapacity(stack)));
+//        stack.set(ModDataComponents.STORED_FLUID_AMOUNT, Mth.clamp(fullness, 1, this.getCapacity(stack)));
 
         return stack;
     }

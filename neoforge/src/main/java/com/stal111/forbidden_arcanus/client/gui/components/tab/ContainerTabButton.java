@@ -2,10 +2,11 @@ package com.stal111.forbidden_arcanus.client.gui.components.tab;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 public class ContainerTabButton extends ImageButton {
 
@@ -18,12 +19,12 @@ public class ContainerTabButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(@NonNull GuiGraphicsExtractor graphics) {
         Identifier resourceLocation = this.sprites.get(true, this.selected);
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, resourceLocation, this.getX(), this.getY(), this.width, this.height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, resourceLocation, this.getX(), this.getY(), this.width, this.height);
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.icon, this.getX() + 4 + (this.selected ? 2 : 0), this.getY() + 5, 16, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, this.icon, this.getX() + 4 + (this.selected ? 2 : 0), this.getY() + 5, 16, 16);
     }
 
     public void setSelected(boolean selected) {

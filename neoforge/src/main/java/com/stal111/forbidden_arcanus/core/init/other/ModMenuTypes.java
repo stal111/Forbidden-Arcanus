@@ -10,7 +10,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.valhelsia.valhelsia_core.api.common.registry.RegistryEntry;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
 
@@ -27,7 +27,7 @@ public class ModMenuTypes {
     public static final RegistryEntry<MenuType<?>, MenuType<ResearchDeskMenu>> RESEARCH_DESK = register("research_desk", ResearchDeskMenu::new);
     public static final RegistryEntry<MenuType<?>, MenuType<WandDeskMenu>> WAND_DESK = register("wand_desk", WandDeskMenu::new);
 
-    private static <T extends AbstractContainerMenu> RegistryEntry<MenuType<?>, MenuType<T>> register(String name, IContainerFactory<T> factory) {
+    private static <T extends AbstractContainerMenu> RegistryEntry<MenuType<?>, MenuType<T>> register(String name, ExtendedMenuSupplier<T> factory) {
         return HELPER.register(name, () -> IMenuTypeExtension.create(factory));
     }
 

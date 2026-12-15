@@ -7,14 +7,13 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.inventory.HephaestusForgeMenu;
 import com.stal111.forbidden_arcanus.common.inventory.LockableSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Hephaestus Forge Screen
@@ -44,54 +43,56 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         for (int i = 0; i < this.menu.slots.size(); i++) {
             Slot slot = this.menu.slots.get(i);
 
             if (slot instanceof LockableSlot) {
-                int posX = mouseX - this.leftPos;
-                int posY = mouseY - this.topPos;
+                int posX = graphics.mouseX() - this.leftPos;
+                int posY = graphics.mouseY() - this.topPos;
 
                 if (posX >= (slot.x - 1) && posX < (slot.x + 16 + 1) && posY >= (slot.y - 1) && posY < (slot.y + 16 + 1)) {
-                    this.hoveredSlot = slot;
+//                    this.hoveredSlot = slot;
                 }
             }
         }
 
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
+//        this.extractTooltip(graphics);
     }
 
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURES, this.getLeftPos(), this.getTopPos(), 0, 0, this.getImageWidth(), this.getImageHeight(), 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURES, this.getLeftPos(), this.getTopPos(), 0, 0, this.getImageWidth(), this.getImageHeight(), 256, 256);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURES, this.getLeftPos() - 26, this.getTopPos() + 16, 176, 61, 29, 51, 256, 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURES, this.getLeftPos() + 172, this.getTopPos() + 16, 206, 61, 29, 51, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURES, this.getLeftPos() - 26, this.getTopPos() + 16, 176, 61, 29, 51, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURES, this.getLeftPos() + 172, this.getTopPos() + 16, 206, 61, 29, 51, 256, 256);
     }
 
     @Override
-    protected void extractSlots(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractSlots(guiGraphics, mouseX, mouseY);
+    protected void extractSlots(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractSlots(graphics);
 
         for (Slot slot : this.menu.slots) {
             if (slot instanceof LockableSlot lockableSlot && lockableSlot.isLocked()) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, LockableSlot.LOCKED_SLOT_SPRITE, slot.x - 2, slot.y - 2, 20, 20);
+                graphics.blitSprite(GuiPipeline.TEXTURED, LockableSlot.LOCKED_SLOT_SPRITE, slot.x - 2, slot.y - 2, 20, 20);
             }
         }
     }
 
-    @Override
-    protected void extractTooltip(@Nonnull GuiGraphicsExtractor guiGraphics, int x, int y) {
-        super.extractTooltip(guiGraphics, x, y);
 
-        Slot slot = this.getHoveredSlot();
-
-        if (slot instanceof LockableSlot lockableSlot && lockableSlot.isLocked()) {
-            guiGraphics.setTooltipForNextFrame(this.font, lockableSlot.getLockedDescription(), x, y);
-        }
-    }
+    //TODO
+//    @Override
+//    protected void extractTooltip(@Nonnull GuiGraphicsExtractor guiGraphics) {
+//        super.extractTooltip(guiGraphics, x, y);
+//
+//        Slot slot = this.getHoveredSlot();
+//
+//        if (slot instanceof LockableSlot lockableSlot && lockableSlot.isLocked()) {
+//            guiGraphics.setTooltipForNextFrame(this.font, lockableSlot.getLockedDescription(), x, y);
+//        }
+//    }
 }

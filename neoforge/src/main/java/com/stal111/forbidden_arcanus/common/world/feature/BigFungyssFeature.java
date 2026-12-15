@@ -64,7 +64,7 @@ public record BigFungyssFeature(
             return false;
         }
 
-        if (!level.getBlockState(pos.below()).is(Tags.Blocks.STONES)) {
+        if (!level.getBlockState(pos.below()).is(Tags.BlockItems.STONES.block())) {
             return false;
         }
 

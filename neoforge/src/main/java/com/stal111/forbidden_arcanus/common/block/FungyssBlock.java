@@ -40,7 +40,7 @@ public class FungyssBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(Tags.Blocks.STONES);
+        return level.getBlockState(pos.below()).is(Tags.BlockItems.STONES.block());
     }
 
     @Override

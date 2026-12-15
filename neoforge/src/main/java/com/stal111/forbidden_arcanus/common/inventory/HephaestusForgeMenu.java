@@ -55,13 +55,13 @@ public class HephaestusForgeMenu extends AbstractContainerMenu {
         this.addEnhancerSlot(enhancerInventory, 3, 124, 46, 4);
 
         // Main Slot
-        this.addSlot(new ResourceHandlerSlot(mainSlotInventory, mainSlotInventory::set, 0, 80, 24));
+        this.addSlot(new ResourceHandlerSlot(mainSlotInventory, mainSlotInventory::set, 0, 80, 24, Slot.Section.CONTAINER));
 
         // Input Slots
-        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 0, 8 - 26, 25));
-        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 1, 8 - 26, 43));
-        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 2, 176 + 2, 25));
-        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 3, 176 + 2, 43));
+        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 0, 8 - 26, 25, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 1, 8 - 26, 43, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 2, 176 + 2, 25, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 3, 176 + 2, 43, Slot.Section.INPUT));
 
         this.addStandardInventorySlots(inventory, 8, 84);
     }

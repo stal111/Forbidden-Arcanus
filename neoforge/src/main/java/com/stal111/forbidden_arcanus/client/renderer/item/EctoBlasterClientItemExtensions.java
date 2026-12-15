@@ -56,7 +56,7 @@ public final class EctoBlasterClientItemExtensions implements IClientItemExtensi
     }
 
     @Override
-    public boolean applyForgeHandTransform(
+    public boolean applyCustomHandTransform(
             PoseStack poseStack,
             PlayerRenderState playerState,
             HumanoidArm arm,
@@ -78,8 +78,8 @@ public final class EctoBlasterClientItemExtensions implements IClientItemExtensi
 
         int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
         float ticksUsing = avatarRenderState.ticksUsingItem;
-        float raise = Ease.outCubic(Mth.clamp(ticksUsing / RAISE_TICKS, 0.0F, 1.0F));
-        float progress = Mth.clamp(ticksUsing / EctoplasmExtractorItem.USE_DURATION, 0.0F, 1.0F);
+        float raise = Ease.outCubic(Math.clamp(ticksUsing / RAISE_TICKS, 0.0F, 1.0F));
+        float progress = Math.clamp(ticksUsing / EctoplasmExtractorItem.USE_DURATION, 0.0F, 1.0F);
 
         // Sync suction pulse peaks with EctoplasmExtractorItem's 10-tick extraction bursts (ticks 5, 15, 25, 35)
         float pulseWave = 0.5F * (1.0F + Mth.cos((ticksUsing - PULSE_PEAK_OFFSET) * (Mth.TWO_PI / PULSE_PERIOD_TICKS)));

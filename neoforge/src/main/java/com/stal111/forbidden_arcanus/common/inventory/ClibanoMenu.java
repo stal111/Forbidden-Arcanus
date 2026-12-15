@@ -21,7 +21,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -73,11 +72,11 @@ public class ClibanoMenu extends AbstractContainerMenu {
 
         this.addDataSlots(data);
 
-        this.addSlot(new ResourceHandlerSlot(fuelHandler, fuelHandler::set, 0, 80, 103).setBackground(FUEL_SLOT_BACKGROUND));
-        this.addSlot(new ResourceHandlerSlot(inputInventory, inputInventory::set, 0, 71, 21));
-        this.addSlot(new ResourceHandlerSlot(inputInventory, inputInventory::set, 1, 89, 21));
-        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 0, 46, 62).setBackground(ECTOPLASM_SLOT_BACKGROUND));
-        this.addSlot(new ResourceHandlerSlot(resultInventory, resultInventory::set, 0, 118, 81));
+        this.addSlot(new ResourceHandlerSlot(fuelHandler, fuelHandler::set, 0, 80, 103, Slot.Section.FUEL).setBackground(FUEL_SLOT_BACKGROUND));
+        this.addSlot(new ResourceHandlerSlot(inputInventory, inputInventory::set, 0, 71, 21, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(inputInventory, inputInventory::set, 1, 89, 21, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 0, 46, 62, Slot.Section.INPUT).setBackground(ECTOPLASM_SLOT_BACKGROUND));
+        this.addSlot(new ResourceHandlerSlot(resultInventory, resultInventory::set, 0, 118, 81, Slot.Section.RESULT));
 
         this.addStandardInventorySlots(playerInventory, 8, 139);
     }
@@ -192,11 +191,11 @@ public class ClibanoMenu extends AbstractContainerMenu {
             return 0.0F;
         }
 
-        return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_LIT_TIME_REMAINING) / litTotalTime, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_LIT_TIME_REMAINING) / litTotalTime, 0.0F, 1.0F);
     }
 
     public float getEctoplasmProgress() {
-        return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.ECTOPLASM_DURATION, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.ECTOPLASM_DURATION, 0.0F, 1.0F);
     }
 
     public float getResultProgress() {
@@ -204,7 +203,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         if (resultDuration <= 0) {
             return 0.0F;
         }
-        return Mth.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_RESULT_PROGRESS) / resultDuration, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_RESULT_PROGRESS) / resultDuration, 0.0F, 1.0F);
     }
 
     public float getCookingProgress(int slot) {
@@ -215,7 +214,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
             return 0.0F;
         }
 
-        return Mth.clamp((float) cookingTime / totalTime, 0.0F, 1.0F);
+        return Math.clamp((float) cookingTime / totalTime, 0.0F, 1.0F);
     }
 
     public ClibanoFireType getFireType() {

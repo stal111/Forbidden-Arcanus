@@ -4,7 +4,6 @@ import com.stal111.forbidden_arcanus.client.ClientSetup;
 import com.stal111.forbidden_arcanus.client.gui.label.BlockFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.EntityFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.FlyingLabel;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,13 +13,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class FlyingLabelOverlay implements GuiLayer {
+public class FlyingLabelOverlay implements HudLayer {
 
     public static final int Y_OFFSET = -20;
     public static final int BACKGROUND_COLOR = 0x66000000;
@@ -37,7 +36,7 @@ public class FlyingLabelOverlay implements GuiLayer {
     private List<Component> lastComponents = new ArrayList<>();
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor guiGraphics, @NotNull DeltaTracker deltaTracker) {
+    public void render(@NotNull GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
 
         if (minecraft.gui.hud.isHidden() || minecraft.player == null || minecraft.level == null || minecraft.gui.screen() != null) {
@@ -62,7 +61,7 @@ public class FlyingLabelOverlay implements GuiLayer {
             }
         }
 
-        float delta = Math.min(deltaTracker.getRealtimeDeltaTicks(), 3.0F);
+        float delta = Math.min(guiGraphics.deltaTracker().getRealtimeDeltaTicks(), 3.0F);
 
         if (!components.isEmpty()) {
             this.currentAlpha = Math.min(1.0F, this.currentAlpha + FADE_SPEED * delta);

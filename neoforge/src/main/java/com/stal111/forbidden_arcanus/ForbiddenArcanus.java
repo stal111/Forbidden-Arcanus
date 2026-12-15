@@ -1,6 +1,7 @@
 package com.stal111.forbidden_arcanus;
 
 import com.stal111.forbidden_arcanus.client.ClientSetup;
+import com.stal111.forbidden_arcanus.client.ModClientRegistryCollector;
 import com.stal111.forbidden_arcanus.common.CommonSetup;
 import com.stal111.forbidden_arcanus.core.config.Config;
 import com.stal111.forbidden_arcanus.core.registry.ModRegistryCollector;
@@ -23,18 +24,19 @@ public final class ForbiddenArcanus {
 	public static final String MOD_ID = "forbidden_arcanus";
 	public static final Logger LOGGER = LogManager.getLogger(ForbiddenArcanus.MOD_ID);
 
-	public static final RegistryManager REGISTRY_MANAGER = new RegistryManager(new ModRegistryCollector(ForbiddenArcanus.MOD_ID));
+	public static final ModDefinition MOD = ModDefinition.of(ForbiddenArcanus.MOD_ID);
+	public static final RegistryManager REGISTRY_MANAGER = MOD.getRegistryManager();
 
 	public static final FeatureFlag PREVIEW = FeatureFlags.REGISTRY.getFlag(ForbiddenArcanus.identifier("preview"));
 
 	public ForbiddenArcanus(IEventBus modEventBus, ModContainer modContainer) {
-		ModDefinition.of(ForbiddenArcanus.MOD_ID)
-				.withRegistryManager(REGISTRY_MANAGER)
-				.withEventHandler(new ModEventHandler(modEventBus))
-				.clientSetup(() -> helper -> new ClientSetup(helper, modEventBus))
-				.create();
-
-		modEventBus.addListener(CommonSetup::setup);
+		MOD.configure()
+				.addRegistryCollector(ModRegistryCollector::new)
+				.addEventHandler(new ModEventHandler(modEventBus))
+				.addCommonSetup(CommonSetup::new)
+				.addClientSetup(() -> helper -> new ClientSetup(helper, modEventBus))
+				.addClientRegistryCollector(() -> ModClientRegistryCollector::new)
+				.register();
 
 		modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_CONFIG);
 		modContainer.registerConfig(ModConfig.Type.SYNCED, Config.COMMON_CONFIG);

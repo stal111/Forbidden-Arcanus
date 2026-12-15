@@ -9,8 +9,6 @@ import com.stal111.forbidden_arcanus.common.item.crafting.input.EssenceTransform
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 public class EssenceCauldronBlockEntity extends EssenceStorageBlockEntity {
 
@@ -52,8 +49,9 @@ public class EssenceCauldronBlockEntity extends EssenceStorageBlockEntity {
                 .map(RecipeHolder::value)
                 .map(recipe -> recipe.assemble(input))
                 .ifPresent(result -> {
-                    DefaultDispenseItemBehavior.spawnItem(level, result, 2, Direction.UP, Vec3.atBottomCenterOf(this.worldPosition).relative(Direction.UP, 1.25));
-                    this.playTransformationEffects(level, this.getBlockPos(), essenceValue.type());
+                    //TODO
+//                    DefaultDispenseItemBehavior.spawnItem(level, result, 2, Direction.UP, Vec3.atBottomCenterOf(this.worldPosition).relative(Direction.UP, 1.25));
+//                    this.playTransformationEffects(level, this.getBlockPos(), essenceValue.type());
                 });
     }
 

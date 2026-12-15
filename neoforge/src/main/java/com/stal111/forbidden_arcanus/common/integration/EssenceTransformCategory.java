@@ -37,7 +37,7 @@ public class EssenceTransformCategory extends AbstractRecipeCategory<EssenceTran
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, EssenceTransformRecipe recipe, IFocusGroup focuses) {
-        builder.addRecipeArrow().setPosition(26, 14);
+        builder.addRecipeArrowWidget().setPosition(26, 14);
 
         Component essenceText = recipe.essenceCost().value().asComponent(ChatFormatting.DARK_GRAY);
         builder.addText(essenceText, 60, 10)

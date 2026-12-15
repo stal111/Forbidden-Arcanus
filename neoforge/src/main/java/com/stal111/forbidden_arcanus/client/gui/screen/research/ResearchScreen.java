@@ -5,9 +5,9 @@ import com.stal111.forbidden_arcanus.client.gui.components.tab.AbstractTab;
 import com.stal111.forbidden_arcanus.client.gui.screen.research.tab.ResearchTabButton;
 import com.stal111.forbidden_arcanus.common.inventory.research.ResearchDeskMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -71,7 +71,7 @@ public class ResearchScreen extends AbstractContainerScreen<ResearchDeskMenu> {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
 //        this.selectedTab.renderBg(guiGraphics, partialTick, mouseX, mouseY);
 
         //TODO
@@ -83,8 +83,8 @@ public class ResearchScreen extends AbstractContainerScreen<ResearchDeskMenu> {
         while (x < this.width) {
             int width = Math.min(42, this.width - x);
 
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_TOP, x, 0, 0, 0, width, 22, 42, 22);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_BOTTOM, x, this.height - 22, 0, 0, width, 22, 42, 22);
+            guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_TOP, x, 0, 0, 0, width, 22, 42, 22);
+            guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_BOTTOM, x, this.height - 22, 0, 0, width, 22, 42, 22);
 
             x += width;
         }
@@ -94,18 +94,18 @@ public class ResearchScreen extends AbstractContainerScreen<ResearchDeskMenu> {
         while (y < this.height) {
             int height = Math.min(28, this.height - y);
 
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_LEFT, 0, y, 0, 0, 22, height, 22, 28);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_RIGHT, this.width - 22, y, 0, 0, 22, height, 22, 28);
+            guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_LEFT, 0, y, 0, 0, 22, height, 22, 28);
+            guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_RIGHT, this.width - 22, y, 0, 0, 22, height, 22, 28);
 
             y += height;
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_TOP_LEFT_CORNER, 0, 0, 0, 0, 22, 22, 22, 22);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_TOP_RIGHT_CORNER, this.width - 22, 0, 0, 0, 22, 22, 22, 22);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_BOTTOM_LEFT_CORNER, 0, this.height - 22, 0, 0, 22, 22, 22, 22);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_BOTTOM_RIGHT_CORNER, this.width - 22, this.height - 22, 0, 0, 22, 22, 22, 22);
+        guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_TOP_LEFT_CORNER, 0, 0, 0, 0, 22, 22, 22, 22);
+        guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_TOP_RIGHT_CORNER, this.width - 22, 0, 0, 0, 22, 22, 22, 22);
+        guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_BOTTOM_LEFT_CORNER, 0, this.height - 22, 0, 0, 22, 22, 22, 22);
+        guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_BOTTOM_RIGHT_CORNER, this.width - 22, this.height - 22, 0, 0, 22, 22, 22, 22);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRAME_TOP_CENTER, this.width / 2 - 25, 0, 0, 0, 50, 22, 50, 22);
+        guiGraphics.blit(GuiPipeline.TEXTURED, FRAME_TOP_CENTER, this.width / 2 - 25, 0, 0, 0, 50, 22, 50, 22);
 
 //        RenderSystem.disableBlend();
     }
@@ -117,7 +117,7 @@ public class ResearchScreen extends AbstractContainerScreen<ResearchDeskMenu> {
     }
 
     @Override
-    protected void extractLabels(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(@NotNull GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override

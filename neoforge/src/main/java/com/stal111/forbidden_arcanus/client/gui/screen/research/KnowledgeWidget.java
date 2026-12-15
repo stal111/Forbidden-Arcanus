@@ -4,10 +4,10 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.research.DisplayInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -40,15 +40,15 @@ public class KnowledgeWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         int scrollX = 0;
         int scrollY = 0;
 
-        if (this.isMouseOver(mouseX, mouseY)) {
-            this.renderHover(guiGraphics, mouseX, mouseY);
+        if (this.isMouseOver(guiGraphics.mouseX(), guiGraphics.mouseY())) {
+            this.renderHover(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
         }
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.display.getFrame().getFrameTexture(this.locked, this.isHoveredOrFocused()), this.getX() + scrollX, this.getY() + scrollY, 26, 26);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.display.getFrame().getFrameTexture(this.locked, this.isHighlighted()), this.getX() + scrollX, this.getY() + scrollY, 26, 26);
 
         if (!this.locked && !this.unlockAnimation.started) {
             this.display.getIcon().renderIcon(guiGraphics, this.getX() + scrollX + 5, this.getY() + scrollY + 5);
@@ -76,7 +76,7 @@ public class KnowledgeWidget extends AbstractWidget {
     }
 
     private void renderBox(Identifier texture, GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 120, 20, 0, 0, x, y, 45, height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, texture, 120, 20, 0, 0, x, y, 45, height);
 
         int x2 = this.getX() - 3 + 45;
 
@@ -85,12 +85,12 @@ public class KnowledgeWidget extends AbstractWidget {
         while (i > 0) {
             int j = Math.min(i, 30);
 
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 120, 20, 45, 0, x2, y, j, height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, texture, 120, 20, 45, 0, x2, y, j, height);
             i -= j;
             x2 += j;
         }
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, 120, 20, 120 - 45, 0, x + width - 45, y, 45, height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, texture, 120, 20, 120 - 45, 0, x + width - 45, y, 45, height);
     }
 
     public int calculatePositionX(int x) {
@@ -158,7 +158,7 @@ public class KnowledgeWidget extends AbstractWidget {
             if (!this.started) {
                 return;
             }
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURES[(int) (this.animationTick / ANIMATION_SPEED)], x - 19, y - 19, 64, 64);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, TEXTURES[(int) (this.animationTick / ANIMATION_SPEED)], x - 19, y - 19, 64, 64);
         }
     }
 }

@@ -21,7 +21,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -96,10 +96,10 @@ public class ClibanoMeltingCategory implements IRecipeCategory<ClibanoMeltingRec
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, ClibanoMeltingRecipe recipe, IFocusGroup focuses) {
-        builder.addDrawable(this.animatedFlame, 54, 37);
+        builder.addDrawableWidget(this.animatedFlame).setPosition(54, 37);
 
         if (recipe.display().getFirst() instanceof ClibanoRecipeDisplay display) {
-            builder.addDrawable(this.animatedArrow.apply(display.duration()), 99, 20);
+            builder.addDrawableWidget(this.animatedArrow.apply(display.duration())).setPosition(99, 20);
         }
     }
 
@@ -110,7 +110,7 @@ public class ClibanoMeltingCategory implements IRecipeCategory<ClibanoMeltingRec
         if (recipe.display().getFirst() instanceof ClibanoRecipeDisplay display) {
             int width = Mth.ceil(display.resultMaterial().getFullnessPercentage() * 20.0F);
 
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, 94, 61, width, 5);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, 94, 61, width, 5);
         }
 
         this.drawCookTime(recipe.getCookingTime(ClibanoFireType.FIRE), guiGraphics, 79);

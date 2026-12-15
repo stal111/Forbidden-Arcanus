@@ -71,7 +71,7 @@ public record MegaFungyssFeature(
 
         for (int xOffset = 0; xOffset <= 1; xOffset++) {
             for (int zOffset = 0; zOffset <= 1; zOffset++) {
-                if (!level.getBlockState(mutable.setWithOffset(pos, xOffset, -1, zOffset)).is(Tags.Blocks.STONES)) {
+                if (!level.getBlockState(mutable.setWithOffset(pos, xOffset, -1, zOffset)).is(Tags.BlockItems.STONES.block())) {
                     return false;
                 }
                 for (int yOffset = 0; yOffset <= height; yOffset++) {

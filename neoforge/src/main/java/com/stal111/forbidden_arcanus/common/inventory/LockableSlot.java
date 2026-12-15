@@ -26,7 +26,7 @@ public class LockableSlot extends ResourceHandlerSlot {
     }
 
     public LockableSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, BooleanSupplier locked, Component lockedDescription) {
-        super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+        super(itemHandler, itemHandler::set, index, xPosition, yPosition, Section.CONTAINER);
         this.locked = locked;
         this.lockedDescription = lockedDescription;
     }

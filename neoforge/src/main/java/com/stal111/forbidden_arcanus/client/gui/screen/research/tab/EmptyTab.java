@@ -17,7 +17,7 @@ public class EmptyTab extends AbstractTab {
     }
 
     @Override
-    public void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics, float partialTick, int mouseX, int mouseY) {
+    public void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics) {
 
     }
 
@@ -47,7 +47,7 @@ public class EmptyTab extends AbstractTab {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
 
     }
 }

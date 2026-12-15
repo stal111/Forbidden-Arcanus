@@ -39,7 +39,7 @@ public class WandDeskMenu extends TabbedContainerMenu {
         this.levelAccess = levelAccess;
         this.unmodifiableSlotResourceHandler = resultResourceHandler;
 
-        this.addSlot(new ResourceHandlerSlot(resultResourceHandler, resultResourceHandler::set, 0, 80, 66));
+        this.addSlot(new ResourceHandlerSlot(resultResourceHandler, resultResourceHandler::set, 0, 80, 66, Slot.Section.CONTAINER));
 
         this.inputsContainer = new SimpleContainer(3) {
             @Override
@@ -156,7 +156,7 @@ public class WandDeskMenu extends TabbedContainerMenu {
         private final Component onboardingTooltip;
 
         public InputSlot(Container inventory, int index, int x, int y, Component onboardingTooltip) {
-            super(inventory, index, x, y);
+            super(inventory, index, x, y, Section.INPUT);
             this.onboardingTooltip = onboardingTooltip;
         }
 

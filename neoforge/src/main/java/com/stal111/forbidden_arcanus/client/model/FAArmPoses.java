@@ -53,12 +53,12 @@ public final class FAArmPoses {
         int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
 
         float ticksUsing = state.ticksUsingItem(arm);
-        float raise = Ease.outCubic(Mth.clamp(ticksUsing / WAND_RAISE_TICKS, 0.0F, 1.0F));
-        float charge = Mth.clamp(ticksUsing / MagicWandItem.CHARGE_DURATION, 0.0F, 1.0F);
+        float raise = Ease.outCubic(Math.clamp(ticksUsing / WAND_RAISE_TICKS, 0.0F, 1.0F));
+        float charge = Math.clamp(ticksUsing / MagicWandItem.CHARGE_DURATION, 0.0F, 1.0F);
 
         float idleXRot = armPart.xRot * 0.5F - Mth.PI / 10.0F;
-        float targetXRot = Mth.clamp(model.head.xRot, -1.0F, 0.8F) * WAND_HEAD_X_FOLLOW + WAND_BASE_X_ROT;
-        float targetYRot = Mth.clamp(model.head.yRot, -0.8F, 0.8F) + invert * WAND_OUTWARD_Y_ROT;
+        float targetXRot = Math.clamp(model.head.xRot, -1.0F, 0.8F) * WAND_HEAD_X_FOLLOW + WAND_BASE_X_ROT;
+        float targetYRot = Math.clamp(model.head.yRot, -0.8F, 0.8F) + invert * WAND_OUTWARD_Y_ROT;
         float targetZRot = invert * WAND_OUTWARD_Z_ROT;
 
         float angle = ticksUsing * (Mth.TWO_PI / WAND_ORBIT_PERIOD_TICKS);
@@ -74,8 +74,8 @@ public final class FAArmPoses {
         int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
 
         float ticksUsing = state.ticksUsingItem(arm);
-        float raise = Ease.outCubic(Mth.clamp(ticksUsing / BLASTER_RAISE_TICKS, 0.0F, 1.0F));
-        float progress = Mth.clamp(ticksUsing / EctoplasmExtractorItem.USE_DURATION, 0.0F, 1.0F);
+        float raise = Ease.outCubic(Math.clamp(ticksUsing / BLASTER_RAISE_TICKS, 0.0F, 1.0F));
+        float progress = Math.clamp(ticksUsing / EctoplasmExtractorItem.USE_DURATION, 0.0F, 1.0F);
 
         // Peak in sync with EctoplasmExtractorItem's 10-tick extraction bursts (ticks 5, 15, 25, 35)
         float pulseWave = 0.5F * (1.0F + Mth.cos((ticksUsing - BLASTER_PULSE_PEAK_OFFSET) * (Mth.TWO_PI / BLASTER_PULSE_PERIOD_TICKS)));
@@ -83,8 +83,8 @@ public final class FAArmPoses {
         float rumbleIntensity = raise * (0.35F + 0.65F * Ease.inQuad(progress));
 
         float idleXRot = armPart.xRot * 0.5F - Mth.PI / 10.0F;
-        float targetXRot = Mth.clamp(model.head.xRot, -1.2F, 1.2F) - Mth.HALF_PI;
-        float targetYRot = Mth.clamp(model.head.yRot, -0.8F, 0.8F) - invert * BLASTER_INWARD_Y_ROT;
+        float targetXRot = Math.clamp(model.head.xRot, -1.2F, 1.2F) - Mth.HALF_PI;
+        float targetYRot = Math.clamp(model.head.yRot, -0.8F, 0.8F) - invert * BLASTER_INWARD_Y_ROT;
 
         armPart.xRot = Mth.lerp(raise, idleXRot, targetXRot)
                 - BLASTER_PULSE_KICK_RADIANS * pulseKick

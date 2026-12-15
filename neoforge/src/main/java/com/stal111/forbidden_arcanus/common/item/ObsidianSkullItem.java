@@ -24,11 +24,12 @@ public class ObsidianSkullItem extends StandingAndWallBlockItem {
         super(floorBlock, wallBlock, Direction.DOWN, properties);
     }
 
-    @Nullable
-    @Override
-    public EquipmentSlot getEquipmentSlot(ItemStack stack) {
-        return EquipmentSlot.HEAD;
-    }
+    //TODO
+//    @Nullable
+//    @Override
+//    public EquipmentSlot getEquipmentSlot(ItemStack stack) {
+//        return EquipmentSlot.HEAD;
+//    }
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {

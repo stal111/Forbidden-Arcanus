@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.common.item.bucket;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionResult;
@@ -24,7 +25,7 @@ public class SolidCapacityBucketItem extends SolidBucketItem implements Capacity
 
     private final BucketFamily family;
 
-    public SolidCapacityBucketItem(Block block, SoundEvent placeSound, BucketFamily family, Properties properties) {
+    public SolidCapacityBucketItem(Block block, Holder<SoundEvent> placeSound, BucketFamily family, Properties properties) {
         super(block, placeSound, properties);
         this.family = family;
     }

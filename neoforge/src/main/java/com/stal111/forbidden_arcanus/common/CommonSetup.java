@@ -8,14 +8,12 @@ import com.stal111.forbidden_arcanus.core.init.ModEntities;
 import com.stal111.forbidden_arcanus.core.init.other.ModBlockTransformers;
 import com.stal111.forbidden_arcanus.core.init.other.ModDispenseBehaviors;
 import com.stal111.forbidden_arcanus.core.init.other.ModFlammables;
-import com.stal111.forbidden_arcanus.core.init.other.ModWoodTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 
@@ -29,15 +27,11 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 @EventBusSubscriber
 public class CommonSetup {
 
-    public static void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            ModWoodTypes.registerWoodTypes();
+    public CommonSetup() {
+        ModFlammables.registerFlammables();
+        ModDispenseBehaviors.registerDispenseBehaviors();
 
-            ModFlammables.registerFlammables();
-            ModDispenseBehaviors.registerDispenseBehaviors();
-
-            FARecipePropertySets.addToMap();
-        });
+        FARecipePropertySets.addToMap();
 
         ModBlockTransformers.register();
     }

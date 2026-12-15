@@ -47,7 +47,7 @@ public final class WandClientItemExtensions implements IClientItemExtensions {
     }
 
     @Override
-    public boolean applyForgeHandTransform(
+    public boolean applyCustomHandTransform(
             PoseStack poseStack,
             PlayerRenderState playerState,
             HumanoidArm arm,
@@ -69,8 +69,8 @@ public final class WandClientItemExtensions implements IClientItemExtensions {
 
         int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
         float ticksUsing = avatarRenderState.ticksUsingItem;
-        float raise = Ease.outCubic(Mth.clamp(ticksUsing / RAISE_TICKS, 0.0F, 1.0F));
-        float charge = Mth.clamp(ticksUsing / MagicWandItem.CHARGE_DURATION, 0.0F, 1.0F);
+        float raise = Ease.outCubic(Math.clamp(ticksUsing / RAISE_TICKS, 0.0F, 1.0F));
+        float charge = Math.clamp(ticksUsing / MagicWandItem.CHARGE_DURATION, 0.0F, 1.0F);
 
         float angle = ticksUsing * (Mth.TWO_PI / ORBIT_PERIOD_TICKS);
         float sinAngle = Mth.sin(angle);

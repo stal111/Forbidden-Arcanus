@@ -13,7 +13,7 @@ import com.stal111.forbidden_arcanus.common.inventory.HephaestusForgeMenu;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import com.stal111.forbidden_arcanus.core.init.ModParticles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
@@ -40,6 +40,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -221,8 +222,8 @@ public class HephaestusForgeBlockEntity extends BlockEntity implements EssenceAc
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider lookupProvider) {
-        return Util.make(new CompoundTag(), tag -> tag.store(HephaestusForgeSharedData.CODEC, lookupProvider.createSerializationContext(NbtOps.INSTANCE), this.sharedData));
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries) {
+        return Util.make(new CompoundTag(), tag -> tag.store(HephaestusForgeSharedData.CODEC, registries.createSerializationContext(NbtOps.INSTANCE), this.sharedData));
     }
 
     @NotNull

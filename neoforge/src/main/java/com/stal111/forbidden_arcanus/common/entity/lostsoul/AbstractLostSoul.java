@@ -136,8 +136,9 @@ public abstract class AbstractLostSoul extends PathfinderMob {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
     }
+
 
     @Override
     public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {

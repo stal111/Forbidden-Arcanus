@@ -101,7 +101,7 @@ public record MeteoriteFeature(
                 int x = origin.getX() + dx;
                 int z = origin.getZ() + dz;
                 int columnGroundY = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
-                int clampedColumnY = Mth.clamp(columnGroundY, craterCenter - craterRadius, craterCenter + craterRadius);
+                int clampedColumnY = Math.clamp(columnGroundY, craterCenter - craterRadius, craterCenter + craterRadius);
                 int topY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
 
                 // Blend from center Y to clamped local surface Y toward the rim to avoid cliff-like cuts on slopes

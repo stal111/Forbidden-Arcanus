@@ -7,7 +7,6 @@ import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -53,7 +52,7 @@ public class MeltingSlot {
 
     public boolean coolDown() {
         if (this.cookingTime > 0) {
-            this.cookingTime = Mth.clamp(this.cookingTime - 2, 0, this.totalTime);
+            this.cookingTime = Math.clamp(this.cookingTime - 2, 0, this.totalTime);
             return true;
         }
         return false;

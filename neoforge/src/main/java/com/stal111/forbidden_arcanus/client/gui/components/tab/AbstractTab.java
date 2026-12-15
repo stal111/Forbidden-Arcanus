@@ -11,7 +11,7 @@ public abstract class AbstractTab implements Renderable, GuiEventListener {
 
     public void tick() {}
 
-    public abstract void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics, float partialTick, int mouseX, int mouseY);
+    public abstract void renderBg(ScreenAccess screen, GuiGraphicsExtractor guiGraphics);
 
     public abstract boolean mouseDragged(MouseButtonEvent event, double mouseX, double mouseY);
 

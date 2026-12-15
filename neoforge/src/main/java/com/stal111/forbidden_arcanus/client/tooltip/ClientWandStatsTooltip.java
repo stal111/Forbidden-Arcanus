@@ -5,8 +5,8 @@ import com.stal111.forbidden_arcanus.common.item.wand.WandStats;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -51,7 +51,7 @@ public class ClientWandStatsTooltip implements ClientTooltipComponent {
     @Override
     public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
         for (StatEntry stat : this.stats) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, stat.sprite(), x, y, 10, 10);
+            graphics.blitSprite(GuiPipeline.TEXTURED, stat.sprite(), x, y, 10, 10);
             graphics.text(font, stat.text(), x + 13, y + 1, -1);
             y += 10;
         }

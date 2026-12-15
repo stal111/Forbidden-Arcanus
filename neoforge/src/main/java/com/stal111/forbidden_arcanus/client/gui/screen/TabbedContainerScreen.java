@@ -58,7 +58,9 @@ public abstract class TabbedContainerScreen<T extends TabbedContainerMenu> exten
 
         @Override
         public <W extends Renderable> W addRenderableOnly(W renderable) {
-            return TabbedContainerScreen.this.addRenderableOnly(renderable);
+            //TODO
+            return null;
+//            return TabbedContainerScreen.this.addRenderableOnly(renderable);
         }
     };
 
@@ -124,15 +126,15 @@ public abstract class TabbedContainerScreen<T extends TabbedContainerMenu> exten
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        this.activeTab.renderBg(this.screenAccess, graphics, partialTicks, mouseX, mouseY);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        this.activeTab.renderBg(this.screenAccess, graphics);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
-        this.activeTab.extractRenderState(graphics, mouseX, mouseY, a);
+        this.activeTab.extractRenderState(graphics);
     }
 
     public abstract ScreenPosition getTabButtonPosition();

@@ -6,7 +6,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 
@@ -41,7 +40,7 @@ public class MaterialStorage {
     }
 
     public void insert(Holder<MoltenMaterialType> material, int amount) {
-        int newAmount = Mth.clamp(this.map.getInt(material) + amount, 0, material.value().maxAmount());
+        int newAmount = Math.clamp(this.map.getInt(material) + amount, 0, material.value().maxAmount());
 
         this.map.put(material, newAmount);
         this.revision++;

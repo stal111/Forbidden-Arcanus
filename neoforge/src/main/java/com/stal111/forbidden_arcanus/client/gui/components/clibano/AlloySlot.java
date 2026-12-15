@@ -7,8 +7,8 @@ import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -40,8 +40,8 @@ public class AlloySlot extends AbstractClibanoSlot {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.getSprite(), this.getX(), this.getY(), this.width, this.height);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, this.getSprite(), this.getX(), this.getY(), this.width, this.height);
         graphics.fakeItem(this.result, this.getX() + 4, this.getY() + 4);
 
         if (this.isHovered()) {
@@ -54,7 +54,7 @@ public class AlloySlot extends AbstractClibanoSlot {
                     .map(material -> CommonComponents.space().append(MaterialSlot.getAmountComponent(material).copy().withStyle(ChatFormatting.GRAY)))
                     .forEach(components::add);
 
-            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, components, Optional.empty(), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, components, Optional.empty(), graphics.mouseX(), graphics.mouseY());
         }
     }
 }

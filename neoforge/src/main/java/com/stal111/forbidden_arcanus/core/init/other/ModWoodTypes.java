@@ -1,7 +1,7 @@
 package com.stal111.forbidden_arcanus.core.init.other;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
-import com.stal111.forbidden_arcanus.core.init.ModBlocks;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 /**
@@ -13,13 +13,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
  */
 public class ModWoodTypes {
 
-    public static final WoodType FUNGYSS = new WoodType(ForbiddenArcanus.identifier("fungyss").toString(), ModBlocks.BlockSetTypes.FUNGYSS);
-    public static final WoodType AURUM = new WoodType(ForbiddenArcanus.identifier("aurum").toString(), ModBlocks.BlockSetTypes.AURUM);
-    public static final WoodType EDELWOOD = new WoodType(ForbiddenArcanus.identifier("edelwood").toString(), ModBlocks.BlockSetTypes.EDELWOOD);
+    public static final WoodType FUNGYSS = new WoodType(ForbiddenArcanus.identifier("fungyss").toString(), BlockSetType.DEFAULT_WOOD);
+    public static final WoodType AURUM = new WoodType(ForbiddenArcanus.identifier("aurum").toString(), BlockSetType.DEFAULT_WOOD);
+    public static final WoodType EDELWOOD = new WoodType(ForbiddenArcanus.identifier("edelwood").toString(), BlockSetType.DEFAULT_WOOD);
 
-    public static void registerWoodTypes() {
-        WoodType.register(FUNGYSS);
-        WoodType.register(AURUM);
-        WoodType.register(EDELWOOD);
-    }
 }

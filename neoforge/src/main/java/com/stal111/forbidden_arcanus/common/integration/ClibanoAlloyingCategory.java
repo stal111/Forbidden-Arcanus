@@ -17,7 +17,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -62,7 +62,7 @@ public class ClibanoAlloyingCategory implements IRecipeCategory<ClibanoAlloyingR
             MoltenMaterial material = recipe.requiredMaterials().get(i);
             int width = Mth.ceil(material.getFullnessPercentage() * 20.0F);
 
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, 8 + 26 * (i % 4), 35 + 38 * (i / 4), width, 5);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, MATERIAL_FULLNESS_SPRITE, 20, 5, 0, 0, 8 + 26 * (i % 4), 35 + 38 * (i / 4), width, 5);
         }
     }
 
@@ -103,6 +103,6 @@ public class ClibanoAlloyingCategory implements IRecipeCategory<ClibanoAlloyingR
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, ClibanoAlloyingRecipe recipe, IFocusGroup focuses) {
-        builder.addDrawable(this.animatedArrow, 124, 33);
+        builder.addDrawableWidget(this.animatedArrow).setPosition(124, 33);
     }
 }

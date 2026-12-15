@@ -3,8 +3,6 @@ package com.stal111.forbidden_arcanus.common.block.clibano;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFrameBlockEntity;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -63,10 +61,14 @@ public abstract class AbstractClibanoFrameBlock extends Block implements EntityB
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult result) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ClibanoFrameBlockEntity frameBlockEntity) {
             frameBlockEntity.getMainBlockEntity().ifPresent(mainBlockEntity -> {
-                player.openMenu(mainBlockEntity, buffer -> {
-                    MaterialStorage.STREAM_CODEC.encode(buffer, mainBlockEntity.getStoredMaterials());
-                    SelectedSlotState.STREAM_CODEC.encode(buffer, mainBlockEntity.getSelectedSlotState());
-                });
+                player.openMenu(mainBlockEntity);
+
+                //TODO
+
+//                buffer -> {
+//                    MaterialStorage.STREAM_CODEC.encode(buffer, mainBlockEntity.getStoredMaterials());
+//                    SelectedSlotState.STREAM_CODEC.encode(buffer, mainBlockEntity.getSelectedSlotState());
+//                }
             });
         }
 

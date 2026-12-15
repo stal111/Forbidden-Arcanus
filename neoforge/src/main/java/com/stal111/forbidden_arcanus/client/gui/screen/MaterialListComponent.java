@@ -11,16 +11,16 @@ import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.cache.ClientRecipeCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
@@ -110,22 +110,23 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         int x = this.xOrigin;
         int y = this.yOrigin;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MATERIAL_LIST_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
 
-        boolean inScrollArea = this.isMouseOverScrollArea(mouseX, mouseY);
-        int slotMouseX = inScrollArea ? mouseX : -1;
-        int slotMouseY = inScrollArea ? mouseY : -1;
+        boolean inScrollArea = this.isMouseOverScrollArea(guiGraphics.mouseX(), guiGraphics.mouseY());
+        //TODO?
+        int slotMouseX = inScrollArea ? guiGraphics.mouseX() : -1;
+        int slotMouseY = inScrollArea ? guiGraphics.mouseY() : -1;
 
         guiGraphics.enableScissor(this.scrollArea.left(), this.scrollArea.top(), this.scrollArea.right(), this.scrollArea.bottom());
         for (AbstractClibanoSlot slot : this.slots) {
-            slot.extractRenderState(guiGraphics, slotMouseX, slotMouseY, partialTick);
+            slot.extractRenderState(guiGraphics);
         }
         guiGraphics.disableScissor();
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MATERIAL_LIST_OVERLAY_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_OVERLAY_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
 
         this.renderScrollbar(guiGraphics);
     }
@@ -139,7 +140,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
 
         Identifier sprite = this.maxScroll == 0 ? SCROLLER_DISABLED_SPRITE : SCROLLER_SPRITE;
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, this.scrollbarStartX, scrollbarY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, this.scrollbarStartX, scrollbarY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
 
     public int getWidth() {
@@ -157,7 +158,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
         return NarratableEntry.NarrationPriority.HOVERED;
     }
 
@@ -226,7 +227,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
 
     private void setScrollAmount(int newScroll) {
         int oldScroll = this.scrollAmount;
-        this.scrollAmount = Mth.clamp(newScroll, 0, this.maxScroll);
+        this.scrollAmount = Math.clamp(newScroll, 0, this.maxScroll);
 
         for (AbstractClibanoSlot slot : this.slots) {
             slot.setY(slot.getY() + (oldScroll - this.scrollAmount));
