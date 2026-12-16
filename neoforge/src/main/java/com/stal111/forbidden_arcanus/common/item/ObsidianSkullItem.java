@@ -24,13 +24,6 @@ public class ObsidianSkullItem extends StandingAndWallBlockItem {
         super(floorBlock, wallBlock, Direction.DOWN, properties);
     }
 
-    //TODO
-//    @Nullable
-//    @Override
-//    public EquipmentSlot getEquipmentSlot(ItemStack stack) {
-//        return EquipmentSlot.HEAD;
-//    }
-
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
         if (slot != EquipmentSlot.HEAD || !(entity instanceof LivingEntity livingEntity) || !livingEntity.isOnFire() || livingEntity.hasInfiniteMaterials() || livingEntity.hasEffect(MobEffects.FIRE_RESISTANCE)) {
