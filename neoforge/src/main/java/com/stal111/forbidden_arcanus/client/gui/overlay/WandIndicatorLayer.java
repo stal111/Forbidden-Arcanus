@@ -5,8 +5,10 @@ import com.stal111.forbidden_arcanus.common.item.MagicWandItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.client.gui.HudLayer;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,9 +20,18 @@ public class WandIndicatorLayer implements HudLayer {
 
     @Override
     public void render(@NotNull GuiGraphicsExtractor guiGraphics) {
-        LocalPlayer player = Minecraft.getInstance().player;
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
 
-        if (player == null || !(player.getMainHandItem().getItem() instanceof MagicWandItem)) {
+        if (player == null
+                || minecraft.gui.hud.isHidden()
+                || !minecraft.options.getCameraType().isFirstPerson()
+                || (minecraft.gameMode != null && minecraft.gameMode.getPlayerMode() == GameType.SPECTATOR)
+                || minecraft.debugEntries.isCurrentlyEnabled(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR)) {
+            return;
+        }
+
+        if (!(player.getMainHandItem().getItem() instanceof MagicWandItem) && !(player.getOffhandItem().getItem() instanceof MagicWandItem)) {
             return;
         }
 

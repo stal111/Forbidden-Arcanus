@@ -88,7 +88,7 @@ public class ClientSetup {
     public void onRegisterGuiOverlays(RegisterHudLayersEvent event) {
         event.registerAbove(VanillaHudLayers.EXPERIENCE_LEVEL, ForbiddenArcanus.identifier("aureal_meter"), new AurealMeterOverlay());
         event.registerAbove(VanillaHudLayers.EXPERIENCE_LEVEL, ForbiddenArcanus.identifier("flying_label"), new FlyingLabelOverlay());
-        event.registerAbove(VanillaHudLayers.EXPERIENCE_LEVEL, ForbiddenArcanus.identifier("wand_indicator"), new WandIndicatorLayer());
+        event.registerAbove(VanillaHudLayers.CROSSHAIR, ForbiddenArcanus.identifier("wand_indicator"), new WandIndicatorLayer());
     }
 
     @SubscribeEvent
