@@ -14,7 +14,7 @@
   "client": [
     "LevelRendererAccessor",
     "MultiPlayerGameModeMixin",
-    "client.GuiMixin",
+    "client.HudMixin",
     "client.MinecraftMixin",
     "client.TooltipRenderUtilMixin"
   ],
