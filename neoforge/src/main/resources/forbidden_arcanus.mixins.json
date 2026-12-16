@@ -14,9 +14,9 @@
   "client": [
     "LevelRendererAccessor",
     "MultiPlayerGameModeMixin",
-    "ScreenMixin",
     "client.GuiMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixin",
+    "client.TooltipRenderUtilMixin"
   ],
   "injectors": {
     "defaultRequire": 1
