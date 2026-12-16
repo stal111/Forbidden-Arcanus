@@ -23,7 +23,7 @@ public class WandIndicatorLayer implements LayeredDraw.Layer {
     public void render(@NotNull GuiGraphics guiGraphics, @NotNull DeltaTracker deltaTracker) {
         LocalPlayer player = Minecraft.getInstance().player;
 
-        if (player == null || !player.getMainHandItem().is(ModItems.MAGIC_WAND)) {
+        if (player == null || !(player.getMainHandItem().getItem() instanceof com.stal111.forbidden_arcanus.common.item.MagicWandItem)) {
             return;
         }
 

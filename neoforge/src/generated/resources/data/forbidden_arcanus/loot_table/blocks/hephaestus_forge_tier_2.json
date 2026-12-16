@@ -11,7 +11,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "forbidden_arcanus:hephaestus_forge_tier_2"
+          "functions": [
+            {
+              "block": "forbidden_arcanus:hephaestus_forge_tier_2",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "tier"
+              ]
+            }
+          ],
+          "name": "forbidden_arcanus:hephaestus_forge"
         }
       ],
       "rolls": 1.0

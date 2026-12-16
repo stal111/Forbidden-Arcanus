@@ -1,5 +1,6 @@
 {
   "entries": [
+    "forbidden_arcanus:cherry_additions",
     "forbidden_arcanus:spawner_additions",
     "forbidden_arcanus:enderman_additions",
     "forbidden_arcanus:bat_additions",
@@ -11,6 +12,9 @@
     "forbidden_arcanus:crimson_stone_addition",
     "forbidden_arcanus:elementarium_addition",
     "forbidden_arcanus:maledictus_pact",
+    "forbidden_arcanus:crescent_moon_addition",
+    "forbidden_arcanus:soul_crimson_stone_addition",
+    "forbidden_arcanus:divine_pact_addition",
     "forbidden_arcanus:fiery_modifier",
     "forbidden_arcanus:blacksmith_gavel_ore_doubling",
     "forbidden_arcanus:magical_farmland_crop_doubling"

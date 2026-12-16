@@ -1,5 +1,6 @@
 package com.stal111.forbidden_arcanus.data.model;
 
+import net.minecraft.data.models.model.ModelLocationUtils;
 import com.google.common.collect.ImmutableMap;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.DeskBlock;
@@ -68,7 +69,6 @@ public class ModBlockModels extends BlockModelGenerator {
         generators.createTrivialCube(ModBlocks.RUNE_BLOCK.get());
         generators.createTrivialCube(ModBlocks.STELLARITE_BLOCK.get());
         generators.createTrivialCube(ModBlocks.DEORUM_BLOCK.get());
-        generators.createTrivialCube(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
         generators.createTrivialCube(ModBlocks.AURUM_LEAVES.get());
         generators.createTrivialCube(ModBlocks.NUGGETY_AURUM_LEAVES.get());
         generators.createTrivialCube(ModBlocks.FUNGYSS_BLOCK.get());
@@ -76,6 +76,7 @@ public class ModBlockModels extends BlockModelGenerator {
         this.createForbiddenomicon(ModBlocks.FORBIDDENOMICON.get());
         this.createDesk(ModBlocks.DESK.get(), false);
         this.createDesk(ModBlocks.RESEARCH_DESK.get(), true);
+        this.createDesk(ModBlocks.WAND_DESK.get(), true);
         this.createPedestal(ModBlocks.DARKSTONE_PEDESTAL.get());
         this.createPedestal(ModBlocks.MAGNETIZED_DARKSTONE_PEDESTAL.get());
         this.createClibanoCore(ModBlocks.CLIBANO_CORE.get());
@@ -83,11 +84,7 @@ public class ModBlockModels extends BlockModelGenerator {
         this.createClibanoCorner(ModBlocks.CLIBANO_CORNER.get());
         this.createClibanoSideHorizontal(ModBlocks.CLIBANO_SIDE_HORIZONTAL.get());
         this.createClibanoSideVertical(ModBlocks.CLIBANO_SIDE_VERTICAL.get());
-        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get());
-        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE_TIER_2.get());
-        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE_TIER_3.get());
-        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE_TIER_4.get());
-        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE_TIER_5.get());
+        this.createHephaestusForge(ModBlocks.HEPHAESTUS_FORGE.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_1.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_2.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_3.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_4.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_5.get());
         this.createObelisk(ModBlocks.ARCANE_CRYSTAL_OBELISK.get());
         this.createObelisk(ModBlocks.CORRUPTED_ARCANE_CRYSTAL_OBELISK.get());
         this.createUtremJar(ModBlocks.UTREM_JAR.get());
@@ -226,11 +223,13 @@ public class ModBlockModels extends BlockModelGenerator {
         this.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(typeDispatch).with(facingDispatch));
     }
 
-    private void createHephaestusForge(HephaestusForgeBlock block) {
-        TextureMapping textureMapping = ModTextureMapping.hephaestusForge(block.getLevel().getAsInt());
-        ResourceLocation model = ModModelTemplates.HEPHAESTUS_FORGE.create(block, textureMapping, this.modelOutput);
+    private void createHephaestusForge(HephaestusForgeBlock... blocks) {
+        PropertyDispatch dispatch = PropertyDispatch.property(ModBlockStateProperties.FORGE_TIER).generate(tier -> Variant.variant().with(VariantProperties.MODEL,
+                ModModelTemplates.HEPHAESTUS_FORGE.create(ForbiddenArcanus.location("block/hephaestus_forge_tier_" + tier), ModTextureMapping.hephaestusForge(tier), this.modelOutput)));
 
-        this.blockStateOutput.accept(createSimpleBlock(block, model));
+        for (HephaestusForgeBlock block : blocks) {
+            this.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
+        }
     }
 
     private void createObelisk(Block block) {

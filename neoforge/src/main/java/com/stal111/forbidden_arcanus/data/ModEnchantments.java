@@ -20,6 +20,7 @@ public class ModEnchantments extends DatapackRegistryClass<Enchantment> {
     public static final DatapackRegistryHelper<Enchantment> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(Registries.ENCHANTMENT);
 
     public static final ResourceKey<Enchantment> SOUL_LOOTING = HELPER.createKey("soul_looting");
+    public static final ResourceKey<Enchantment> ANCHORED = HELPER.createKey("anchored");
 
     public ModEnchantments(BootstrapContext<Enchantment> context) {
         super(context);
@@ -32,5 +33,8 @@ public class ModEnchantments extends DatapackRegistryClass<Enchantment> {
         context.register(SOUL_LOOTING, Enchantment.enchantment(Enchantment.definition(itemHolderGetter.getOrThrow(ItemTags.SWORD_ENCHANTABLE), 2, 3, Enchantment.dynamicCost(15, 9), Enchantment.dynamicCost(65, 9), 4, EquipmentSlotGroup.MAINHAND))
                 .withEffect(ModEnchantmentDataComponents.LOST_SOUL_SPAWN_CHANCE.get(), new AddValue(LevelBasedValue.perLevel(0.05F)))
                 .build(SOUL_LOOTING.location()));
+        context.register(ANCHORED, Enchantment.enchantment(Enchantment.definition(itemHolderGetter.getOrThrow(ItemTags.FOOT_ARMOR_ENCHANTABLE), 5, 3, Enchantment.dynamicCost(14, 8), Enchantment.dynamicCost(26, 9), 3, EquipmentSlotGroup.FEET))
+                .withEffect(ModEnchantmentDataComponents.PULL_RESISTANCE.get(), new AddValue(new LevelBasedValue.Lookup(java.util.List.of(0.25F, 0.55F, 0.9F), LevelBasedValue.constant(1.0F))))
+                .build(ANCHORED.location()));
     }
 }

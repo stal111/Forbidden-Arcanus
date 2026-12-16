@@ -56,4 +56,13 @@ public interface CapacityBucket {
         }
         return this.getFullness(stack) >= this.getCapacity(stack);
     }
+
+    default ItemStack emptyCopy(ItemStack stack) {
+        ItemStack empty = stack.transmuteCopy(this.getEmptyBucket(), 1);
+        empty.remove(ModDataComponents.STORED_FLUID_AMOUNT);
+        empty.remove(ModDataComponents.BUCKET_CAPACITY);
+        empty.remove(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA);
+        empty.remove(net.minecraft.core.component.DataComponents.SUSPICIOUS_STEW_EFFECTS);
+        return empty;
+    }
 }

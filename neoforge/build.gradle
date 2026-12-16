@@ -21,9 +21,9 @@ repositories {
     flatDir {
         dirs 'libs'
     }
-    repositories { // Ponder
-        maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
-        maven { url = "https://maven.createmod.net" }
+    maven {
+        name = "Curios"
+        url = "https://maven.theillusivec4.top/"
     }
 }
 
@@ -43,6 +43,7 @@ neoForge {
 
     runs {
         client {
+            ideName = 'Forbidden Arcanus: Client'
             client()
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
@@ -50,6 +51,7 @@ neoForge {
         }
 
         server {
+            ideName = 'Forbidden Arcanus: Server'
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
@@ -59,11 +61,13 @@ neoForge {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
+            ideName = 'Forbidden Arcanus: Game Test Server'
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         data {
+            ideName = 'Forbidden Arcanus: Data'
             data()
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
@@ -110,10 +114,9 @@ dependencies {
 
     // compile against the JEI API but do not include it at runtime
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    // at runtime, use the full JEI jar
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    implementation("net.createmod.ponder:Ponder-NeoForge-1.21.1:${ponder_version}")
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 }
 
 test {

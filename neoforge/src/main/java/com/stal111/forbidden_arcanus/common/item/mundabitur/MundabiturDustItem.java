@@ -23,6 +23,15 @@ public class MundabiturDustItem extends Item {
     }
 
     @Override
+    public @NotNull InteractionResult onItemUseFirst(@NotNull ItemStack stack, @NotNull UseOnContext context) {
+        InteractionResult result = this.useOn(context);
+        if (result != InteractionResult.PASS) {
+            return result;
+        }
+        return context.getLevel().getBlockState(context.getClickedPos()).is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE) ? InteractionResult.FAIL : InteractionResult.PASS;
+    }
+
+    @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();

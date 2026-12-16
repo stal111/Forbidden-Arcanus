@@ -36,7 +36,7 @@ public class MegaFungyssFeature extends Feature<BigFungyssFeatureConfig> {
     }
 
     private boolean canGenerate(LevelAccessor world, ChunkGenerator generator, BlockPos pos, int height, BlockPos.MutableBlockPos mutable) {
-        if (pos.getY() < 1 || pos.getY() + height + 1 >= generator.getGenDepth()) {
+        if (pos.getY() <= world.getMinBuildHeight() || pos.getY() + height + 1 >= world.getMaxBuildHeight()) {
             return false;
         }
 
@@ -72,7 +72,6 @@ public class MegaFungyssFeature extends Feature<BigFungyssFeatureConfig> {
         this.placeCap(level, rand, pos, height, mutable, context.config());
         return true;
     }
-
 
     private void placeStem(LevelAccessor world, RandomSource random, BlockPos pos, int height, BlockPos.MutableBlockPos mutable, BigFungyssFeatureConfig config) {
         for (int i = 0; i < height; i++) {

@@ -65,4 +65,9 @@ public class ResearchDeskBlock extends DeskBlock implements EntityBlock {
         }
         return null;
     }
+
+    @Override
+    public boolean isEnabled(@org.jetbrains.annotations.NotNull net.minecraft.world.flag.FeatureFlagSet enabledFeatures) {
+        return false;
+    }
 }

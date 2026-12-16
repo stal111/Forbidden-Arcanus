@@ -20,7 +20,7 @@ import java.util.function.Supplier;
  */
 public enum ModTiers implements Tier {
     DRACO_ARCANUS(2661, 12.0F, 7.0F, 20, () -> Ingredient.of(ModItems.DRAGON_SCALE.get())),
-    REINFORCED_DEORUM(2561, 9.0F, 3.5F, 26, () ->  Ingredient.of(ModItems.STELLARITE_PIECE.get())),
+    DEORUM(2561, 10.0F, 5.0F, 26, () ->  Ingredient.of(ModItems.STELLARITE_PIECE.get())),
     BONE(131, 4.0F, 1.0F, 5, () ->  Ingredient.of(Items.BONE)),
     SLIMEC(2061, 13.0F, 2.5F, 20, () ->  Ingredient.of(ModItems.DEORUM_INGOT.get()));
 
@@ -55,8 +55,11 @@ public enum ModTiers implements Tier {
 
     @Override
     public TagKey<Block> getIncorrectBlocksForDrops() {
-        //TODO
-        return BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+        return switch (this) {
+            case DRACO_ARCANUS, DEORUM -> BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+            case BONE -> BlockTags.INCORRECT_FOR_STONE_TOOL;
+            default -> BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+        };
     }
 
     @Override

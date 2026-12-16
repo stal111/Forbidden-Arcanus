@@ -24,6 +24,12 @@ import org.jetbrains.annotations.NotNull;
 
 public class AurealMissile extends Projectile {
 
+    private float damage = 5.0F;
+
+    public void setDamage(float damage) {
+        this.damage = damage;
+    }
+
     public double accelerationPower = 0.03D;
 
     public AurealMissile(EntityType<? extends AurealMissile> entityType, Level level) {
@@ -87,7 +93,7 @@ public class AurealMissile extends Projectile {
 
             DamageSource damagesource = this.damageSources().magic();
 
-            if (entity.hurt(damagesource, 5.0F) && entity instanceof LivingEntity livingEntity) {
+            if (entity.hurt(damagesource, this.damage) && entity instanceof LivingEntity livingEntity) {
                 EnchantmentHelper.doPostAttackEffects(serverLevel, livingEntity, damagesource);
             }
         }

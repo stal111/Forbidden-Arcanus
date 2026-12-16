@@ -2,7 +2,14 @@ package com.stal111.forbidden_arcanus.common.item;
 
 import com.stal111.forbidden_arcanus.common.entity.projectile.EnergyBall;
 import com.stal111.forbidden_arcanus.core.init.ModSounds;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +21,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Draco Arcanus Scepter Item <br>
@@ -27,8 +36,24 @@ public class DracoArcanusScepterItem extends Item {
 	private static final int USE_DURATION = 30;
 	private static final int COOLDOWN_TICKS = 10;
 
+	public static final float ATTACK_DAMAGE = 6.0F;
+	public static final float ATTACK_SPEED = -2.6F;
+
 	public DracoArcanusScepterItem(Item.Properties properties) {
-		super(properties);
+		super(properties.attributes(createAttributes()));
+	}
+
+	public static ItemAttributeModifiers createAttributes() {
+		return ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, ATTACK_DAMAGE, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, ATTACK_SPEED, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build();
+	}
+
+	@Override
+	public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
+		tooltip.add(Component.translatable("tooltip.forbidden_arcanus.charge_time", String.format(Locale.ROOT, "%.1f", USE_DURATION / 20.0F)).withStyle(ChatFormatting.DARK_GREEN));
+		tooltip.add(Component.translatable("tooltip.forbidden_arcanus.cooldown", String.format(Locale.ROOT, "%.1f", COOLDOWN_TICKS / 20.0F)).withStyle(ChatFormatting.DARK_GREEN));
 	}
 
 	@Nonnull

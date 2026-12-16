@@ -20,8 +20,8 @@ public class EssencesStorage extends EnumMap<EssenceType, Integer> {
             Codec.INT.fieldOf("aureal").forGetter(data -> {
                 return data.getOrDefault(EssenceType.AUREAL, 0);
             }),
-            Codec.INT.fieldOf("souls").forGetter(data -> {
-                return data.getOrDefault(EssenceType.SOULS, 0);
+            Codec.INT.fieldOf("ectoplasm").forGetter(data -> {
+                return data.getOrDefault(EssenceType.ECTOPLASM, 0);
             }),
             Codec.INT.fieldOf("blood").forGetter(data -> {
                 return data.getOrDefault(EssenceType.BLOOD, 0);
@@ -35,11 +35,11 @@ public class EssencesStorage extends EnumMap<EssenceType, Integer> {
         super(EssenceType.class);
     }
 
-    public EssencesStorage(int aureal, int souls, int blood, int experience) {
+    public EssencesStorage(int aureal, int ectoplasm, int blood, int experience) {
         super(EssenceType.class);
 
         this.put(EssenceType.AUREAL, aureal);
-        this.put(EssenceType.SOULS, souls);
+        this.put(EssenceType.ECTOPLASM, ectoplasm);
         this.put(EssenceType.BLOOD, blood);
         this.put(EssenceType.EXPERIENCE, experience);
     }
@@ -66,6 +66,6 @@ public class EssencesStorage extends EnumMap<EssenceType, Integer> {
     }
 
     public EssencesDefinition immutable() {
-        return new EssencesDefinition(this.getOrDefault(EssenceType.AUREAL, 0), this.getOrDefault(EssenceType.SOULS, 0), this.getOrDefault(EssenceType.BLOOD, 0), this.getOrDefault(EssenceType.EXPERIENCE, 0));
+        return new EssencesDefinition(this.getOrDefault(EssenceType.AUREAL, 0), this.getOrDefault(EssenceType.ECTOPLASM, 0), this.getOrDefault(EssenceType.BLOOD, 0), this.getOrDefault(EssenceType.EXPERIENCE, 0));
     }
 }

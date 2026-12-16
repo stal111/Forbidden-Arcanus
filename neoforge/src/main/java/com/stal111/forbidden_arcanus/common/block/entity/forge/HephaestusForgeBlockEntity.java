@@ -50,7 +50,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
     public static final EnumMap<EssenceType, Integer> SLOT_FROM_ESSENCE_TYPE_MAP = Util.make(new EnumMap<>(EssenceType.class), map -> {
         map.put(EssenceType.AUREAL, 5);
-        map.put(EssenceType.SOULS, 6);
+        map.put(EssenceType.ECTOPLASM, 6);
         map.put(EssenceType.BLOOD, 7);
         map.put(EssenceType.EXPERIENCE, 8);
     });
@@ -87,7 +87,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
                 return switch (index) {
                     case 0 -> manager.getAureal();
-                    case 1 -> manager.getSouls();
+                    case 1 -> manager.getEctoplasm();
                     case 2 -> manager.getBlood();
                     case 3 -> manager.getExperience();
                     default -> 0;
@@ -100,7 +100,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
                 switch (index) {
                     case 0 -> manager.setAureal(value);
-                    case 1 -> manager.setSouls(value);
+                    case 1 -> manager.setEctoplasm(value);
                     case 2 -> manager.setBlood(value);
                     case 3 -> manager.setExperience(value);
                 }
@@ -113,8 +113,8 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
         };
 
 
-        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
-            this.forgeLevel = forgeBlock.getLevel();
+        if (state.hasProperty(HephaestusForgeBlock.FORGE_TIER)) {
+            this.forgeLevel = HephaestusForgeBlock.getTier(state);
         }
         this.dataCache = new ForgeDataCache(new ArrayList<>(), ItemStack.EMPTY, List.of());
         this.ritualManager = new RitualManager(this.magicCircleController, this.forgeLevel.getAsInt(), this.dataCache);
@@ -140,6 +140,10 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, HephaestusForgeBlockEntity blockEntity) {
+        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock && forgeBlock.isLegacy() && level instanceof ServerLevel serverLevel) {
+            HephaestusForgeBlock.replaceLegacy(serverLevel, pos, state, blockEntity);
+            return;
+        }
         for (EssenceType type : EssenceType.values()) {
             int slot = SLOT_FROM_ESSENCE_TYPE_MAP.get(type);
             ItemStack stack = blockEntity.getStack(slot);

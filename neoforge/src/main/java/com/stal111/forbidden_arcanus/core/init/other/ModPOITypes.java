@@ -27,6 +27,7 @@ import java.util.function.Supplier;
 public class ModPOITypes implements RegistryClass {
 
     private static final List<BlockRegistryEntry<HephaestusForgeBlock>> HEPHAESTUS_FORGE_BLOCKS = ImmutableList.of(
+            ModBlocks.HEPHAESTUS_FORGE,
             ModBlocks.HEPHAESTUS_FORGE_TIER_1,
             ModBlocks.HEPHAESTUS_FORGE_TIER_2,
             ModBlocks.HEPHAESTUS_FORGE_TIER_3,
@@ -39,7 +40,7 @@ public class ModPOITypes implements RegistryClass {
     public static final RegistryEntry<PoiType, PoiType> HEPHAESTUS_FORGE = HELPER.register("hephaestus_forge", () -> new PoiType(getStates(HEPHAESTUS_FORGE_BLOCKS, state -> state.getValue(ModBlockStateProperties.ACTIVATED)), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> CLIBANO_MAIN_PART = HELPER.register("clibano_main_part", () -> new PoiType(getStates(ModBlocks.CLIBANO_MAIN_PART.get()), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> AUREAL_UTREM_JAR = HELPER.register("aureal_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.AUREAL), 0, 1));
-    public static final RegistryEntry<PoiType, PoiType> SOULS_UTREM_JAR = HELPER.register("souls_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.SOULS), 0, 1));
+    public static final RegistryEntry<PoiType, PoiType> ECTOPLASM_UTREM_JAR = HELPER.register("ectoplasm_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.ECTOPLASM), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> BLOOD_UTREM_JAR = HELPER.register("blood_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.BLOOD), 0, 1));
     public static final RegistryEntry<PoiType, PoiType> EXPERIENCE_UTREM_JAR = HELPER.register("experience_utrem_jar", () -> new PoiType(getStates(ModBlocks.ESSENCE_UTREM_JAR.get(), state -> state.getValue(ModBlockStateProperties.ESSENCE_TYPE) == EssenceType.EXPERIENCE), 0, 1));
 

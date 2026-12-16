@@ -1,5 +1,7 @@
 package com.stal111.forbidden_arcanus.common.event;
 
+import com.stal111.forbidden_arcanus.common.item.ObsidianSkullShieldItem;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import com.stal111.forbidden_arcanus.common.entity.attribute.FAAttributes;
 import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.common.item.BloodTestTubeItem;
@@ -28,6 +30,13 @@ public class EntityEvents {
     @SubscribeEvent
     public static void onAttributeModification(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, FAAttributes.AUREAL_REGENERATION);
+    }
+
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (ObsidianSkullShieldItem.tryAbsorbFire(event.getEntity(), event.getSource())) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent

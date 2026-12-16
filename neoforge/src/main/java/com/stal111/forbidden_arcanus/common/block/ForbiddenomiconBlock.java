@@ -1,9 +1,10 @@
 package com.stal111.forbidden_arcanus.common.block;
 
+import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.flag.FeatureFlagSet;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -85,7 +86,7 @@ public class ForbiddenomiconBlock extends HorizontalDirectionalBlock implements 
     }
 
     @Override
-    public boolean isEnabled(FeatureFlagSet enabledFeatures) {
+    public boolean isEnabled(@NotNull FeatureFlagSet enabledFeatures) {
         return false;
     }
 }

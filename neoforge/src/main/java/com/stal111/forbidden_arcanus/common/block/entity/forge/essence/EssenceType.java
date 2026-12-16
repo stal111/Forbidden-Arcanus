@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public enum EssenceType implements StringRepresentable {
     AUREAL("aureal", 7, ModParticles.AUREAL_DROP),
-    SOULS("souls", 0, ModParticles.SOULS_DROP),
+    ECTOPLASM("ectoplasm", 0, ModParticles.ECTOPLASM_DROP),
     BLOOD("blood", 0, ModParticles.BLOOD_DROP),
     EXPERIENCE("experience", 13, ModParticles.EXPERIENCE_DROP);
 
@@ -60,5 +60,13 @@ public enum EssenceType implements StringRepresentable {
 
     public ResourceLocation getSpriteLocation() {
         return this.spriteLocation;
+    }
+
+    public ResourceLocation getIconTexture() {
+        return this.spriteLocation.withPath(path -> "textures/gui/sprites/" + path + ".png");
+    }
+
+    public int getIconSize() {
+        return this == ECTOPLASM ? 10 : 12;
     }
 }

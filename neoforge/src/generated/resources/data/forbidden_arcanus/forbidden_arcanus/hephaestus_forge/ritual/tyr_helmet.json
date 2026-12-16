@@ -2,11 +2,17 @@
   "essences": {
     "aureal": 4820,
     "blood": 5930,
-    "experience": 2450,
-    "souls": 40
+    "ectoplasm": 40,
+    "experience": 2450
   },
   "forge_tier": 4,
   "inputs": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:sea_prism"
+      }
+    },
     {
       "amount": 4,
       "ingredient": {

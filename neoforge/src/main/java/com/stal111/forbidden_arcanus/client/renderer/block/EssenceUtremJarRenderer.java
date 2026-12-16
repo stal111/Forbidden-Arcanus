@@ -56,7 +56,7 @@ public class EssenceUtremJarRenderer extends BlockEntityWithoutLevelRenderer imp
         if (blockEntity.getAmount() > 0) {
             EssenceType type = blockEntity.getBlockState().getValue(ModBlockStateProperties.ESSENCE_TYPE);
 
-            if (type == EssenceType.SOULS) {
+            if (type == EssenceType.ECTOPLASM) {
                 poseStack.pushPose();
 
                 poseStack.translate(0.5F, 1.5F, 0.5F);

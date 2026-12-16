@@ -61,7 +61,7 @@ public abstract class HephaestusForgeCategory<T extends RitualResult> implements
     public HephaestusForgeCategory(String name, IGuiHelper guiHelper, ResourceLocation texture, int essencesStartX, int essencesStartY) {
         this.name = name;
         this.background = guiHelper.createDrawable(texture, 0, 0, WIDTH, HEIGHT);
-        this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get()));
+        this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModBlocks.HEPHAESTUS_FORGE.get()));
         this.essences = EssenceInfo.create(guiHelper, essencesStartX, essencesStartY);
     }
 
@@ -120,7 +120,7 @@ public abstract class HephaestusForgeCategory<T extends RitualResult> implements
     @Override
     public void draw(@NotNull Ritual recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics guiGraphics, double mouseX, double mouseY) {
         this.background.draw(guiGraphics);
-        this.essences.forEach(essenceInfo -> essenceInfo.drawable().draw(guiGraphics, essenceInfo.posX(), essenceInfo.posY()));
+        this.essences.forEach(essenceInfo -> essenceInfo.draw(guiGraphics));
     }
 
     @Override
@@ -143,6 +143,6 @@ public abstract class HephaestusForgeCategory<T extends RitualResult> implements
     }
 
     public static ItemStack getForgeItem(int tier) {
-        return HephaestusForgeLevel.values()[tier].getBlock().asItem().getDefaultInstance();
+        return HephaestusForgeLevel.values()[tier].createItem();
     }
 }

@@ -19,7 +19,6 @@ import com.stal111.forbidden_arcanus.data.hephaestus_forge.ModMagicCircles;
 import com.stal111.forbidden_arcanus.data.hephaestus_forge.rituals.ModRituals;
 import com.stal111.forbidden_arcanus.data.research.ModConstellations;
 import com.stal111.forbidden_arcanus.data.research.ModKnowledge;
-import com.stal111.forbidden_arcanus.data.residue.ModResidueTypes;
 import com.stal111.forbidden_arcanus.data.worldgen.features.ModVegetationFeatures;
 import com.stal111.forbidden_arcanus.data.worldgen.modifier.ModBiomeModifiers;
 import com.stal111.forbidden_arcanus.data.worldgen.placement.ModCavePlacements;
@@ -54,6 +53,8 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addMappedHelper(Registries.MENU, ModMenuTypes.class);
         this.addMappedHelper(Registries.POINT_OF_INTEREST_TYPE, ModPOITypes.class);
         this.addMappedHelper(Registries.FEATURE, ModFeatures.class);
+        this.addMappedHelper(Registries.STRUCTURE_TYPE, com.stal111.forbidden_arcanus.core.init.world.ModStructureTypes.class);
+        this.addMappedHelper(Registries.STRUCTURE_PIECE, com.stal111.forbidden_arcanus.core.init.world.ModStructureTypes.class);
         this.addMappedHelper(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities.class);
         this.addMappedHelper(Registries.MOB_EFFECT, ModMobEffects.class);
         this.addMappedHelper(Registries.RECIPE_TYPE, ModRecipeTypes.class);
@@ -84,7 +85,7 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addDatapackHelper(Registries.ENCHANTMENT, ModEnchantments::new);
         this.addDatapackHelper(FARegistries.KNOWLEDGE, ModKnowledge::new);
         this.addDatapackHelper(FARegistries.CONSTELLATION, ModConstellations::new);
-        this.addDatapackHelper(FARegistries.RESIDUE_TYPE, ModResidueTypes::new);
+        this.addDatapackHelper(FARegistries.MOLTEN_MATERIAL_TYPE, com.stal111.forbidden_arcanus.data.clibano.ModMoltenMaterialTypes::new);
         this.addDatapackHelper(FARegistries.MAGIC_CIRCLE, ModMagicCircles::new);
         this.addDatapackHelper(FARegistries.ITEM_MODIFIER, ModItemModifiers::new);
     }

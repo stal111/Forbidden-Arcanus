@@ -70,8 +70,23 @@ public class BlackHoleBlockEntity extends BlockEntity {
                 continue;
             }
 
+            if (entity instanceof ItemEntity itemEntity && itemEntity.getItem().is(ModItems.MUNDABITUR_DUST.get()) && entity.position().distanceTo(pos.getCenter()) <= DAMAGE_DISTANCE * 2) {
+                itemEntity.getItem().shrink(1);
+                if (itemEntity.getItem().isEmpty()) {
+                    itemEntity.discard();
+                }
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.6F);
+                ((net.minecraft.server.level.ServerLevel) level).sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 40, 0.3, 0.3, 0.3, 0.2);
+                level.removeBlock(pos, false);
+                return;
+            }
+
             double distance = entity.position().distanceTo(pos.getCenter());
             double movementFactor = blockEntity.getMovementFactor(distance);
+
+            if (entity instanceof net.minecraft.world.entity.LivingEntity livingEntity && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                movementFactor *= 1.0F - com.stal111.forbidden_arcanus.common.item.enchantment.ModEnchantmentHelper.getPullResistance(serverLevel, livingEntity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET));
+            }
 
             entity.push((pos.getX() + 0.5 - entity.getX()) * movementFactor, (pos.getY() + 0.5 - entity.getY() + 1.25) * movementFactor, (pos.getZ() + 0.5 - entity.getZ()) * movementFactor);
 
@@ -80,7 +95,7 @@ public class BlackHoleBlockEntity extends BlockEntity {
                     blockEntity.stored_xp += experienceOrb.getValue();
 
                     if (blockEntity.stored_xp >= 60) {
-                        blockEntity.throwOutItemStack(level, new ItemStack(ModItems.XPETRIFIED_ORB.get()), pos.getCenter());
+                        blockEntity.throwOutItemStack(level, new ItemStack(ModItems.CONDENSED_EXPERIENCE.get()), pos.getCenter());
                         blockEntity.stored_xp = 0;
                     }
                     experienceOrb.kill();

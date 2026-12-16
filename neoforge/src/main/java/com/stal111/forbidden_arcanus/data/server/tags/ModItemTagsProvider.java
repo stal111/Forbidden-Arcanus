@@ -32,6 +32,9 @@ public class ModItemTagsProvider extends ValhelsiaItemTagsProvider {
     protected void addTags(@NotNull HolderLookup.Provider provider) {
         this.tag(ModTags.Items.OBSIDIAN_SKULLS).add(ModBlocks.OBSIDIAN_SKULL.getSkull().asItem(), ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull().asItem(), ModBlocks.FRAGMENTED_OBSIDIAN_SKULL.getSkull().asItem(), ModBlocks.FADING_OBSIDIAN_SKULL.getSkull().asItem(), ModBlocks.AUREALIC_OBSIDIAN_SKULL.getSkull().asItem(), ModBlocks.ETERNAL_OBSIDIAN_SKULL.getSkull().asItem());
        // this.tag(Tags.Items.HEADS).addTag(ModTags.Items.OBSIDIAN_SKULLS);
+        this.tag(ModTags.Items.AURUM_SAPLING_INGREDIENT).add(net.minecraft.world.item.Items.OAK_SAPLING, net.minecraft.world.item.Items.BIRCH_SAPLING);
+        this.tag(ModTags.Items.FUNGYSS_INGREDIENT).add(net.minecraft.world.item.Items.BROWN_MUSHROOM, net.minecraft.world.item.Items.RED_MUSHROOM);
+        this.tag(ModTags.Items.GROWING_EDELWOOD_INGREDIENT).add(net.minecraft.world.item.Items.DEAD_BUSH, net.minecraft.world.item.Items.DARK_OAK_SAPLING);
         this.tag(ModTags.Items.BLACKSMITH_GAVEL).add(
                 ModItems.WOODEN_BLACKSMITH_GAVEL.get(),
                 ModItems.STONE_BLACKSMITH_GAVEL.get(),
@@ -39,14 +42,14 @@ public class ModItemTagsProvider extends ValhelsiaItemTagsProvider {
                 ModItems.IRON_BLACKSMITH_GAVEL.get(),
                 ModItems.DIAMOND_BLACKSMITH_GAVEL.get(),
                 ModItems.NETHERITE_BLACKSMITH_GAVEL.get(),
-                ModItems.REINFORCED_DEORUM_BLACKSMITH_GAVEL.get()
+                ModItems.DEORUM_BLACKSMITH_GAVEL.get()
         );
         this.tag(ModTags.Items.DEORUM_INGOTS).add(ModItems.DEORUM_INGOT.get());
         this.tag(ModTags.Items.DEORUM_NUGGETS).add(ModItems.DEORUM_NUGGET.get());
-        this.tag(ModTags.Items.OBSIDIANSTEEL_INGOTS).add(ModItems.OBSIDIANSTEEL_INGOT.get());
+        this.tag(ModTags.Items.STYGIAN_STEEL_INGOTS).add(ModItems.STYGIAN_STEEL_INGOT.get());
         this.tag(ModTags.Items.MAGICAL_FARMLAND_BLACKLISTED).add(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS);
-        this.tag(Tags.Items.INGOTS).addTags(ModTags.Items.DEORUM_INGOTS, ModTags.Items.OBSIDIANSTEEL_INGOTS);
-        this.tag(ItemTags.PICKAXES).add(ModItems.DRACO_ARCANUS_PICKAXE.get(), ModItems.REINFORCED_DEORUM_PICKAXE.get());
+        this.tag(Tags.Items.INGOTS).addTags(ModTags.Items.DEORUM_INGOTS, ModTags.Items.STYGIAN_STEEL_INGOTS);
+        this.tag(ItemTags.PICKAXES).add(ModItems.DRACO_ARCANUS_PICKAXE.get(), ModItems.DEORUM_PICKAXE.get());
         this.tag(ItemTags.ARROWS).add(ModItems.BOOM_ARROW.get(), ModItems.DRACO_ARCANUS_ARROW.get());
         this.tag(ModTags.Items.BLACK_HOLE_UNAFFECTED).add(ModItems.STELLARITE_PIECE.get(), ModBlocks.STELLARITE_BLOCK.get().asItem(), ModBlocks.STELLA_ARCANUM.get().asItem(), ModItems.ETERNAL_STELLA.get(), ModItems.DARK_NETHER_STAR.get(), Items.NETHER_STAR, Items.BEDROCK, Items.OBSIDIAN, Items.CRYING_OBSIDIAN, Items.ENCHANTING_TABLE, Items.END_PORTAL_FRAME, Items.ENDER_CHEST, Items.RESPAWN_ANCHOR).addTag(ModTags.Items.HEPHAESTUS_FORGES);
         this.tag(ModTags.Items.EXPLOSION_RESISTANT).add(Items.NETHER_STAR, ModItems.DARK_NETHER_STAR.get(), ModItems.STELLARITE_PIECE.get(), ModItems.ETERNAL_STELLA.get(), ModBlocks.STELLARITE_BLOCK.get().asItem());
@@ -56,8 +59,14 @@ public class ModItemTagsProvider extends ValhelsiaItemTagsProvider {
         this.tag(ItemTags.LEG_ARMOR).add(ModItems.DRACO_ARCANUS_LEGGINGS.get(), ModItems.TYR_LEGGINGS.get());
         this.tag(ItemTags.FOOT_ARMOR).add(ModItems.DRACO_ARCANUS_BOOTS.get(), ModItems.TYR_BOOTS.get());
 
-        this.tag(ModTags.Items.ETERNAL_INCOMPATIBLE).add(Items.ELYTRA);
+        this.tag(ModTags.Items.ETERNAL_INCOMPATIBLE).add(Items.ELYTRA, ModItems.DEORUM_SWORD.get(), ModItems.DEORUM_SHOVEL.get(), ModItems.DEORUM_PICKAXE.get(), ModItems.DEORUM_AXE.get(), ModItems.DEORUM_HOE.get(), ModItems.DEORUM_BLACKSMITH_GAVEL.get());
         this.tag(ModTags.Items.FIERY_INCOMPATIBLE);
+        this.tag(ItemTags.SWORDS).add(ModItems.DRACO_ARCANUS_SWORD.get(), ModItems.DEORUM_SWORD.get());
+        this.tag(ItemTags.AXES).add(ModItems.DRACO_ARCANUS_AXE.get(), ModItems.DEORUM_AXE.get());
+        this.tag(ItemTags.SHOVELS).add(ModItems.DRACO_ARCANUS_SHOVEL.get(), ModItems.DEORUM_SHOVEL.get());
+        this.tag(ItemTags.HOES).add(ModItems.DRACO_ARCANUS_HOE.get(), ModItems.DEORUM_HOE.get());
+        this.tag(ItemTags.PICKAXES).add(ModItems.SLIMEC_PICKAXE.get());
+        this.tag(Tags.Items.INGOTS).add(ModItems.ASTERITE_INGOT.get());
         this.tag(ModTags.Items.MAGNETIZED_INCOMPATIBLE);
         this.tag(ModTags.Items.DEMOLISHING_INCOMPATIBLE);
         this.tag(ModTags.Items.AQUATIC_INCOMPATIBLE);
@@ -101,6 +110,8 @@ public class ModItemTagsProvider extends ValhelsiaItemTagsProvider {
         this.copy(BlockTags.DOORS, ItemTags.DOORS);
         this.copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
         this.copy(BlockTags.TRAPDOORS, ItemTags.TRAPDOORS);
+        this.copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+        this.copy(BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
         this.copy(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN);
         this.copy(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
         this.copy(ModTags.Blocks.RUNIC_STONES, ModTags.Items.RUNIC_STONES);
@@ -114,7 +125,7 @@ public class ModItemTagsProvider extends ValhelsiaItemTagsProvider {
         this.copy(ModTags.Blocks.STORAGE_BLOCKS_ARCANE_CRYSTAL, ModTags.Items.STORAGE_BLOCKS_ARCANE_CRYSTAL);
         this.copy(ModTags.Blocks.STORAGE_BLOCKS_CORRUPTED_ARCANE_CRYSTAL, ModTags.Items.STORAGE_BLOCKS_CORRUPTED_ARCANE_CRYSTAL);
         this.copy(ModTags.Blocks.STORAGE_BLOCKS_STELLARITE, ModTags.Items.STORAGE_BLOCKS_STELLARITE);
-        this.copy(ModTags.Blocks.STORAGE_BLOCKS_OBSIDIANSTEEL, ModTags.Items.STORAGE_BLOCKS_OBSIDIANSTEEL);
+        this.copy(ModTags.Blocks.STORAGE_BLOCKS_STYGIAN_STEEL, ModTags.Items.STORAGE_BLOCKS_STYGIAN_STEEL);
         this.copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         this.copy(ModTags.Blocks.HEPHAESTUS_FORGES, ModTags.Items.HEPHAESTUS_FORGES);
         this.copy(ModTags.Blocks.ORES_ARCANE_CRYSTAL, ModTags.Items.ORES_ARCANE_CRYSTAL);
