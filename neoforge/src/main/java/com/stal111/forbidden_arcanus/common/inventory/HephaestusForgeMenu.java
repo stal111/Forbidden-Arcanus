@@ -67,7 +67,11 @@ public class HephaestusForgeMenu extends AbstractContainerMenu {
     }
 
     private void addEnhancerSlot(ItemStacksResourceHandler handler, int index, int x, int y, int requiredLevel) {
-        this.addSlot(new LockableSlot(handler, index, x, y, () -> this.getTier().getAsInt() < requiredLevel, Component.translatable(UNLOCKED_AT_KEY, index + 1)));
+        this.addSlot(new LockableSlot(
+                new ResourceHandlerSlot(handler, handler::set, index, x, y, Slot.Section.CONTAINER),
+                () -> this.getTier().getAsInt() < requiredLevel,
+                Component.translatable(UNLOCKED_AT_KEY, requiredLevel)
+        ));
     }
 
     private static final int ENHANCER_SLOT_START = 0;

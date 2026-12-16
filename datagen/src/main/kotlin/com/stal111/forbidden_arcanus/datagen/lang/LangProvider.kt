@@ -31,9 +31,10 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("essence", EssenceType.EXPERIENCE, "Experience")
 
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("hephaestus_forge")), "Hephaestus Forge")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("hephaestus_forge.slot.enhancer")), "Add an Enhancer to improve rituals")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano")), "Clibano")
-        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.fuel")), "Place fuel here")
-        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.ectoplasm")), "Insert ectoplasm here")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.fuel")), "Add fuel to power the Clibano")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.ectoplasm")), "Add Ectoplasm to fuel Soul Fire")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk")), "Wand Desk")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk.slot.pommel")), "Change the pommel material")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk.slot.transition")), "Change the transition material")
@@ -176,7 +177,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("block", "hephaestus_forge.tier", "Tier %s")
         add("block", "hephaestus_forge.tier.match_exact", "Requires exactly tier %s")
         add("block", "hephaestus_forge.tier.at_least", "Requires at least tier %s")
-        add("block", "hephaestus_forge.slot_unlocked_at", "Unlocked at tier %s")
+        add("block", "hephaestus_forge.slot_unlocked_at", "Unlocks at forge tier %s")
 
         // Items
         addItem(ModItems.QUANTUM_CATCHER, "Quantum Catcher")
