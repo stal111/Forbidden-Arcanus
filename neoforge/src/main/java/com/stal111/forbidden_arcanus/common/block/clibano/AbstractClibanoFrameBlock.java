@@ -60,16 +60,7 @@ public abstract class AbstractClibanoFrameBlock extends Block implements EntityB
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult result) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ClibanoFrameBlockEntity frameBlockEntity) {
-            frameBlockEntity.getMainBlockEntity().ifPresent(mainBlockEntity -> {
-                player.openMenu(mainBlockEntity);
-
-                //TODO
-
-//                buffer -> {
-//                    MaterialStorage.STREAM_CODEC.encode(buffer, mainBlockEntity.getStoredMaterials());
-//                    SelectedSlotState.STREAM_CODEC.encode(buffer, mainBlockEntity.getSelectedSlotState());
-//                }
-            });
+            frameBlockEntity.getMainBlockEntity().ifPresent(player::openMenu);
         }
 
         return InteractionResult.SUCCESS;

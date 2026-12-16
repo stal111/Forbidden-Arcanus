@@ -15,6 +15,7 @@ import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -130,6 +131,12 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     public ClibanoMainBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CLIBANO_MAIN.get(), pos, state);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        MaterialStorage.STREAM_CODEC.encode(buffer, this.getStoredMaterials());
+        SelectedSlotState.STREAM_CODEC.encode(buffer, this.getSelectedSlotState());
     }
 
     @Override
