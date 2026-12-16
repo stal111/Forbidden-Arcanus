@@ -5,10 +5,8 @@ import com.stal111.forbidden_arcanus.core.init.ModItems
 import com.stal111.forbidden_arcanus.data.FABlockFamilies
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.Advancement
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
 import net.minecraft.data.recipes.RecipeCategory
-import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
 import net.minecraft.data.recipes.SingleItemRecipeBuilder
 import net.minecraft.data.worldgen.BootstrapContext
@@ -42,8 +40,8 @@ class CraftingRecipeProvider(
         //Shaped Recipes
         this.shaped(RecipeCategory.DECORATIONS, ModBlocks.UTREM_JAR.get()) {
             it.pattern("#X#", "#G#", "###")
-                .define('#' to Tags.Items.GLASS_BLOCKS_COLORLESS, 'X' to BlockTags.PLANKS, 'G' to Items.GHAST_TEAR)
-                .unlockedBy(Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('#' to Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item, 'X' to BlockTags.PLANKS, 'G' to Items.GHAST_TEAR)
+                .unlockedBy(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item)
         }
         this.shaped(RecipeCategory.MISC, ModItems.ARCANE_CRYSTAL_DUST) {
             it.pattern("###", "###", "###")

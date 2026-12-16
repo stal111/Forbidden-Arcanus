@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.datagen.loot
 
 import com.stal111.forbidden_arcanus.core.init.ModEntities
 import com.stal111.forbidden_arcanus.core.init.ModItems
+import net.minecraft.core.Holder
 import net.minecraft.data.loot.EntityLootSubProvider
 import net.minecraft.data.loot.LootTableSubProvider
 import net.minecraft.world.entity.EntityType
@@ -39,11 +40,9 @@ class ModEntityLoot(
         )
     }
 
-    override fun getKnownEntityTypes(): Stream<EntityType<*>> {
-        return Stream.of(
-            ModEntities.LOST_SOUL.get(),
-            ModEntities.CORRUPT_LOST_SOUL.get(),
-            ModEntities.ENCHANTED_LOST_SOUL.get()
-        )
-    }
+    override fun getKnownEntityTypes(): Stream<Holder.Reference<EntityType<*>>> = Stream.of(
+        ModEntities.LOST_SOUL,
+        ModEntities.CORRUPT_LOST_SOUL,
+        ModEntities.ENCHANTED_LOST_SOUL
+    )
 }

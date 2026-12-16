@@ -14,6 +14,7 @@ import net.minecraft.resources.Identifier
 import net.valhelsia.dataforge.DataProviderContext
 import java.util.*
 import java.util.concurrent.CompletableFuture
+import kotlin.jvm.optionals.getOrNull
 
 class ParticleDataProvider(context: DataProviderContext) : DataProvider {
     private val particlePathProvider: PackOutput.PathProvider =
@@ -145,7 +146,7 @@ class ParticleDataProvider(context: DataProviderContext) : DataProvider {
         return ForbiddenArcanus.MOD_ID + " - Particles"
     }
 
-    data class ParticleDefinition(val textures: MutableList<Identifier>?) {
+    data class ParticleDefinition(val textures: List<Identifier>?) {
         companion object {
             val CODEC: Codec<ParticleDefinition> = RecordCodecBuilder.create {
                 it.group(
@@ -153,7 +154,7 @@ class ParticleDataProvider(context: DataProviderContext) : DataProvider {
                         Optional.ofNullable(particleDefinition.textures)
                     }
                 ).apply(it) { resourceLocations ->
-                    ParticleDefinition(resourceLocations.orElse(null))
+                    ParticleDefinition(resourceLocations.getOrNull())
                 }
             }
         }

@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider
 import java.util.*
 import java.util.function.Consumer
 
-class LangProvider(output: PackOutput) : LanguageProvider(output, ForbiddenArcanus.MOD_ID, "en_us") {
+class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
     override fun addTranslations() {
         add(Util.makeDescriptionId("itemGroup", ForbiddenArcanus.identifier("main")), "Forbidden & Arcanus")
 

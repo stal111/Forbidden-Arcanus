@@ -6,7 +6,6 @@ import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.core.HolderLookup
 import net.minecraft.references.BlockItemIds
 import net.minecraft.references.ItemIds
-import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.neoforged.neoforge.common.Tags
 import net.valhelsia.dataforge.DataProviderContext
@@ -104,48 +103,5 @@ class ModItemTagsProvider(context: DataProviderContext.Server) : DataForgeItemTa
 
         //        this.tag(ItemTags.BOATS).add(ModItems.AURUM_BOAT.key(), ModItems.EDELWOOD_BOAT.key());
 //        this.tag(ItemTags.CHEST_BOATS).add(ModItems.AURUM_CHEST_BOAT.key(), ModItems.EDELWOOD_CHEST_BOAT.key());
-        this.copy(ModTags.Blocks.FUNGYSS_STEMS, ModTags.Items.FUNGYSS_STEMS)
-        this.copy(ModTags.Blocks.MYSTERYWOOD_LOGS, ModTags.Items.MYSTERYWOOD_LOGS)
-        this.copy(ModTags.Blocks.EDELWOOD_LOGS, ModTags.Items.EDELWOOD_LOGS)
-        this.copy(BlockTags.LOGS, ItemTags.LOGS)
-        this.copy(BlockTags.PLANKS, ItemTags.PLANKS)
-        this.copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS)
-        this.copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS)
-        this.copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES)
-        this.copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS)
-//        this.copy(BlockTags.BUTTONS, ItemTags.BUTTONS)
-        this.copy(BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES)
-        this.copy(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS)
-//        this.copy(BlockTags.DOORS, ItemTags.DOORS)
-        this.copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS)
-//        this.copy(BlockTags.TRAPDOORS, ItemTags.TRAPDOORS)
-        this.copy(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN)
-        this.copy(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN)
-        this.copy(ModTags.Blocks.RUNIC_STONES, ModTags.Items.RUNIC_STONES)
-        this.copy(ModTags.Blocks.RUNE_BLOCKS, ModTags.Items.RUNE_BLOCKS)
-        this.copy(ModTags.Blocks.ARCANE_CRYSTAL_ORES, ModTags.Items.ARCANE_CRYSTAL_ORES)
-        //this.copy(BlockTags.STANDING_SIGNS, ItemTags.SIGNS);
-//        this.copy(BlockTags.SAPLINGS, ItemTags.SAPLINGS)
-        this.copy(BlockTags.LEAVES, ItemTags.LEAVES)
-//        this.copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS)
-        this.copy(ModTags.Blocks.STORAGE_BLOCKS_DEORUM, ModTags.Items.STORAGE_BLOCKS_DEORUM)
-        this.copy(ModTags.Blocks.STORAGE_BLOCKS_ARCANE_CRYSTAL, ModTags.Items.STORAGE_BLOCKS_ARCANE_CRYSTAL)
-        this.copy(
-            ModTags.Blocks.STORAGE_BLOCKS_CORRUPTED_ARCANE_CRYSTAL,
-            ModTags.Items.STORAGE_BLOCKS_CORRUPTED_ARCANE_CRYSTAL
-        )
-        this.copy(ModTags.Blocks.STORAGE_BLOCKS_STELLARITE, ModTags.Items.STORAGE_BLOCKS_STELLARITE)
-        this.copy(ModTags.Blocks.STORAGE_BLOCKS_STYGIAN_STEEL, ModTags.Items.STORAGE_BLOCKS_STYGIAN_STEEL)
-        this.copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS)
-        this.copy(ModTags.Blocks.ORES_ARCANE_CRYSTAL, ModTags.Items.ORES_ARCANE_CRYSTAL)
-        this.copy(ModTags.Blocks.ORES_RUNIC, ModTags.Items.ORES_RUNIC)
-        this.copy(ModTags.Blocks.ORES_STELLARITE, ModTags.Items.ORES_STELLARITE)
-        this.copy(Tags.Blocks.ORES, Tags.Items.ORES)
-        this.copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE)
-        this.copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE)
-        this.copy(Tags.Blocks.GLASS_BLOCKS, Tags.Items.GLASS_BLOCKS)
-        this.copy(Tags.Blocks.GLASS_BLOCKS_COLORLESS, Tags.Items.GLASS_BLOCKS_COLORLESS)
-        this.copy(Tags.Blocks.GLASS_PANES, Tags.Items.GLASS_PANES)
-        this.copy(Tags.Blocks.GLASS_PANES_COLORLESS, Tags.Items.GLASS_PANES_COLORLESS)
     }
 }

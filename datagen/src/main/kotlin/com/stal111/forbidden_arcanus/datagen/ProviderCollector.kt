@@ -19,6 +19,7 @@ import com.stal111.forbidden_arcanus.datagen.particle.ParticleDataProvider
 import com.stal111.forbidden_arcanus.datagen.recipes.*
 import com.stal111.forbidden_arcanus.datagen.research.ModConstellations
 import com.stal111.forbidden_arcanus.datagen.research.ModKnowledge
+import com.stal111.forbidden_arcanus.datagen.tags.ModBlockItemTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModBlockTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModEnchantmentTagsProvider
 import com.stal111.forbidden_arcanus.datagen.tags.ModEntityTypeTagsProvider
@@ -49,6 +50,7 @@ class ProviderCollector : DataCollector() {
     }
 
     override fun collectServerProviders(context: DataProviderContext.Server) {
+        addBlockItemTagsProvider(::ModBlockItemTagsProvider)
         addServerProvider(ModBlockTagsProvider(context))
         addServerProvider(ModItemTagsProvider(context))
         addServerProvider(ModEnchantmentTagsProvider(context))

@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.datagen.loot
 
-import com.stal111.forbidden_arcanus.ForbiddenArcanus
 import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.loot.BlacksmithGavelLootModifier
 import com.stal111.forbidden_arcanus.common.loot.FieryLootModifier
@@ -33,11 +32,11 @@ import net.neoforged.neoforge.common.loot.AddTableLootModifier
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier
 import net.neoforged.neoforge.common.loot.LootTableIdCondition
 import net.valhelsia.dataforge.DataProviderContext
-import java.util.Optional
+import java.util.*
 
 class ModLootModifierProvider(
     context: DataProviderContext.Server
-) : GlobalLootModifierProvider(context.packOutput, context.lookupProvider, ForbiddenArcanus.MOD_ID) {
+) : GlobalLootModifierProvider(context.packOutput, context.lookupProvider) {
     override fun start() {
         val itemGetter = this.registries.lookupOrThrow(Registries.ITEM)
 

@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull
 
 class ModEnchantmentTagsProvider(
     context: DataProviderContext.Server,
-) : EnchantmentTagsProvider(context.packOutput, context.lookupProvider, ForbiddenArcanus.MOD_ID) {
+) : EnchantmentTagsProvider(context.packOutput, context.lookupProvider) {
     override fun addTags(provider: HolderLookup.Provider) {
         this.tag(ModTags.Enchantments.ETERNAL_INCOMPATIBLE).add(Enchantments.UNBREAKING, Enchantments.MENDING)
         this.tag(ModTags.Enchantments.FIERY_INCOMPATIBLE).add(Enchantments.SILK_TOUCH)

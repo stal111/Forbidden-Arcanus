@@ -7,8 +7,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider
 import net.valhelsia.dataforge.DataProviderContext
 
 class ModSoundsProvider(context: DataProviderContext) : SoundDefinitionsProvider(
-    context.packOutput,
-    ForbiddenArcanus.MOD_ID,
+    context.packOutput
 ) {
     override fun registerSounds() {
         this.add(

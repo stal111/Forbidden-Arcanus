@@ -11,7 +11,7 @@ import net.valhelsia.dataforge.DataProviderContext
 import javax.annotation.Nonnull
 
 class ModEntityTypeTagsProvider(context: DataProviderContext.Server) :
-    EntityTypeTagsProvider(context.packOutput, context.lookupProvider, ForbiddenArcanus.MOD_ID) {
+    EntityTypeTagsProvider(context.packOutput, context.lookupProvider) {
     override fun addTags(@Nonnull provider: HolderLookup.Provider) {
         this.tag(ModTags.EntityTypes.BLACK_HOLE_UNAFFECTED)
         this.tag(ModTags.EntityTypes.QUANTUM_CATCHER_BLACKLISTED)

@@ -31,16 +31,16 @@ object ModConfiguredFeatures : RegistryDataProvider<Feature> {
     override fun bootstrap(context: BootstrapContext<Feature>) {
         val blockStateProviders = context.lookup(Registries.BLOCK_STATE_PROVIDER)
 
-        val stoneOreReplaceables = RuleTest.either(
-            TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES),
-            HeightMatchTest.min(0),
-            TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES)
+        val heightSpecificOreReplaceables = TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES)
+
+        val stoneOreReplaceables = RuleTest.anyOf(
+            RuleTest.allOf(heightSpecificOreReplaceables, HeightMatchTest.min(0)),
+            RuleTest.allOf(RuleTest.not(heightSpecificOreReplaceables), TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES))
         )
 
-        val deepslateOreReplaceables = RuleTest.either(
-            TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES),
-            HeightMatchTest.max(8),
-            TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+        val deepslateOreReplaceables = RuleTest.anyOf(
+            RuleTest.allOf(heightSpecificOreReplaceables, HeightMatchTest.max(8)),
+            RuleTest.allOf(RuleTest.not(heightSpecificOreReplaceables), TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES))
         )
 
         val darkstoneOreReplaceables = BlockMatchTest(ModBlocks.DARKSTONE.get())
