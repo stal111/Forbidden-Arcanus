@@ -73,6 +73,9 @@ class ModItemTagsProvider(context: DataProviderContext.Server) : DataForgeItemTa
         tag(ModTags.Items.ESSENCE_TRANSFORMS_INTO_AURUM_SAPLING).add(BlockItemIds.OAK_SAPLING.item, BlockItemIds.BIRCH_SAPLING.item)
         tag(ModTags.Items.ESSENCE_TRANSFORMS_INTO_FUNGYSS).add(BlockItemIds.BROWN_MUSHROOM.item, BlockItemIds.RED_MUSHROOM.item)
 
+        tag(ModTags.Items.REPAIRS_DRACO_ARCANUS_ARMOR).add(ModItems.DRAGON_SCALE.key(), ModItems.STYGIAN_STEEL_INGOT.key())
+        tag(ModTags.Items.REPAIRS_TYR_ARMOR).add(ModItems.AQUATIC_DRAGON_SCALE.key(), ModItems.GOLDEN_DRAGON_SCALE.key())
+
         this.tag(ModTags.Items.ETERNAL_INCOMPATIBLE).add(ItemIds.ELYTRA)
         this.tag(ModTags.Items.FIERY_INCOMPATIBLE)
         this.tag(ModTags.Items.MAGNETIZED_INCOMPATIBLE)

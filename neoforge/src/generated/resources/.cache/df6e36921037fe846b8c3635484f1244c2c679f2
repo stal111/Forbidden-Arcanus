@@ -1,4 +1,4 @@
-// 26.4	2026-12-16T11:58:26.8242768	forbidden_arcanus-global/Tags for minecraft:item
+// 26.4	2026-12-16T12:45:16.0776099	forbidden_arcanus-global/Tags for minecraft:item
 046c8cf89176d259e937e2ca72a2e472ce0d6849 data/c/tags/item/dusts.json
 674c4d49375c33863d4287f65537171eb637a826 data/c/tags/item/dusts/arcane_crystal.json
 e67ea6dd08228468b13e36125dd5d27a821264e7 data/c/tags/item/dusts/corrupti.json
@@ -50,6 +50,8 @@ d4fa99e566d551a09760c45a9eb7a1b7a7645420 data/forbidden_arcanus/tags/item/modifi
 410a698c3c1ca7186a3b059d2fd4121f45aab362 data/forbidden_arcanus/tags/item/mysterywood_logs.json
 565331c54dabee6ccd5ddb60f2aa542b13e5ee64 data/forbidden_arcanus/tags/item/obsidian_skulls.json
 5a8a19c81122a12130ffac388810e7b554da7878 data/forbidden_arcanus/tags/item/receives_blood.json
+1579378e1866e9f69f4abecece47af2c24d60c77 data/forbidden_arcanus/tags/item/repairs_draco_arcanus_armor.json
+d9f46a165059de8389ea40fe1792d835678e33e2 data/forbidden_arcanus/tags/item/repairs_tyr_armor.json
 ec5f886acc1397ae55fe6faaca722b2a2cebb465 data/forbidden_arcanus/tags/item/rune_blocks.json
 321796da77cb8905e7a9b8b3c8413298f0cb9bfe data/forbidden_arcanus/tags/item/runic_stones.json
 2d99bbc8b9f6c5859eeabbb7f27a2d571e7ae4d6 data/minecraft/tags/item/arrows.json
