@@ -31,6 +31,6 @@ class ApplyModifierRecipeProvider(
     private fun modifier(
         addition: ItemLike,
         modifier: ResourceKey<ItemModifier>,
-        template: ItemLike = ModItems.APPLY_MODIFIER_SMITHING_TEMPLATE,
+        template: ItemLike = ModItems.ITEM_MODIFIER_SMITHING_TEMPLATE,
     ) = add(ApplyModifierRecipeBuilder(template, addition, modifiers.getOrThrow(modifier)))
 }

@@ -291,7 +291,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         addItem(ModItems.DIAMOND_BLACKSMITH_GAVEL, "Diamond Blacksmith Gavel")
         addItem(ModItems.NETHERITE_BLACKSMITH_GAVEL, "Netherite Blacksmith Gavel")
         //        addItem(ModItems.REINFORCED_DEORUM_BLACKSMITH_GAVEL, "Reinforced Deorum Blacksmith Gavel");
-        addItem(ModItems.APPLY_MODIFIER_SMITHING_TEMPLATE, "Smithing Template")
+        addItem(ModItems.ITEM_MODIFIER_SMITHING_TEMPLATE, "Item Modifier")
 
         for (color in DyeColor.entries) {
             addItem(ModItems.DYED_QUANTUM_CATCHERS.get(color)!!, COLOR_TO_STRING[color] + " Quantum Catcher")
@@ -332,8 +332,6 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("item", "wand_material.damage", "+%s Damage")
         add("item", "wand_material.projectile_speed", "+%s Projectile Speed")
         add("item", "wand_material.accuracy", "+%s Accuracy")
-
-        add("upgrade", "darkstone_upgrade", "Apply Item Modifier")
 
         add("tooltip", "essence.storage_format", "%s/%s")
         add("tooltip", "essence.cost_format", "%s %s")

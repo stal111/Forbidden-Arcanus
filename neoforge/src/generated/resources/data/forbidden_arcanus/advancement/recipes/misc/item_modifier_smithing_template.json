@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "forbidden_arcanus:apply_modifier_smithing_template"
+        "recipes": "forbidden_arcanus:item_modifier_smithing_template"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -37,7 +37,7 @@
   ],
   "rewards": {
     "recipes": [
-      "forbidden_arcanus:apply_modifier_smithing_template"
+      "forbidden_arcanus:item_modifier_smithing_template"
     ]
   }
 }

@@ -132,7 +132,7 @@ public class ModItems {
     public static final ItemRegistryEntry<ModArrowItem> BOOM_ARROW = HELPER.register("boom_arrow", ModArrowItem::new, Item.Properties::new);
     public static final ItemRegistryEntry<ModArrowItem> DRACO_ARCANUS_ARROW = HELPER.register("draco_arcanus_arrow", ModArrowItem::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> EDELWOOD_OIL = HELPER.register("edelwood_oil", Item::new, () -> new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
-    public static final ItemRegistryEntry<Item> APPLY_MODIFIER_SMITHING_TEMPLATE = HELPER.register("apply_modifier_smithing_template", SmithingTemplateConstants::createApplyModifierTemplate, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final ItemRegistryEntry<Item> ITEM_MODIFIER_SMITHING_TEMPLATE = HELPER.register("item_modifier_smithing_template", SmithingTemplateConstants::createItemModifierTemplate, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final ItemRegistryEntry<Item> OMEGA_ARCOIN = HELPER.register("omega_arcoin", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> AURUM_BOAT = HELPER.register("aurum_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
     public static final ItemRegistryEntry<Item> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_CHEST_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));

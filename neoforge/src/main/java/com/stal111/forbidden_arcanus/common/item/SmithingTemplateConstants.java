@@ -16,10 +16,7 @@ import java.util.List;
  */
 public class SmithingTemplateConstants {
 
-    private static final ChatFormatting TITLE_FORMAT = ChatFormatting.GRAY;
     private static final ChatFormatting DESCRIPTION_FORMAT = ChatFormatting.BLUE;
-    //TODO
-    private static final Component DARKSTONE_UPGRADE = Component.translatable(Util.makeDescriptionId("upgrade", ForbiddenArcanus.identifier("darkstone_upgrade"))).withStyle(TITLE_FORMAT);
     private static final Component DARKSTONE_UPGRADE_APPLIES_TO = Component.translatable(Util.makeDescriptionId("item", ForbiddenArcanus.identifier("smithing_template.darkstone_upgrade.applies_to"))).withStyle(DESCRIPTION_FORMAT);
     private static final Component DARKSTONE_UPGRADE_INGREDIENTS = Component.translatable(Util.makeDescriptionId("item", ForbiddenArcanus.identifier("smithing_template.darkstone_upgrade.ingredients"))).withStyle(DESCRIPTION_FORMAT);
     private static final Component DARKSTONE_UPGRADE_ADDITIONS_SLOT_DESCRIPTION = Component.translatable(Util.makeDescriptionId("item", ForbiddenArcanus.identifier("smithing_template.darkstone_upgrade.additions_slot_description")));
@@ -36,7 +33,7 @@ public class SmithingTemplateConstants {
     private static final Identifier EMPTY_SLOT_PICKAXE = Identifier.withDefaultNamespace("item/empty_slot_pickaxe");
     private static final Identifier EMPTY_SLOT_INGOT = Identifier.withDefaultNamespace("item/empty_slot_ingot");
 
-    public static SmithingTemplateItem createApplyModifierTemplate(Item.Properties properties) {
+    public static SmithingTemplateItem createItemModifierTemplate(Item.Properties properties) {
         return new SmithingTemplateItem(DARKSTONE_UPGRADE_APPLIES_TO, DARKSTONE_UPGRADE_INGREDIENTS, DARKSTONE_UPGRADE_BASE_SLOT_DESCRIPTION, DARKSTONE_UPGRADE_ADDITIONS_SLOT_DESCRIPTION, createDarkstoneUpgradeIconList(), createDarkstoneUpgradeMaterialList(), properties);
     }
 

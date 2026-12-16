@@ -140,7 +140,7 @@ class CraftingRecipeProvider(
         )
         this.surroundingItem(
             RecipeCategory.MISC,
-            ModItems.APPLY_MODIFIER_SMITHING_TEMPLATE,
+            ModItems.ITEM_MODIFIER_SMITHING_TEMPLATE,
             Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
             ModBlocks.DARKSTONE.get(),
             1

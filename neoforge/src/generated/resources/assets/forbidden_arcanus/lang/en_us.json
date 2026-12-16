@@ -147,7 +147,6 @@
   "essence.forbidden_arcanus.ectoplasm": "Ectoplasm",
   "essence.forbidden_arcanus.experience": "Experience",
   "item.forbidden_arcanus.acacia_wand": "Acacia Wand",
-  "item.forbidden_arcanus.apply_modifier_smithing_template": "Smithing Template",
   "item.forbidden_arcanus.aquatic_dragon_scale": "Aquatic Dragon Scale",
   "item.forbidden_arcanus.arcane_bone_meal": "Arcane Bone Meal",
   "item.forbidden_arcanus.arcane_crystal": "Arcane Crystal",
@@ -233,6 +232,7 @@
   "item.forbidden_arcanus.gray_quantum_catcher": "Gray Quantum Catcher",
   "item.forbidden_arcanus.green_quantum_catcher": "Green Quantum Catcher",
   "item.forbidden_arcanus.iron_blacksmith_gavel": "Iron Blacksmith Gavel",
+  "item.forbidden_arcanus.item_modifier_smithing_template": "Item Modifier",
   "item.forbidden_arcanus.jungle_wand": "Jungle Wand",
   "item.forbidden_arcanus.light_blue_quantum_catcher": "Light Blue Quantum Catcher",
   "item.forbidden_arcanus.light_gray_quantum_catcher": "Light Gray Quantum Catcher",
@@ -307,6 +307,5 @@
   "tooltip.forbidden_arcanus.action.fire_protection": "Per Second on Fire",
   "tooltip.forbidden_arcanus.essence.cost_description": "(%s)",
   "tooltip.forbidden_arcanus.essence.cost_format": "%s %s",
-  "tooltip.forbidden_arcanus.essence.storage_format": "%s/%s",
-  "upgrade.forbidden_arcanus.darkstone_upgrade": "Apply Item Modifier"
+  "tooltip.forbidden_arcanus.essence.storage_format": "%s/%s"
 }
