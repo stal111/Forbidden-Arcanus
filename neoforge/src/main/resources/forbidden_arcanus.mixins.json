@@ -7,7 +7,6 @@
   "mixins": [
     "AccessorFireBlock",
     "ItemEntityMixin",
-    "PlayerMixin",
     "RecipeManagerAccessor",
     "ServerPlayerGameModeMixin"
   ],

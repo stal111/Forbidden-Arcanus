@@ -7,6 +7,8 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.common.item.component.EntityCatcher;
+import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers;
+import com.stal111.forbidden_arcanus.common.item.modifier.ModifierHelper;
 import com.stal111.forbidden_arcanus.common.item.modifier.SoulboundInventory;
 import com.stal111.forbidden_arcanus.core.config.BlockConfig;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
@@ -14,14 +16,19 @@ import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.other.ModAttachmentTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -54,6 +61,48 @@ public class PlayerEvents {
 
         if (!player.level().isClientSide() && player.level().getGameTime() % 100 == 0) {
             EssenceHelper.addEssence(player, EssenceType.AUREAL, (int) player.getAttributeValue(FAAttributes.AUREAL_REGENERATION));
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerTickPost(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        Level level = player.level();
+
+        if (level.isClientSide()) {
+            return;
+        }
+
+        Entity vehicle = player.getVehicle();
+        if (player.getHealth() > 0.0F
+                && !player.isSpectator()
+                && (vehicle == null || vehicle.isRemoved())
+                && ModifierHelper.hasModifier(player.getItemBySlot(EquipmentSlot.FEET), level.holderOrThrow(BuiltInItemModifiers.MAGNETIZED))) {
+            AABB aabb = player.getBoundingBox().inflate(2.5D, 1.5D, 2.5D);
+
+            for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, aabb)) {
+                if (!itemEntity.isRemoved()) {
+                    itemEntity.playerTouch(player);
+                }
+            }
+        }
+
+        if (player.getHealth() < player.getMaxHealth()
+                && player.tickCount % 100 == 0
+                && player.isEyeInFluid(FluidTags.WATER)
+                && ModifierHelper.hasModifier(player.getItemBySlot(EquipmentSlot.HEAD), level.holderOrThrow(BuiltInItemModifiers.AQUATIC))) {
+            player.heal(2.0F);
+        }
+    }
+
+    @SubscribeEvent
+    public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+
+        if (!player.onGround()
+                && player.isEyeInFluid(FluidTags.WATER)
+                && ModifierHelper.hasModifier(player.getItemBySlot(EquipmentSlot.HEAD), player.level().holderOrThrow(BuiltInItemModifiers.AQUATIC))) {
+            event.setNewSpeed(event.getNewSpeed() * 5.0F);
         }
     }
 
