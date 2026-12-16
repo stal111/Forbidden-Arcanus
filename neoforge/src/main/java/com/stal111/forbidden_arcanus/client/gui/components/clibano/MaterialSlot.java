@@ -29,7 +29,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
     private final ItemStack result;
 
     public MaterialSlot(MoltenMaterial moltenMaterial, int x, int y, Component message, SelectedSlotState selectedSlotState) {
-        super(x, y, message, selectedSlotState, new WidgetSprites(MATERIAL_SLOT_SELECTED_SPRITE, MATERIAL_SLOT_SPRITE, MATERIAL_SLOT_HIGHLIGHTED_SPRITE, MATERIAL_SLOT_HIGHLIGHTED_SPRITE));
+        super(x, y, message, selectedSlotState, new WidgetSprites(MATERIAL_SLOT_SELECTED_SPRITE, MATERIAL_SLOT_SPRITE, MATERIAL_SLOT_SELECTED_SPRITE, MATERIAL_SLOT_HIGHLIGHTED_SPRITE));
         this.material = moltenMaterial;
         this.result = moltenMaterial.type().value().result().create();
     }

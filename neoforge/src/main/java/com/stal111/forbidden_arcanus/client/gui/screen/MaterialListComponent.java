@@ -33,6 +33,8 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     private static final Identifier SCROLLER_SPRITE = ForbiddenArcanus.identifier("container/clibano/scroller");
     private static final Identifier SCROLLER_DISABLED_SPRITE = ForbiddenArcanus.identifier("container/clibano/scroller_disabled");
 
+    private static final int WIDTH = 133;
+    private static final int HEIGHT = 186;
     private static final int SCROLLER_WIDTH = 11;
     private static final int SCROLLER_HEIGHT = 37;
 
@@ -52,6 +54,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
 
     private int scrollAmount;
     private boolean scrolling;
+    private boolean focused;
 
     private final MaterialStorage materialStorage;
 
@@ -76,9 +79,19 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     public void updateSlots() {
+        if (this.scrollArea == null) {
+            return;
+        }
+
         this.slots.clear();
 
         List<MoltenMaterial> materials = this.materialStorage.getAll();
+        int totalSlots = materials.size() + ClientRecipeCache.alloyingRecipes.size();
+        int totalRows = (totalSlots + 4 - 1) / 4;
+        int totalHeight = totalRows * 36 + 3;
+        int visibleHeight = this.scrollArea.bottom() - this.scrollArea.top();
+        this.maxScroll = Math.max(0, totalHeight - visibleHeight);
+        this.scrollAmount = Math.clamp(this.scrollAmount, 0, this.maxScroll);
 
         for (int i = 0; i < materials.size(); i++) {
             int row = i / 4;
@@ -102,23 +115,13 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
                     this.selectedSlotState
             ));
         }
-
-        int totalRows = (this.slots.size() + 4 - 1) / 4;
-        int totalHeight = totalRows * 36 + 3;
-        int visibleHeight = this.scrollArea.bottom() - this.scrollArea.top();
-        this.maxScroll = Math.max(0, totalHeight - visibleHeight);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         int x = this.xOrigin;
         int y = this.yOrigin;
-        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
-
-        boolean inScrollArea = this.isMouseOverScrollArea(guiGraphics.mouseX(), guiGraphics.mouseY());
-        //TODO?
-        int slotMouseX = inScrollArea ? guiGraphics.mouseX() : -1;
-        int slotMouseY = inScrollArea ? guiGraphics.mouseY() : -1;
+        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_TEXTURE, x, y, 0.0F, 0.0F, WIDTH, HEIGHT, 256, 256);
 
         guiGraphics.enableScissor(this.scrollArea.left(), this.scrollArea.top(), this.scrollArea.right(), this.scrollArea.bottom());
         for (AbstractClibanoSlot slot : this.slots) {
@@ -126,7 +129,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
         }
         guiGraphics.disableScissor();
 
-        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_OVERLAY_TEXTURE, x, y, 0.0F, 0.0F, 133, 186, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MATERIAL_LIST_OVERLAY_TEXTURE, x, y, 0.0F, 0.0F, WIDTH, HEIGHT, 256, 256);
 
         this.renderScrollbar(guiGraphics);
     }
@@ -144,22 +147,28 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     public int getWidth() {
-        return 133;
+        return WIDTH;
+    }
+
+    @Override
+    public boolean isMouseOver(double mouseX, double mouseY) {
+        return mouseX >= this.xOrigin && mouseX < this.xOrigin + WIDTH
+                && mouseY >= this.yOrigin && mouseY < this.yOrigin + HEIGHT;
     }
 
     @Override
     public void setFocused(boolean focused) {
-
+        this.focused = focused;
     }
 
     @Override
     public boolean isFocused() {
-        return false;
+        return this.focused;
     }
 
     @Override
     public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
-        return NarratableEntry.NarrationPriority.HOVERED;
+        return this.focused ? NarratableEntry.NarrationPriority.FOCUSED : NarratableEntry.NarrationPriority.NONE;
     }
 
     @Override
@@ -240,6 +249,7 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     }
 
     private boolean isMouseOverScrollArea(double mouseX, double mouseY) {
-        return mouseX >= this.scrollArea.left() && mouseX <= this.scrollArea.right() && mouseY >= this.scrollArea.top() && mouseY <= this.scrollArea.bottom();
+        return mouseX >= this.scrollArea.left() && mouseX < this.scrollArea.right()
+                && mouseY >= this.scrollArea.top() && mouseY < this.scrollArea.bottom();
     }
 }

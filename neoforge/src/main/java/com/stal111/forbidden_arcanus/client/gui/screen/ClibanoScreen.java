@@ -130,6 +130,11 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     }
 
     @Override
+    protected boolean hasClickedOutside(double mx, double my) {
+        return super.hasClickedOutside(mx, my) && !this.materialList.isMouseOver(mx, my);
+    }
+
+    @Override
     public boolean mouseClicked(MouseButtonEvent mouseButtonEvent, boolean isDoubleClick) {
         if (this.materialList.mouseClicked(mouseButtonEvent, isDoubleClick)) {
             this.setFocused(this.materialList);
@@ -137,16 +142,6 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         }
 
         return super.mouseClicked(mouseButtonEvent, isDoubleClick);
-    }
-
-    @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (this.materialList.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) {
-            this.setFocused(this.materialList);
-            return true;
-        }
-
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override

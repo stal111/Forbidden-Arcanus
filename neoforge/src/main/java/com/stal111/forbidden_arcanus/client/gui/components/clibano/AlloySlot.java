@@ -29,7 +29,7 @@ public class AlloySlot extends AbstractClibanoSlot {
     private final ItemStack result;
 
     public AlloySlot(RecipeHolder<ClibanoAlloyingRecipe> recipeHolder, int x, int y, Component message, SelectedSlotState selectedSlotState) {
-        super(x, y, message, selectedSlotState, new WidgetSprites(ALLOY_SLOT_SELECTED_SPRITE, ALLOY_SLOT_SPRITE, ALLOY_SLOT_HIGHLIGHTED_SPRITE, ALLOY_SLOT_HIGHLIGHTED_SPRITE));
+        super(x, y, message, selectedSlotState, new WidgetSprites(ALLOY_SLOT_SELECTED_SPRITE, ALLOY_SLOT_SPRITE, ALLOY_SLOT_SELECTED_SPRITE, ALLOY_SLOT_HIGHLIGHTED_SPRITE));
         this.recipeHolder = recipeHolder;
         this.result = recipeHolder.value().result().create();
     }

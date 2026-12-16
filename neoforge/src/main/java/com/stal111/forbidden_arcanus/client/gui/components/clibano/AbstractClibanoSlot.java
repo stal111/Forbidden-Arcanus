@@ -27,7 +27,7 @@ public abstract class AbstractClibanoSlot extends AbstractButton {
     public Identifier getSprite() {
         boolean isSelected = this.selectedSlotState.isSelected(this.getSlotContent());
 
-        return this.sprites.get(isSelected, this.isFocused());
+        return this.sprites.get(isSelected, this.isHighlighted());
     }
 
     @Override
