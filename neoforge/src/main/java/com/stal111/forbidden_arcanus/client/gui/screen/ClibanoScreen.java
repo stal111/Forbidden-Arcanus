@@ -7,6 +7,8 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType
 import com.stal111.forbidden_arcanus.common.inventory.ClibanoMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -14,10 +16,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import org.jspecify.annotations.Nullable;
 
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
 
@@ -32,9 +34,9 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     private static final Identifier SMELT_PROGRESS_OVERLAY_SPRITE = ForbiddenArcanus.identifier("container/clibano/smelt_progress_overlay");
     private static final Identifier RESULT_PROGRESS_SPRITE = ForbiddenArcanus.identifier("container/clibano/result_progress");
 
-    private static final Map<Identifier, Component> TOOLTIP_FOR_SLOT = Util.make(new HashMap<>(), map -> {
-        map.put(ClibanoMenu.FUEL_SLOT_BACKGROUND, Component.translatable("container.forbidden_arcanus.clibano.slot.fuel"));
-        map.put(ClibanoMenu.ECTOPLASM_SLOT_BACKGROUND, Component.translatable("container.forbidden_arcanus.clibano.slot.ectoplasm"));
+    private static final Map<Identifier, Tooltip> TOOLTIP_FOR_SLOT = Util.make(new HashMap<>(), map -> {
+        map.put(ClibanoMenu.FUEL_SLOT_BACKGROUND, Tooltip.create(Component.translatable("container.forbidden_arcanus.clibano.slot.fuel")));
+        map.put(ClibanoMenu.ECTOPLASM_SLOT_BACKGROUND, Tooltip.create(Component.translatable("container.forbidden_arcanus.clibano.slot.ectoplasm")));
     });
 
     private final MaterialListComponent materialList;
@@ -55,19 +57,12 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         int totalLeft = (this.width - totalWidth) / 2;
 
         this.leftPos = totalLeft + 2 + this.materialList.getWidth();
+        this.updateScreenPositions();
 
         this.materialList.init(this.minecraft, totalLeft, this.getTopPos());
 
         this.addRenderableWidget(this.materialList);
         this.addRenderableWidget(new EssenceBar(this.getLeftPos() + 74, this.getTopPos() + 83, EssenceBarType.CLIBANO_ECTOPLASM, this.menu::getEssenceStorage));
-    }
-
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        super.extractRenderState(guiGraphics);
-
-        //TODO
-//        this.extractTooltip(guiGraphics);
     }
 
     @Override
@@ -110,14 +105,29 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         guiGraphics.blitSprite(GuiPipeline.TEXTURED, SMELT_PROGRESS_OVERLAY_SPRITE, 8, 3, 0, 0, this.leftPos + xOffset, this.topPos + 18, 8, 3);
     }
 
-//    @Override
-//    protected void extractTooltip(GuiGraphicsExtractor graphics) {
-//        super.extractTooltip(graphics);
-//
-//        if (this.hoveredSlot != null && !this.hoveredSlot.hasItem() && TOOLTIP_FOR_SLOT.containsKey(this.hoveredSlot.getNoItemIcon())) {
-//            graphics.setTooltipForNextFrame(this.font, this.font.split(TOOLTIP_FOR_SLOT.get(this.hoveredSlot.getNoItemIcon()), 115), mouseX, mouseY);
-//        }
-//    }
+    @Override
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+
+        for (Slot slot : this.menu.slots) {
+            widgets.add(
+                    new SlotWidget(
+                            slot,
+                            this.minecraft,
+                            this.imageWidth,
+                            this.leftPos,
+                            this.topPos,
+                            SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, this::createEmptySlotTooltip)
+                    )
+            );
+        }
+
+        this.setSlotWidgets(widgets);
+    }
+
+    private @Nullable Tooltip createEmptySlotTooltip(Slot slot) {
+        return TOOLTIP_FOR_SLOT.getOrDefault(slot.getNoItemIcon(), null);
+    }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent mouseButtonEvent, boolean isDoubleClick) {
