@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "forbidden_arcanus:hephaestus_forge",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "tier"
+              ]
+            }
+          ],
+          "name": "forbidden_arcanus:hephaestus_forge"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "forbidden_arcanus:blocks/hephaestus_forge"
+}

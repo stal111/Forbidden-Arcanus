@@ -1,0 +1,33 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:draco_arcanus_chestplate",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_chestplate.title",
+  "order": 45,
+  "items": [
+    "forbidden_arcanus:draco_arcanus_helmet",
+    "forbidden_arcanus:draco_arcanus_leggings",
+    "forbidden_arcanus:draco_arcanus_boots"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_chestplate.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_helmet"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_chestplate"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_leggings"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_boots"
+    }
+  ]
+}

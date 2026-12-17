@@ -1,0 +1,12 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:apply_modifier_smithing_template",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.item_modifiers.title",
+  "order": 62,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.item_modifiers.text.1"
+    }
+  ]
+}

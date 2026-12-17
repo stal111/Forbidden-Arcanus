@@ -1,0 +1,23 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:boom_arrow",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.boom_arrow.title",
+  "order": 53,
+  "items": [
+    "forbidden_arcanus:draco_arcanus_arrow"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.boom_arrow.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:boom_arrow"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:draco_arcanus_arrow"
+    }
+  ]
+}

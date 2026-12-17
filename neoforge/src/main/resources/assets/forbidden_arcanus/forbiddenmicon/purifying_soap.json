@@ -1,0 +1,18 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:purifying_soap",
+  "order": 31,
+  "items": [
+    "forbidden_arcanus:wet_purifying_soap"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.purifying_soap.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:purifying_soap"
+    }
+  ]
+}

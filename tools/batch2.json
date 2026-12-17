@@ -1,0 +1,19 @@
+{
+ "materials": [
+  "orb_of_temporary_flight",
+  "dark_soul",
+  "cherry_peach",
+  "pixie",
+  "corrupted_pixie",
+  "rune_bag",
+  "dark_rune_bag",
+  "darkstone_upgrade_smithing_template"
+ ],
+ "tools": [
+  "zombie_arm",
+  "shiny_zombie_arm",
+  "mystical_dagger",
+  "slimec_pickaxe",
+  "infernum_pickaxe"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "part": "transition",
+  "stats": {
+    "accuracy": 0.4,
+    "damage": 4.0,
+    "projectile_speed": 0.3
+  },
+  "texture": "forbidden_arcanus:item/wand/transition/obsidiansteel"
+}

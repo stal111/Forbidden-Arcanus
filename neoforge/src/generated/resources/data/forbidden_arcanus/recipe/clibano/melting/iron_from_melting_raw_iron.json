@@ -1,0 +1,10 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "ingredient": {
+    "tag": "c:raw_materials/iron"
+  },
+  "result": {
+    "type": "forbidden_arcanus:iron",
+    "amount": 9
+  }
+}

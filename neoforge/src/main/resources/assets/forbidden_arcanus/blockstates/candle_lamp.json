@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "forbidden_arcanus:block/candle_lamp"
+    },
+    "facing=down": {
+      "model": "forbidden_arcanus:block/candle_lamp",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "forbidden_arcanus:block/candle_lamp",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "forbidden_arcanus:block/candle_lamp",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forbidden_arcanus:block/candle_lamp",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "forbidden_arcanus:block/candle_lamp",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

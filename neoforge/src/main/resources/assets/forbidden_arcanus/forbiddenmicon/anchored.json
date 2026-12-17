@@ -1,0 +1,12 @@
+{
+  "category": "equipment",
+  "icon": "minecraft:enchanted_book",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.anchored.title",
+  "order": 55,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.anchored.text.1"
+    }
+  ]
+}

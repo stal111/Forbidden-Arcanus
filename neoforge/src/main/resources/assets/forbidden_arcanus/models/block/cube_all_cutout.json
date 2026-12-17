@@ -1,0 +1,34 @@
+{
+    "parent": "block/cube",
+    "textures": {
+        "particle": "#all"
+    },
+    "elements": [
+        {   "from": [ 0, 0, 0 ],
+            "to": [ 16, 16, 16 ],
+            "faces": {
+                "down":  { "texture": "#all", "cullface": "down" },
+                "up":    { "texture": "#all", "cullface": "up" },
+                "north": { "texture": "#all", "cullface": "north" },
+                "south": { "texture": "#all", "cullface": "south" },
+                "west":  { "texture": "#all", "cullface": "west" },
+                "east":  { "texture": "#all", "cullface": "east" }
+            }
+        },
+        {   "from": [ 0, 0, 0 ],
+            "to": [ 16, 16, 16 ],
+            "faces": {
+                "down":  { "texture": "#cutout", "cullface": "down" },
+                "up":    { "texture": "#cutout", "cullface": "up" },
+                "north": { "texture": "#cutout", "cullface": "north" },
+                "south": { "texture": "#cutout", "cullface": "south" },
+                "west":  { "texture": "#cutout", "cullface": "west" },
+                "east":  { "texture": "#cutout", "cullface": "east" }
+            },
+            "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+            }
+        }
+    ]
+}

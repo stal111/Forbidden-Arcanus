@@ -1,0 +1,28 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:hephaestus_forge",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.forge_tiers.title",
+  "order": 61,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.forge_tiers.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:upgrade_tier_2"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:upgrade_tier_3"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:upgrade_tier_4"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:upgrade_tier_5"
+    }
+  ]
+}

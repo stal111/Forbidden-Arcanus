@@ -1,0 +1,17 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:soul",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.soul.title",
+  "order": 17,
+  "items": [
+    "forbidden_arcanus:corrupt_soul",
+    "forbidden_arcanus:enchanted_soul",
+    "forbidden_arcanus:ectoplasm_bottle"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.soul.text.1"
+    }
+  ]
+}

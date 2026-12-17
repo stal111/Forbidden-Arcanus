@@ -1,0 +1,31 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:edelwood_log",
+  "order": 4,
+  "items": [
+    "forbidden_arcanus:edelwood_slab",
+    "forbidden_arcanus:edelwood_stairs",
+    "forbidden_arcanus:edelwood_fence",
+    "forbidden_arcanus:edelwood_fence_gate",
+    "forbidden_arcanus:edelwood_door",
+    "forbidden_arcanus:edelwood_trapdoor",
+    "forbidden_arcanus:edelwood_button",
+    "forbidden_arcanus:edelwood_pressure_plate",
+    "forbidden_arcanus:edelwood_boat",
+    "forbidden_arcanus:edelwood_chest_boat",
+    "forbidden_arcanus:arcane_edelwood_planks",
+    "forbidden_arcanus:arcane_edelwood_door",
+    "forbidden_arcanus:arcane_edelwood_trapdoor",
+    "forbidden_arcanus:carved_edelwood_log",
+    "forbidden_arcanus:edelwood_branch",
+    "forbidden_arcanus:growing_edelwood",
+    "forbidden_arcanus:edelwood_stick",
+    "forbidden_arcanus:edelwood_planks"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.edelwood_log.text.1"
+    }
+  ]
+}

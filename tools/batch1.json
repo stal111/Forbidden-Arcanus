@@ -1,0 +1,63 @@
+{
+ "materials": [
+  "arcane_gold_ingot",
+  "arcane_gold_nugget",
+  "obsidian_ingot",
+  "obsidian_with_iron",
+  "cloth",
+  "golden_feather",
+  "rotten_leather",
+  "dark_rune",
+  "asterite_chunk",
+  "asterite_ingot",
+  "stygian_steel_ingot"
+ ],
+ "tools": [
+  "arcane_golden_sword",
+  "arcane_golden_shovel",
+  "arcane_golden_pickaxe",
+  "arcane_golden_axe",
+  "arcane_golden_hoe",
+  "arcane_golden_blacksmith_gavel",
+  "reinforced_arcane_golden_sword",
+  "reinforced_arcane_golden_shovel",
+  "reinforced_arcane_golden_pickaxe",
+  "reinforced_arcane_golden_axe",
+  "reinforced_arcane_golden_hoe",
+  "reinforced_arcane_golden_blacksmith_gavel",
+  "deorum_sword",
+  "deorum_shovel",
+  "deorum_pickaxe",
+  "deorum_axe",
+  "deorum_hoe",
+  "deorum_blacksmith_gavel",
+  "obsidian_sword",
+  "obsidian_shovel",
+  "obsidian_pickaxe",
+  "obsidian_axe",
+  "obsidian_hoe",
+  "obsidian_blacksmith_gavel"
+ ],
+ "armor": [
+  "arcane_gold_helmet",
+  "arcane_gold_chestplate",
+  "arcane_gold_leggings",
+  "arcane_gold_boots",
+  "deorum_helmet",
+  "deorum_chestplate",
+  "deorum_leggings",
+  "deorum_boots",
+  "obsidian_helmet",
+  "obsidian_shoulder_pads",
+  "obsidian_knee_pads",
+  "obsidian_boots"
+ ],
+ "layers": [
+  "arcane_gold_layer_1",
+  "arcane_gold_layer_2",
+  "deorum_layer_1",
+  "deorum_layer_2",
+  "obsidian_layer_1",
+  "obsidian_layer_2"
+ ]
+}

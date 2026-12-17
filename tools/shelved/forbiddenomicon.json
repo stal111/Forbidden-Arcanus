@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "forbidden_arcanus:forbiddenmicon" },
+    { "item": "forbidden_arcanus:dark_matter" },
+    { "item": "forbidden_arcanus:arcane_gold_ingot" }
+  ],
+  "result": { "id": "forbidden_arcanus:forbiddenomicon" }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:random_boolean_selector",
+  "config": {
+    "feature_false": {
+      "feature": "forbidden_arcanus:big_fungyss_1",
+      "placement": []
+    },
+    "feature_true": {
+      "feature": "forbidden_arcanus:big_fungyss_0",
+      "placement": []
+    }
+  }
+}

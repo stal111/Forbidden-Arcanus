@@ -1,0 +1,22 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:soulless_sand",
+  "order": 6,
+  "items": [
+    "forbidden_arcanus:soulless_sandstone_slab",
+    "forbidden_arcanus:soulless_sandstone_stairs",
+    "forbidden_arcanus:soulless_sandstone_wall",
+    "forbidden_arcanus:cut_soulless_sandstone",
+    "forbidden_arcanus:cut_soulless_sandstone_slab",
+    "forbidden_arcanus:polished_soulless_sandstone",
+    "forbidden_arcanus:polished_soulless_sandstone_slab",
+    "forbidden_arcanus:polished_soulless_sandstone_stairs",
+    "forbidden_arcanus:soulless_sandstone"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.soulless_sand.text.1"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:spawner_scrap",
+  "order": 26,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.spawner_scrap.text.1"
+    }
+  ]
+}

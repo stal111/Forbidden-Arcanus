@@ -1,0 +1,19 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:aureal_bottle",
+  "order": 19,
+  "items": [
+    "forbidden_arcanus:splash_aureal_bottle",
+    "forbidden_arcanus:aureal_tank"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.aureal_bottle.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:aureal_bottle"
+    }
+  ]
+}

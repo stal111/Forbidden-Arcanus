@@ -1,0 +1,31 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:aurum_log",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.aurum_log.title",
+  "order": 5,
+  "items": [
+    "forbidden_arcanus:aurum_wood",
+    "forbidden_arcanus:stripped_aurum_log",
+    "forbidden_arcanus:stripped_aurum_wood",
+    "forbidden_arcanus:aurum_slab",
+    "forbidden_arcanus:aurum_stairs",
+    "forbidden_arcanus:aurum_fence",
+    "forbidden_arcanus:aurum_fence_gate",
+    "forbidden_arcanus:aurum_door",
+    "forbidden_arcanus:aurum_trapdoor",
+    "forbidden_arcanus:aurum_button",
+    "forbidden_arcanus:aurum_pressure_plate",
+    "forbidden_arcanus:aurum_boat",
+    "forbidden_arcanus:aurum_chest_boat",
+    "forbidden_arcanus:aurum_leaves",
+    "forbidden_arcanus:nuggety_aurum_leaves",
+    "forbidden_arcanus:aurum_sapling",
+    "forbidden_arcanus:aurum_planks"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.aurum_log.text.1"
+    }
+  ]
+}

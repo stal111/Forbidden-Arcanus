@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:eternal_stella",
+  "order": 63,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.eternal_stella.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:eternal_stella"
+    }
+  ]
+}

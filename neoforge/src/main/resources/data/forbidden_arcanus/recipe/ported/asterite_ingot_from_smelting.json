@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "forbidden_arcanus:asterite_chunk"
+  },
+  "result": {
+    "id": "forbidden_arcanus:asterite_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

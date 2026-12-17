@@ -1,0 +1,39 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:quantum_catcher",
+  "order": 49,
+  "items": [
+    "forbidden_arcanus:quantum_core",
+    "forbidden_arcanus:white_quantum_catcher",
+    "forbidden_arcanus:orange_quantum_catcher",
+    "forbidden_arcanus:magenta_quantum_catcher",
+    "forbidden_arcanus:light_blue_quantum_catcher",
+    "forbidden_arcanus:yellow_quantum_catcher",
+    "forbidden_arcanus:lime_quantum_catcher",
+    "forbidden_arcanus:pink_quantum_catcher",
+    "forbidden_arcanus:gray_quantum_catcher",
+    "forbidden_arcanus:light_gray_quantum_catcher",
+    "forbidden_arcanus:cyan_quantum_catcher",
+    "forbidden_arcanus:purple_quantum_catcher",
+    "forbidden_arcanus:blue_quantum_catcher",
+    "forbidden_arcanus:brown_quantum_catcher",
+    "forbidden_arcanus:green_quantum_catcher",
+    "forbidden_arcanus:red_quantum_catcher",
+    "forbidden_arcanus:black_quantum_catcher",
+    "forbidden_arcanus:boss_catcher"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.quantum_catcher.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:quantum_catcher"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:boss_catcher"
+    }
+  ]
+}

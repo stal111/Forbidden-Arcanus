@@ -1,0 +1,10 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "ingredient": {
+    "tag": "minecraft:coal_ores"
+  },
+  "result": {
+    "type": "forbidden_arcanus:coal",
+    "amount": 9
+  }
+}

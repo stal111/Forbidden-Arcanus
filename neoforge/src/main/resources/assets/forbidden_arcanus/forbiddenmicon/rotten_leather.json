@@ -1,0 +1,20 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:rotten_leather",
+  "order": 32,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.rotten_leather.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:rotten_leather"
+    },
+    {
+      "type": "crafting",
+      "item": "minecraft:leather",
+      "recipe": "forbidden_arcanus:leather_from_smelting_rotten_leather"
+    }
+  ]
+}

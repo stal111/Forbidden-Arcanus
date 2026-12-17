@@ -1,0 +1,37 @@
+{
+  "essences": {
+    "aureal": 820,
+    "blood": 475,
+    "ectoplasm": 6,
+    "experience": 420
+  },
+  "forge_tier": 2,
+  "inputs": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:draco_arcanus_staff"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:dragon_scale"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:stygian_steel_ingot"
+      }
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": {
+    "item": "minecraft:netherite_sword"
+  },
+  "result": {
+    "type": "forbidden_arcanus:transmute_input",
+    "result_item": "forbidden_arcanus:draco_arcanus_sword"
+  }
+}

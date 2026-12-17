@@ -1,0 +1,16 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:hephaestus_forge",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.hephaestus_forge.title",
+  "order": 56,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.hephaestus_forge.text.1"
+    },
+    {
+      "type": "multiblock",
+      "structure": "hephaestus_forge"
+    }
+  ]
+}

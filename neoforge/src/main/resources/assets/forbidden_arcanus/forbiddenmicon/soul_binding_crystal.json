@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:soul_binding_crystal",
+  "order": 69,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.soul_binding_crystal.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:soul_binding_crystal"
+    }
+  ]
+}

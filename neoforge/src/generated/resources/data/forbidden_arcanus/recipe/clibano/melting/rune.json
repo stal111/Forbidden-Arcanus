@@ -1,0 +1,10 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "ingredient": {
+    "tag": "forbidden_arcanus:runic_stones"
+  },
+  "result": {
+    "type": "forbidden_arcanus:rune",
+    "amount": 9
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:asterite_chunk",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.asterite.title",
+  "order": 21,
+  "items": [
+    "forbidden_arcanus:asterite_debris",
+    "forbidden_arcanus:asterite_ingot",
+    "forbidden_arcanus:asterite_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.asterite.text.1"
+    }
+  ]
+}

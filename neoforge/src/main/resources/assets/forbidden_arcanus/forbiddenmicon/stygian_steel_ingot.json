@@ -1,0 +1,19 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:stygian_steel_ingot",
+  "order": 22,
+  "items": [
+    "forbidden_arcanus:stygian_steel_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.stygian_steel_ingot.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:stygian_steel_ingot",
+      "recipe": "forbidden_arcanus:clibano/alloying/stygian_steel_ingot"
+    }
+  ]
+}

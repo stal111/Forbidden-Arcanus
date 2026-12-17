@@ -1,0 +1,8 @@
+{
+  "type": "forbidden_arcanus:nipa",
+  "biomes": "#forbidden_arcanus:has_structure/nipa_floating",
+  "floating": true,
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}
