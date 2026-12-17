@@ -56,7 +56,7 @@ public class EdelwoodLogBlock extends Block implements SimpleWaterloggedBlock {
     public static final BooleanProperty OILY = ModBlockStateProperties.OILY;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final Map<Direction.Axis, VoxelShape> SHAPES = Shapes.rotateAllAxis(
-            Shapes.join(Shapes.block(), Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D), BooleanOp.ONLY_FIRST)
+            Shapes.join(Shapes.block(), Block.boxZ(12.0, 0.0, 16.0), BooleanOp.ONLY_FIRST)
     );
     private static final float RAIN_FILL_CHANCE = 0.15F;
     private static final float OILY_CHANCE = 0.025F;
