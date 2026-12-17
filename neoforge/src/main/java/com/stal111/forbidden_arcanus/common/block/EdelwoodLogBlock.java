@@ -4,14 +4,11 @@ import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProper
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModItems;
 import com.stal111.forbidden_arcanus.util.ModTags;
-import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -184,38 +181,6 @@ public class EdelwoodLogBlock extends RotatedPillarBlock implements SimpleWaterl
             level.setBlockAndUpdate(pos, state.setValue(OILY, false));
 
             return InteractionResult.SUCCESS;
-        } else if (stack.is(ItemTags.AXES)) {
-            Direction.Axis axis = state.getValue(AXIS);
-            Direction face = result.getDirection();
-
-            if (face.getAxis() == axis) {
-                Direction horizontal = player.getDirection().getOpposite();
-                if (horizontal.getAxis() != axis) {
-                    face = horizontal;
-                }
-            }
-
-            BooleanProperty carvedProperty = getCarvedProperty(axis, face);
-
-            if (carvedProperty != null && !state.getValue(carvedProperty)) {
-                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-
-                if (player instanceof ServerPlayer serverPlayer) {
-                    CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
-                }
-
-                level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-
-                BlockState updated = state.setValue(carvedProperty, true);
-
-                if (updated.getValue(LEAVES) && areAllSidesCarved(updated)) {
-                    updated = updated.setValue(LEAVES, false);
-                }
-                level.setBlockAndUpdate(pos, updated);
-
-                return InteractionResult.SUCCESS;
-            }
         } else if (stack.canPerformAction(ItemAbilities.SHEARS_HARVEST) && state.getValue(LEAVES)) {
             stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
 
