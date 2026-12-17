@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.core.registry;
 
 import com.stal111.forbidden_arcanus.common.advancements.critereon.FACriteriaTriggers;
 import com.stal111.forbidden_arcanus.common.advancements.critereon.FAEntitySubPredicates;
+import com.stal111.forbidden_arcanus.common.block.dispenser.FADispenseBehaviorTypes;
 import com.stal111.forbidden_arcanus.common.block.pedestal.effect.PedestalEffects;
 import com.stal111.forbidden_arcanus.common.entity.attribute.FAAttributes;
 import com.stal111.forbidden_arcanus.common.entity.darktrader.DarkTraderVariant;
@@ -51,6 +52,7 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addHelper(Registries.ATTRIBUTE, FAAttributes.class);
         this.addHelper(Registries.CONSUME_EFFECT_TYPE, ModConsumeEffects.class);
         this.addHelper(Registries.RECIPE_DISPLAY, FARecipeDisplays.class);
+        this.addHelper(Registries.DISPENSE_BEHAVIOR_TYPE, FADispenseBehaviorTypes.class);
         this.addHelper(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, ModEntityDataSerializers.class);
         this.addHelper(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModAttachmentTypes.class);
         this.addHelper(FARegistries.RITUAL_RESULT_TYPE, ModRitualResultTypes.class);

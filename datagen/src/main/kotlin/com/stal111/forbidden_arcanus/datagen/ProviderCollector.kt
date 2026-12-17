@@ -19,11 +19,7 @@ import com.stal111.forbidden_arcanus.datagen.particle.ParticleDataProvider
 import com.stal111.forbidden_arcanus.datagen.recipes.*
 import com.stal111.forbidden_arcanus.datagen.research.ModConstellations
 import com.stal111.forbidden_arcanus.datagen.research.ModKnowledge
-import com.stal111.forbidden_arcanus.datagen.tags.ModBlockItemTagsProvider
-import com.stal111.forbidden_arcanus.datagen.tags.ModBlockTagsProvider
-import com.stal111.forbidden_arcanus.datagen.tags.ModEnchantmentTagsProvider
-import com.stal111.forbidden_arcanus.datagen.tags.ModEntityTypeTagsProvider
-import com.stal111.forbidden_arcanus.datagen.tags.ModItemTagsProvider
+import com.stal111.forbidden_arcanus.datagen.tags.*
 import com.stal111.forbidden_arcanus.datagen.worldgen.ModBlockStateProviders
 import com.stal111.forbidden_arcanus.datagen.worldgen.feature.ModConfiguredFeatures
 import com.stal111.forbidden_arcanus.datagen.worldgen.modifier.ModBiomeModifiers
@@ -90,5 +86,6 @@ class ProviderCollector : DataCollector() {
         addRegistryProvider(Registries.FEATURE, ModConfiguredFeatures)
         addRegistryProvider(Registries.PLACED_FEATURE, ModOrePlacements, ModTreePlacements, ModVegetationPlacements)
         addRegistryProvider(Registries.BLOCK_STATE_PROVIDER, ModBlockStateProviders)
+        addRegistryProvider(Registries.DISPENSE_BEHAVIOR, ModDispenseBehaviors)
     }
 }

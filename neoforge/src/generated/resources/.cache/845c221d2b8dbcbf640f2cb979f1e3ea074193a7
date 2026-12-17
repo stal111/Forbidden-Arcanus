@@ -1,4 +1,6 @@
-// 26.4	2026-12-16T11:58:26.8413485	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
+// 26.4	2026-12-17T12:31:14.6152276	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
+28bd17f83c60ab5d3778227aad0a12946c26d9aa data/forbidden_arcanus/dispense_behavior/arcane_bone_meal.json
+c63ecf67629c64522b5eddb26898047f4e7c3c0d data/forbidden_arcanus/dispense_behavior/soul.json
 fd18da93d87a7f47354baedd82518d0440345dd9 data/forbidden_arcanus/enchantment/anchored.json
 c98ac566f1282450f9c754815a2c8f9a44e02b0a data/forbidden_arcanus/enchantment/soul_looting.json
 5dae7d2918859d0c001de5f1ba9afef12e45c807 data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/artisan_relic.json

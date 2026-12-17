@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.core.init;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.UtremJarBlock;
+import com.stal111.forbidden_arcanus.common.block.dispenser.BuiltInDispenseBehaviors;
 import com.stal111.forbidden_arcanus.common.essence.EssenceCosts;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.EssenceValue;
@@ -21,6 +22,7 @@ import com.stal111.forbidden_arcanus.common.item.mundabitur.MundabiturDustItem;
 import com.stal111.forbidden_arcanus.common.item.wand.BuiltinWandMaterials;
 import com.stal111.forbidden_arcanus.util.ModTags;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
@@ -62,9 +64,9 @@ public class ModItems {
     public static final ItemRegistryEntry<Item> ASTERITE_CHUNK = HELPER.register("asterite_chunk", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> ASTERITE_INGOT = HELPER.register("asterite_ingot", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> STYGIAN_STEEL_INGOT = HELPER.register("stygian_steel_ingot", Item::new, () -> new Item.Properties().delayedHolderComponent(ModDataComponents.PROVIDES_WAND_MATERIAL.get(), BuiltinWandMaterials.STYGIAN_STEEL));
-    public static final ItemRegistryEntry<Item> SOUL = HELPER.register("soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1)));
-    public static final ItemRegistryEntry<Item> CORRUPT_SOUL = HELPER.register("corrupt_soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1)));
-    public static final ItemRegistryEntry<Item> ENCHANTED_SOUL = HELPER.register("enchanted_soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 10)));
+    public static final ItemRegistryEntry<Item> SOUL = HELPER.register("soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1)).dispensed(BuiltInDispenseBehaviors.SOUL));
+    public static final ItemRegistryEntry<Item> CORRUPT_SOUL = HELPER.register("corrupt_soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1)).dispensed(BuiltInDispenseBehaviors.SOUL));
+    public static final ItemRegistryEntry<Item> ENCHANTED_SOUL = HELPER.register("enchanted_soul", Item::new, () -> new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 10)).dispensed(BuiltInDispenseBehaviors.SOUL));
     public static final ItemRegistryEntry<Item> RUNE = HELPER.register("rune", Item::new, () -> new Item.Properties().delayedHolderComponent(ModDataComponents.PROVIDES_WAND_MATERIAL.get(), BuiltinWandMaterials.RUNE));
     public static final ItemRegistryEntry<Item> ENDER_PEARL_FRAGMENT = HELPER.register("ender_pearl_fragment", Item::new, Item.Properties::new);
     public static final ItemRegistryEntry<Item> DRAGON_SCALE = HELPER.register("dragon_scale", Item::new, Item.Properties::new);
@@ -105,7 +107,7 @@ public class ModItems {
     public static final ItemRegistryEntry<Item> ECTOPLASM_BOTTLE = HELPER.register("ectoplasm_bottle", Item::new, () -> new Item.Properties().stacksTo(16).component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 21)));
 
     public static final ItemRegistryEntry<Item> ARCANE_CRYSTAL_DUST_SPECK = HELPER.register("arcane_crystal_dust_speck", Item::new, Item.Properties::new);
-    public static final ItemRegistryEntry<ArcaneBoneMealItem> ARCANE_BONE_MEAL = HELPER.register("arcane_bone_meal", ArcaneBoneMealItem::new, Item.Properties::new);
+    public static final ItemRegistryEntry<ArcaneBoneMealItem> ARCANE_BONE_MEAL = HELPER.register("arcane_bone_meal", ArcaneBoneMealItem::new, () -> new Item.Properties().dispensed(BuiltInDispenseBehaviors.ARCANE_BONE_MEAL));
     public static final ItemRegistryEntry<Item> TEST_TUBE = HELPER.register("test_tube", Item::new, () -> new Item.Properties().stacksTo(1));
     public static final ItemRegistryEntry<Item> BLOOD_TEST_TUBE = HELPER.register("blood_test_tube", Item::new, () -> new Item.Properties().stacksTo(1).overrideDescription(TEST_TUBE.value().getDescriptionId()).component(ModDataComponents.ESSENCE_STORAGE, EssenceStorages.BLOOD_TEST_TUBE_EMPTY).component(ModDataComponents.EMPTY_ITEM, ModItems.TEST_TUBE));
     public static final ItemRegistryEntry<Item> CONTAINMENT_CAPSULE = HELPER.register("containment_capsule", Item::new, () -> new Item.Properties().stacksTo(1));
@@ -129,15 +131,15 @@ public class ModItems {
     public static final ItemRegistryEntry<CapacityBucketItem> EDELWOOD_LAVA_BUCKET = HELPER.register("edelwood_lava_bucket", (properties) -> new CapacityBucketItem(Fluids.LAVA, BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(1).component(ModDataComponents.BUCKET_CAPACITY, 3).component(ModDataComponents.STORED_FLUID_AMOUNT, 1));
     public static final ItemRegistryEntry<CapacityMilkBucketItem> EDELWOOD_MILK_BUCKET = HELPER.register("edelwood_milk_bucket", (properties) -> new CapacityMilkBucketItem(BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(1).component(ModDataComponents.BUCKET_CAPACITY, 4).component(ModDataComponents.STORED_FLUID_AMOUNT, 1));
     public static final ItemRegistryEntry<SolidCapacityBucketItem> EDELWOOD_POWDER_SNOW_BUCKET = HELPER.register("edelwood_powder_snow_bucket", (properties) -> new SolidCapacityBucketItem(Blocks.POWDER_SNOW, SoundEvents.BUCKET_EMPTY_POWDER_SNOW, BucketFamily.EDELWOOD_BUCKET, properties), () -> new Item.Properties().stacksTo(1).component(ModDataComponents.BUCKET_CAPACITY, 3).component(ModDataComponents.STORED_FLUID_AMOUNT, 1));
-    public static final ItemRegistryEntry<ModArrowItem> BOOM_ARROW = HELPER.register("boom_arrow", ModArrowItem::new, Item.Properties::new);
-    public static final ItemRegistryEntry<ModArrowItem> DRACO_ARCANUS_ARROW = HELPER.register("draco_arcanus_arrow", ModArrowItem::new, Item.Properties::new);
+    public static final ItemRegistryEntry<ModArrowItem> BOOM_ARROW = HELPER.register("boom_arrow", ModArrowItem::new, () -> new Item.Properties().dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
+    public static final ItemRegistryEntry<ModArrowItem> DRACO_ARCANUS_ARROW = HELPER.register("draco_arcanus_arrow", ModArrowItem::new, () -> new Item.Properties().dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
     public static final ItemRegistryEntry<Item> EDELWOOD_OIL = HELPER.register("edelwood_oil", Item::new, () -> new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
     public static final ItemRegistryEntry<Item> ITEM_MODIFIER_SMITHING_TEMPLATE = HELPER.register("item_modifier_smithing_template", SmithingTemplateConstants::createItemModifierTemplate, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final ItemRegistryEntry<Item> OMEGA_ARCOIN = HELPER.register("omega_arcoin", Item::new, Item.Properties::new);
-    public static final ItemRegistryEntry<Item> AURUM_BOAT = HELPER.register("aurum_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-    public static final ItemRegistryEntry<Item> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_CHEST_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-    public static final ItemRegistryEntry<Item> EDELWOOD_BOAT = HELPER.register("edelwood_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.EDELWOOD_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-    public static final ItemRegistryEntry<Item> EDELWOOD_CHEST_BOAT = HELPER.register("edelwood_chest_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.EDELWOOD_CHEST_BOAT.get()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
+    public static final ItemRegistryEntry<Item> AURUM_BOAT = HELPER.register("aurum_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
+    public static final ItemRegistryEntry<Item> AURUM_CHEST_BOAT = HELPER.register("aurum_chest_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.AURUM_CHEST_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
+    public static final ItemRegistryEntry<Item> EDELWOOD_BOAT = HELPER.register("edelwood_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.EDELWOOD_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
+    public static final ItemRegistryEntry<Item> EDELWOOD_CHEST_BOAT = HELPER.register("edelwood_chest_boat", BoatItem::new, () -> new Item.Properties().spawns(ModEntities.EDELWOOD_CHEST_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
 
     public static final ItemRegistryEntry<EctoplasmExtractorItem> ECTO_BLASTER = HELPER.register("ecto_blaster", EctoplasmExtractorItem::new, () -> new Item.Properties().stacksTo(1).component(ModDataComponents.ESSENCE_STORAGE, EssenceStorages.ECTO_BLASTER_EMPTY));
     public static final ItemRegistryEntry<MagicWandItem> OAK_WAND = HELPER.register("oak_wand", MagicWandItem::new, () -> new Item.Properties().stacksTo(1).requiredFeatures(ForbiddenArcanus.PREVIEW).component(ModDataComponents.SHOWS_AUREAL_METER, Unit.INSTANCE).component(ModDataComponents.ESSENCE_COST, EssenceCosts.WAND));

@@ -6,7 +6,6 @@ import com.stal111.forbidden_arcanus.common.entity.lostsoul.AbstractLostSoul;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
 import com.stal111.forbidden_arcanus.core.init.ModEntities;
 import com.stal111.forbidden_arcanus.core.init.other.ModBlockTransformers;
-import com.stal111.forbidden_arcanus.core.init.other.ModDispenseBehaviors;
 import com.stal111.forbidden_arcanus.core.init.other.ModFlammables;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -29,7 +28,6 @@ public class CommonSetup {
 
     public CommonSetup() {
         ModFlammables.registerFlammables();
-        ModDispenseBehaviors.registerDispenseBehaviors();
 
         FARecipePropertySets.addToMap();
 
