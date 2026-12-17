@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:tyr_chestplate",
   "title": "forbiddenmicon.forbidden_arcanus.entry.tyr_chestplate.title",
-  "order": 46,
+  "order": 47,
   "items": [
     "forbidden_arcanus:tyr_helmet",
     "forbidden_arcanus:tyr_leggings",

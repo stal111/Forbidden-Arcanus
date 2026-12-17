@@ -1,7 +1,7 @@
 {
   "category": "blocks",
   "icon": "forbidden_arcanus:arcane_crystal_obelisk",
-  "order": 34,
+  "order": 35,
   "items": [
     "forbidden_arcanus:corrupted_arcane_crystal_obelisk"
   ],

@@ -52,10 +52,12 @@ public class ClibanoRecipeProvider extends RecipeSubProvider {
         this.melting("iron_from_melting_raw_iron", Ingredient.of(Tags.Items.RAW_MATERIALS_IRON), ModMoltenMaterialTypes.IRON, 100);
         this.melting("lapis_lazuli", Ingredient.of(ItemTags.LAPIS_ORES), ModMoltenMaterialTypes.LAPIS_LAZULI, 100);
         this.melting("netherite", Ingredient.of(Items.ANCIENT_DEBRIS), ModMoltenMaterialTypes.NETHERITE, 100);
+        this.melting("obsidian", Ingredient.of(Items.OBSIDIAN), ModMoltenMaterialTypes.OBSIDIAN, 200);
         this.melting("rune", Ingredient.of(ModTags.Items.RUNIC_STONES), ModMoltenMaterialTypes.RUNE, 100);
 
         this.alloying("deorum_ingot", ModItems.DEORUM_INGOT.get(), 100, this.material(ModMoltenMaterialTypes.GOLD, 18), this.material(ModMoltenMaterialTypes.ARCANE_CRYSTAL, 36));
         this.alloying("netherite_ingot", Items.NETHERITE_INGOT, 100, this.material(ModMoltenMaterialTypes.NETHERITE, 27), this.material(ModMoltenMaterialTypes.GOLD, 27));
+        this.alloying("obsidiansteel_ingot", ModItems.OBSIDIANSTEEL_INGOT.get(), 100, this.material(ModMoltenMaterialTypes.IRON, 9), this.material(ModMoltenMaterialTypes.OBSIDIAN, 9));
         this.alloying("stygian_steel_ingot", ModItems.STYGIAN_STEEL_INGOT.get(), 100, this.material(ModMoltenMaterialTypes.COPPER, 36), this.material(ModMoltenMaterialTypes.IRON, 18), this.material(ModMoltenMaterialTypes.GOLD, 18), this.material(ModMoltenMaterialTypes.ASTERITE, 36));
         this.transform("yellow_orchid", Ingredient.of(Items.BLUE_ORCHID), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 65, ModBlocks.YELLOW_ORCHID.get());
         this.transform("aurum_sapling", Ingredient.of(ModTags.Items.AURUM_SAPLING_INGREDIENT), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 58, ModBlocks.AURUM_SAPLING.get());

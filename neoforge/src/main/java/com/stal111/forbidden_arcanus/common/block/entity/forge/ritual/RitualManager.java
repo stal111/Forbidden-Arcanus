@@ -138,25 +138,33 @@ public class RitualManager {
         }
     }
 
-    private boolean canStartRitual(Ritual ritual, EssencesDefinition definition) {
+    private EssencesDefinition getRequiredEssences(Ritual ritual) {
         List<EssenceModifier> modifiers = this.dataCache.getEnhancers().stream()
                 .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(EnhancerTarget.HEPHAESTUS_FORGE))
                 .filter(effect -> effect instanceof EssenceModifier)
                 .map(effect -> (EssenceModifier) effect)
                 .toList();
 
-        EssencesDefinition updatedEssences = ritual.requirements().essences().applyModifiers(modifiers);
+        return ritual.requirements().essences().applyModifiers(modifiers);
+    }
 
-        return definition.hasMoreThan(updatedEssences) && ritual.canStart(this.dataCache, this.forgeTier);
+    private boolean canStartRitual(Ritual ritual, EssencesDefinition definition) {
+        return definition.hasMoreThan(this.getRequiredEssences(ritual)) && ritual.canStart(this.dataCache, this.forgeTier);
+    }
+
+    private boolean pedestalsStillHoldIngredients(Ritual ritual) {
+        List<ItemStack> stacks = new ArrayList<>();
+        this.forEachPedestal(PedestalBlockEntity::hasStack, pedestal -> stacks.add(pedestal.getStack()));
+        return stacks.size() == this.dataCache.cachedIngredients().size() && ritual.checkIngredients(stacks, this.dataCache.mainIngredient());
     }
 
     public boolean startRitual(ServerPlayer player, EssencesStorage storage) {
-        return this.getValidRitual().map(ritual -> {
+        return this.getValidRitual().filter(ritual -> this.pedestalsStillHoldIngredients(ritual.value())).map(ritual -> {
             this.setActiveRitual(ritual, player.getUUID());
 
             this.magicCircleController.createMagicCircle(this.level, this.pos, ritual.value().magicCircleType());
 
-            storage.reduce(ritual.value().requirements().essences());
+            storage.reduce(this.getRequiredEssences(ritual.value()));
 
             this.forEachPedestal(PedestalBlockEntity::hasStack, blockEntity -> {
                 blockEntity.setItemHeightTarget(PEDESTAL_ITEM_HEIGHT);
@@ -205,6 +213,9 @@ public class RitualManager {
         }
 
         if (progress == 1.0F) {
+            if (!this.pedestalsStillHoldIngredients(data.getRitual())) {
+                return Optional.of(this.failRitual());
+            }
             if (random.nextDouble() > this.getFailureChance()) {
                 return Optional.of(this.finishRitual(data));
             } else {

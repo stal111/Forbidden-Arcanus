@@ -96,4 +96,8 @@ public class DracoArcanusScepterItem extends Item {
 	public boolean isEnchantable(@Nonnull ItemStack stack) {
 		return false;
 	}
+
+	public static float getUseProgress(ItemStack stack, LivingEntity entity) {
+		return entity.isUsingItem() && entity.getUseItem() == stack ? Math.min(USE_DURATION, stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / (float) USE_DURATION : 0.0F;
+	}
 }

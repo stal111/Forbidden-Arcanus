@@ -1,7 +1,7 @@
 {
   "category": "blocks",
   "icon": "forbidden_arcanus:utrem_jar",
-  "order": 36,
+  "order": 37,
   "items": [
     "forbidden_arcanus:essence_utrem_jar"
   ],

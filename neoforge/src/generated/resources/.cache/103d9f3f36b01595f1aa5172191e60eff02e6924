@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-16T19:11:34.71404005	Registries
+// 1.21.1	2026-12-17T18:31:45.5829652	Registries
 fd18da93d87a7f47354baedd82518d0440345dd9 data/forbidden_arcanus/enchantment/anchored.json
 94ac5c9945617db040611ba809c52fa6bd6581cf data/forbidden_arcanus/enchantment/soul_looting.json
 5dae7d2918859d0c001de5f1ba9afef12e45c807 data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/artisan_relic.json
@@ -64,6 +64,7 @@ c742ddcebb787e8562626f592cb00c587336b969 data/forbidden_arcanus/forbidden_arcanu
 b5572f2e9a3815a85506899441e96441654a80ac data/forbidden_arcanus/forbidden_arcanus/molten_material_type/iron.json
 f5482dee4510875f9cdf366cad6268345560a7f9 data/forbidden_arcanus/forbidden_arcanus/molten_material_type/lapis_lazuli.json
 b43a486b1e6de8e58210b849e584b83cd5f289cf data/forbidden_arcanus/forbidden_arcanus/molten_material_type/netherite.json
+56776ee9b00334ffe5a53829827a468632334d00 data/forbidden_arcanus/forbidden_arcanus/molten_material_type/obsidian.json
 fb2128dccc452d465b3d8ff71f85fe8422b11686 data/forbidden_arcanus/forbidden_arcanus/molten_material_type/rune.json
 fc29e448855f69fa2907ac9e56b492502678bfa7 data/forbidden_arcanus/forbidden_arcanus/research/constellation/ursa_minor.json
 a1fa6d0937ab2d900f8106ee537bcdc7d8b14386 data/forbidden_arcanus/forbidden_arcanus/research/knowledge/forbiddenomicon.json

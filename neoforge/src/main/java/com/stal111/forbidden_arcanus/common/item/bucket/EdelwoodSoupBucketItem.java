@@ -42,11 +42,7 @@ public class EdelwoodSoupBucketItem extends Item implements CapacityBucket {
         }
         super.finishUsingItem(stack.copy(), level, entity);
 
-        if (entity instanceof Player player && player.getAbilities().instabuild) {
-            return stack;
-        }
-        int left = this.getFullness(stack) - 1;
-        return left <= 0 ? this.emptyCopy(stack) : this.setFullness(stack, left);
+        return this.useOnce(stack, entity);
     }
 
     @Override

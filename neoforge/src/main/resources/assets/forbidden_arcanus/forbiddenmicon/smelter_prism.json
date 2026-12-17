@@ -1,7 +1,7 @@
 {
   "category": "rituals",
   "icon": "forbidden_arcanus:smelter_prism",
-  "order": 64,
+  "order": 65,
   "pages": [
     {
       "type": "text",

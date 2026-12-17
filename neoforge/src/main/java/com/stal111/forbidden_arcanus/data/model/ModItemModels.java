@@ -142,6 +142,7 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ModItems.ASTERITE_CHUNK);
         this.generateFlatItem(ModItems.ASTERITE_INGOT);
         this.generateFlatItem(ModItems.STYGIAN_STEEL_INGOT);
+        this.generateFlatItem(ModItems.OBSIDIANSTEEL_INGOT);
 
         this.generateFlatItem("enhancer", ModItems.ARTISAN_RELIC, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem("enhancer", ModItems.CRESCENT_MOON, ModelTemplates.FLAT_ITEM);

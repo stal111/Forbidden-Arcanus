@@ -54,7 +54,11 @@ public record ItemModifier(
         }
 
         for (Holder<DataComponentType<?>> component : this.componentsToRemove) {
-            stack.remove(component.value());
+            if (component.value() == DataComponents.MAX_DAMAGE) {
+                stack.set(DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(false));
+            } else {
+                stack.remove(component.value());
+            }
         }
     }
 

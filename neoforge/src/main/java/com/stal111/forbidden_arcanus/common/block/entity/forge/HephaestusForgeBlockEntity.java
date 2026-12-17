@@ -144,6 +144,9 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
             HephaestusForgeBlock.replaceLegacy(serverLevel, pos, state, blockEntity);
             return;
         }
+        if (level.getGameTime() % 20 == 0 && state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
+            forgeBlock.updateState(state, level, pos);
+        }
         for (EssenceType type : EssenceType.values()) {
             int slot = SLOT_FROM_ESSENCE_TYPE_MAP.get(type);
             ItemStack stack = blockEntity.getStack(slot);
@@ -287,6 +290,31 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
     public ItemStack getClientMainItem() {
         return this.clientMainItem;
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.@NotNull Builder components) {
+        super.collectImplicitComponents(components);
+        if (this.getEssenceManager().getStorage().values().stream().anyMatch(amount -> amount > 0)) {
+            com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage copy = new com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage();
+            copy.putAll(this.getEssenceManager().getStorage());
+            components.set(com.stal111.forbidden_arcanus.core.init.ModDataComponents.FORGE_ESSENCES.get(), copy);
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.@NotNull DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage stored = input.get(com.stal111.forbidden_arcanus.core.init.ModDataComponents.FORGE_ESSENCES.get());
+        if (stored != null) {
+            stored.forEach((type, amount) -> this.getEssenceManager().setEssence(type, Math.min(amount, this.forgeLevel.getMaxAmount(type)), false));
+        }
+    }
+
+    @Override
+    public void removeComponentsFromTag(@NotNull CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceManager.TAG_ESSENCES);
     }
 
     @Override

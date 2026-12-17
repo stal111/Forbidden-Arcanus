@@ -55,7 +55,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
         }
         if (this.isHovered()) {
             Component capacity = Component.translatable("container.forbidden_arcanus.clibano.capacity", this.material.type().value().maxAmount() / 9).withStyle(ChatFormatting.GRAY);
-            graphics.renderComponentTooltip(Minecraft.getInstance().font, List.of(getAmountComponent(this.material), capacity), mouseX, mouseY);
+            showTooltip(List.of(getAmountComponent(this.material), capacity));
         }
     }
 

@@ -1,0 +1,18 @@
+{
+  "type": "forbidden_arcanus:clibano_alloying",
+  "duration": 100,
+  "required_materials": [
+    {
+      "type": "forbidden_arcanus:iron",
+      "amount": 9
+    },
+    {
+      "type": "forbidden_arcanus:obsidian",
+      "amount": 9
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:obsidiansteel_ingot"
+  }
+}

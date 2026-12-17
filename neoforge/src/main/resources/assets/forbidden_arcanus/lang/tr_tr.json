@@ -460,5 +460,7 @@
   "wand_material.forbidden_arcanus.stellarite": "Stellarit",
   "wand_material.forbidden_arcanus.stygian_steel": "Stygian Çeliği",
   "jei.forbidden_arcanus.info.black_hole": "Kara Delik üretilemez ve elle alınamaz. Açmak için Karanlık Madde ile Corrupti Tozunu birlikte yere at. Muhafaza Kapsülü onu yakalayıp taşıyabilir, içine atılan Mundabitur Tozu ise onu kapatır.",
-  "block.forbidden_arcanus.nipa": "Nipa"
+  "block.forbidden_arcanus.nipa": "Nipa",
+  "enchantment.forbidden_arcanus.soul_looting.desc": "Öldürülen bir yaratığın ruh düşüren bir Kayıp Ruh çağırma şansı verir.",
+  "enchantment.forbidden_arcanus.anchored.desc": "Kara Deliklerin giyen üzerindeki çekimini zayıflatır."
 }

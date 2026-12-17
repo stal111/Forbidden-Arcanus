@@ -160,6 +160,36 @@ public class GadgetTests {
     }
 
     @GameTest(template = "empty")
+    public static void brokenForgeDropsItemsAndKeepsEssences(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE.get());
+        var forge = (com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity) helper.getBlockEntity(pos);
+        forge.getItemStackHandler().setStackInSlot(4, new ItemStack(Items.DIAMOND));
+        forge.getEssenceManager().setEssence(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 500);
+        var components = forge.collectComponents();
+        helper.assertTrue(components.has(ModDataComponents.FORGE_ESSENCES.get()), "the forge item should keep its essences");
+        helper.getLevel().destroyBlock(helper.absolutePos(pos), true);
+        helper.assertItemEntityPresent(Items.DIAMOND, pos, 2.0);
+        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE.get());
+        var placed = (com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity) helper.getBlockEntity(pos);
+        placed.applyComponents(components, net.minecraft.core.component.DataComponentPatch.EMPTY);
+        helper.assertTrue(placed.getEssenceManager().getStorage().getOrDefault(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 0) == 500, "placing the forge item should restore its essences");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void edelwoodBucketsBehave(GameTestHelper helper) {
+        helper.assertTrue(net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(new ItemStack(ModItems.EDELWOOD_BUCKET.get())).isPresent(), "edelwood buckets should have a fluid handler");
+        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        player.getAbilities().instabuild = true;
+        ItemStack milk = new ItemStack(ModItems.EDELWOOD_MILK_BUCKET.get());
+        ItemStack result = milk.finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(!player.getInventory().contains(new ItemStack(Items.BUCKET)), "drinking milk in creative should not give an iron bucket");
+        helper.assertTrue(result.is(ModItems.EDELWOOD_MILK_BUCKET.get()), "drinking milk in creative should keep the bucket full, got " + result);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void wetSoapWashesOffEffects(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.addEffect(new MobEffectInstance(MobEffects.POISON, 200));

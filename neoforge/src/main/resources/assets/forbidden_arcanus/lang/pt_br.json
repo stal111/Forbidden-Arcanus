@@ -455,5 +455,7 @@
   "wand_material.forbidden_arcanus.stellarite": "Stellarita",
   "wand_material.forbidden_arcanus.stygian_steel": "Aço Estígio",
   "jei.forbidden_arcanus.info.black_hole": "Um Buraco Negro não pode ser fabricado nem pego com a mão. Jogue Matéria Escura e Pó de Corrupto juntos no chão para abrir um. Uma Cápsula de Contenção pode capturá-lo e movê-lo, e Pó de Mundabitur jogado nele o fecha.",
-  "block.forbidden_arcanus.nipa": "Nipa"
+  "block.forbidden_arcanus.nipa": "Nipa",
+  "enchantment.forbidden_arcanus.soul_looting.desc": "Dá uma chance de uma criatura morta invocar uma Alma Perdida, que dropa almas.",
+  "enchantment.forbidden_arcanus.anchored.desc": "Enfraquece a atração dos Buracos Negros sobre quem usa."
 }

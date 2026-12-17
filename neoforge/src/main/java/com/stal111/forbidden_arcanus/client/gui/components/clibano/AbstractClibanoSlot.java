@@ -42,4 +42,11 @@ public abstract class AbstractClibanoSlot extends AbstractButton {
     @Override
     protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
     }
+
+    protected static void showTooltip(java.util.List<net.minecraft.network.chat.Component> lines) {
+        net.minecraft.client.gui.screens.Screen screen = net.minecraft.client.Minecraft.getInstance().screen;
+        if (screen != null) {
+            screen.setTooltipForNextRenderPass(lines.stream().map(net.minecraft.network.chat.Component::getVisualOrderText).toList());
+        }
+    }
 }

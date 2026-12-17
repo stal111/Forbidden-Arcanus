@@ -29,6 +29,7 @@ public class ModMoltenMaterialTypes extends DatapackRegistryClass<MoltenMaterial
     public static final ResourceKey<MoltenMaterialType> EMERALD = HELPER.createKey("emerald");
     public static final ResourceKey<MoltenMaterialType> NETHERITE = HELPER.createKey("netherite");
     public static final ResourceKey<MoltenMaterialType> ASTERITE = HELPER.createKey("asterite");
+    public static final ResourceKey<MoltenMaterialType> OBSIDIAN = HELPER.createKey("obsidian");
 
     public ModMoltenMaterialTypes(BootstrapContext<MoltenMaterialType> context) {
         super(context);
@@ -51,5 +52,6 @@ public class ModMoltenMaterialTypes extends DatapackRegistryClass<MoltenMaterial
         context.register(EMERALD, of(Items.EMERALD));
         context.register(NETHERITE, of(Items.NETHERITE_SCRAP));
         context.register(ASTERITE, of(ModItems.ASTERITE_INGOT.get()));
+        context.register(OBSIDIAN, of(Items.OBSIDIAN));
     }
 }

@@ -35,6 +35,8 @@ public class BlackHoleBlockEntity extends BlockEntity {
     private static final double DAMAGE_DISTANCE = 0.6D;
     private static final int PLAYER_SEARCH_DISTANCE = 6;
 
+    private static final String THROWN_OUT_TAG = "forbidden_arcanus:thrown_out_of_black_hole";
+
     private final List<ItemEntity> thrownOutItems = new ArrayList<>();
 
     private double stored_xp;
@@ -109,7 +111,7 @@ public class BlackHoleBlockEntity extends BlockEntity {
     }
 
     public boolean isAffectedItem(ItemEntity entity) {
-        return !this.thrownOutItems.contains(entity) && !entity.getItem().is(ModTags.Items.BLACK_HOLE_UNAFFECTED);
+        return !this.thrownOutItems.contains(entity) && !entity.getPersistentData().getBoolean(THROWN_OUT_TAG) && !entity.getItem().is(ModTags.Items.BLACK_HOLE_UNAFFECTED);
     }
 
     private void throwOutItemStack(Level level, ItemStack stack, Vec3 pos) {
@@ -122,6 +124,7 @@ public class BlackHoleBlockEntity extends BlockEntity {
             item.push((nearestPlayer.getX() - item.getX()) * 0.09, (nearestPlayer.getY() - item.getY() + 1.25) * 0.09, (nearestPlayer.getZ() - item.getZ()) * 0.09);
         }
 
+        item.getPersistentData().putBoolean(THROWN_OUT_TAG, true);
         this.thrownOutItems.add(item);
 
         level.addFreshEntity(item);

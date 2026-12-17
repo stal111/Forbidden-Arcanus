@@ -24,7 +24,18 @@ public class EdelwoodSuspiciousStewBucketItem extends SuspiciousStewItem impleme
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity) {
         super.finishUsingItem(stack.copy(), level, entity);
-        return entity instanceof Player player && player.getAbilities().instabuild ? stack : this.emptyCopy(stack);
+        if (entity instanceof Player player && player.getAbilities().instabuild) {
+            return stack;
+        }
+        ItemStack empty = this.emptyCopy(stack);
+        stack.shrink(1);
+        if (stack.isEmpty()) {
+            return empty;
+        }
+        if (entity instanceof Player player && !player.getInventory().add(empty)) {
+            player.drop(empty, false);
+        }
+        return stack;
     }
 
     @Override

@@ -2,7 +2,7 @@
   "category": "blocks",
   "icon": "forbidden_arcanus:deorum_candelabra",
   "title": "forbiddenmicon.forbidden_arcanus.entry.decorations.title",
-  "order": 41,
+  "order": 42,
   "items": [
     "forbidden_arcanus:stone_candelabra",
     "forbidden_arcanus:iron_candelabra",

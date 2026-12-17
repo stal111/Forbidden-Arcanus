@@ -141,6 +141,7 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModBlocks.RUNE_BLOCK.get());
                             output.accept(ModBlocks.STELLARITE_BLOCK.get());
                             output.accept(ModBlocks.DEORUM_BLOCK.get());
+                            output.accept(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
                             output.accept(ModBlocks.STYGIAN_STEEL_BLOCK.get());
                             output.accept(ModBlocks.ASTERITE_DEBRIS.get());
                             output.accept(ModBlocks.ASTERITE_BLOCK.get());
@@ -193,6 +194,7 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModItems.DARK_NETHER_STAR.get());
                             output.accept(ModItems.DEORUM_NUGGET.get());
                             output.accept(ModItems.DEORUM_INGOT.get());
+                            output.accept(ModItems.OBSIDIANSTEEL_INGOT.get());
                             output.accept(ModItems.STYGIAN_STEEL_INGOT.get());
                             output.accept(ModItems.ASTERITE_CHUNK.get());
                             output.accept(ModItems.ASTERITE_INGOT.get());

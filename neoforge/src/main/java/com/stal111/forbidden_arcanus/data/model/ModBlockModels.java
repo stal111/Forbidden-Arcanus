@@ -92,6 +92,7 @@ public class ModBlockModels extends BlockModelGenerator {
         ModModelTemplates.UTREM_JAR_ITEM.create(ModelLocationUtils.getModelLocation(ModBlocks.ESSENCE_UTREM_JAR.get().asItem()), TextureMapping.particle(ModBlocks.UTREM_JAR.get()), this.modelOutput);
         this.createPillar(ModBlocks.ARCANE_POLISHED_DARKSTONE_PILLAR.get());
         this.createNonTemplateModelBlock(ModBlocks.QUANTUM_CORE.get());
+        generators.createTrivialCube(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
         generators.createDoor(ModBlocks.DEORUM_DOOR.get());
         generators.createTrapdoor(ModBlocks.DEORUM_TRAPDOOR.get());
         generators.createAxisAlignedPillarBlockCustomModel(ModBlocks.DEORUM_CHAIN.get(), ModelLocationUtils.getModelLocation(ModBlocks.DEORUM_CHAIN.get()));

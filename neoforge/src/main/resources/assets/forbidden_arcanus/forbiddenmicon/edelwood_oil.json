@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:edelwood_oil",
-  "order": 29,
+  "order": 30,
   "items": [
     "forbidden_arcanus:wax"
   ],

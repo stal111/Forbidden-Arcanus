@@ -23,7 +23,7 @@ public abstract class GuiMixin {
     private void forbiddenArcanus_renderCrosshair$hideAttackIndicator(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
         Player player = this.getCameraPlayer();
 
-        if (player != null && player.getMainHandItem().getItem() instanceof com.stal111.forbidden_arcanus.common.item.MagicWandItem) {
+        if (player != null && (player.getMainHandItem().getItem() instanceof com.stal111.forbidden_arcanus.common.item.MagicWandItem || player.getMainHandItem().getItem() instanceof com.stal111.forbidden_arcanus.common.item.DracoArcanusScepterItem)) {
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableBlend();
 

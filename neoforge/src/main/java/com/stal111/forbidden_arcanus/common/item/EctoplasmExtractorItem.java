@@ -86,6 +86,26 @@ public class EctoplasmExtractorItem extends Item {
         return stack;
     }
 
+    @Override
+    public @NotNull InteractionResult interactLivingEntity(@NotNull ItemStack stack, @NotNull Player player, @NotNull LivingEntity target, @NotNull net.minecraft.world.InteractionHand hand) {
+        if (!(target instanceof com.stal111.forbidden_arcanus.common.entity.lostsoul.AbstractLostSoul) || !this.canExtract(stack)) {
+            return InteractionResult.PASS;
+        }
+        Level level = player.level();
+        if (!level.isClientSide()) {
+            int amount = target instanceof com.stal111.forbidden_arcanus.common.entity.lostsoul.EnchantedLostSoul ? ECTOPLASM_AMOUNT * 5 : ECTOPLASM_AMOUNT;
+            ItemStack held = player.getItemInHand(hand);
+            EssenceHelper.getEssenceStorage(held).ifPresent(storage -> storage.addEssence(held, amount));
+            if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                serverLevel.sendParticles(ModParticles.SOUL.get(), target.getX(), target.getY() + 0.3D, target.getZ(), 6, 0.2D, 0.2D, 0.2D, 0.02D);
+            }
+            level.playSound(null, target.blockPosition(), net.minecraft.sounds.SoundEvents.SOUL_ESCAPE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
+            target.discard();
+            player.awardStat(Stats.ITEM_USED.get(this));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
     private boolean canExtract(ItemStack stack) {
         return EssenceHelper.getEssenceStorage(stack).map(storage -> !storage.isFull()).orElse(false);
     }

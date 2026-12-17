@@ -1,7 +1,7 @@
 {
   "category": "blocks",
   "icon": "forbidden_arcanus:magnetized_darkstone_pedestal",
-  "order": 33,
+  "order": 34,
   "items": [
     "forbidden_arcanus:darkstone_pedestal"
   ],

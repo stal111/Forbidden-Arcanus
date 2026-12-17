@@ -2,7 +2,7 @@
   "category": "blocks",
   "icon": "forbidden_arcanus:dark_matter",
   "title": "forbiddenmicon.forbidden_arcanus.entry.black_hole.title",
-  "order": 38,
+  "order": 39,
   "items": [
     "forbidden_arcanus:containment_capsule",
     "forbidden_arcanus:encapsulated_black_hole"

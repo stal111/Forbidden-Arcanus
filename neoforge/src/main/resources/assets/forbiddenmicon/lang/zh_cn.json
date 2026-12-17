@@ -37,7 +37,7 @@
   "forbiddenmicon.forbidden_arcanus.entry.hephaestus_forge.text.1": "赫菲斯托斯锻炉是举行仪式的地方。用 48 个磨制暗黑石、9 个镀金錾制磨制暗黑石和 4 个[錾制神秘磨制暗黑石](forbidden_arcanus:darkstone)搭建它，在中间的镀金方块上放一张锻造台，然后潜行对其使用[洁净粉末](forbidden_arcanus:mundabitur_dust)。\n\n锻炉储存四种精华：耀金、灵质、血液和经验。周围最多八个[暗黑石基座](forbidden_arcanus:darkstone_pedestal)放置仪式材料，主材料放在锻炉本身上，四个侧槽用于放置强化物。\n\n用锻造锤敲击锻炉即可开始仪式。",
   "forbiddenmicon.forbidden_arcanus.entry.darkstone_pedestal.text.1": "基座用来放置锻炉仪式的材料。对[暗黑石](forbidden_arcanus:darkstone)基座使用[铁磁混合物](forbidden_arcanus:ferrognetic_mixture)可将其磁化：磁化暗黑石基座会把扔在上面的物品吸到自己身上，有助于自动化仪式。",
   "forbiddenmicon.forbidden_arcanus.entry.clibano_core.title": "炉",
-  "forbiddenmicon.forbidden_arcanus.entry.clibano_core.text.1": "炉是由[磨制暗黑石砖](forbidden_arcanus:darkstone)和磨制暗黑石组成的 3x3x3 熔炉，其中一面中央是炉核心。对核心使用[洁净粉末](forbidden_arcanus:mundabitur_dust)即可建成。\n\n它能把矿石、粗金属、[神秘水晶](forbidden_arcanus:arcane_crystal)、[符文石](forbidden_arcanus:runic_stone)和星铁熔成熔融材料，每次两件物品。每件物品产生 9 单位，材料列在界面左侧。\n\n点击一种材料即可浇铸：每 9 单位在产物槽中变成一个锭、宝石或粉末。材料下方是合金：点击一种即可把所需材料混合成神金、下界合金或冥河钢。\n\n在灵质槽中放入灵魂、[灵质瓶](forbidden_arcanus:soul)或[灵魂提取器](forbidden_arcanus:soul_extractor)可填满它的储罐；燃烧灵质时火焰会变成灵魂火，熔炼速度提高到 1.5 倍。",
+  "forbiddenmicon.forbidden_arcanus.entry.clibano_core.text.1": "炉是由[磨制暗黑石砖](forbidden_arcanus:darkstone)和磨制暗黑石组成的 3x3x3 熔炉，其中一面中央是炉核心。对核心使用[洁净粉末](forbidden_arcanus:mundabitur_dust)即可建成。\n\n它能把矿石、粗金属、[神秘水晶](forbidden_arcanus:arcane_crystal)、[符文石](forbidden_arcanus:runic_stone)、黑曜石和星铁熔成熔融材料，每次两件物品。每件物品产生 9 单位，材料列在界面左侧。\n\n点击一种材料即可浇铸：每 9 单位在产物槽中变成一个锭、宝石或粉末。材料下方是合金：点击一种即可把所需材料混合成神金、下界合金、黑曜钢或冥河钢。\n\n在灵质槽中放入灵魂、[灵质瓶](forbidden_arcanus:soul)或[灵魂提取器](forbidden_arcanus:soul_extractor)可填满它的储罐；燃烧灵质时火焰会变成灵魂火，熔炼速度提高到 1.5 倍。",
   "forbiddenmicon.forbidden_arcanus.entry.arcane_crystal_obelisk.text.1": "在[神秘磨制暗黑石](forbidden_arcanus:darkstone)上叠放两个[神秘水晶块](forbidden_arcanus:arcane_crystal)，并对它们使用[洁净粉末](forbidden_arcanus:mundabitur_dust)。放在锻炉旁边时，方尖碑会慢慢补充锻炉的耀金。",
   "forbiddenmicon.forbidden_arcanus.entry.utrem_jar.text.1": "带有埃德木盖子的密封玻璃罐。可以装水或岩浆。",
   "forbiddenmicon.forbidden_arcanus.entry.black_hole.title": "黑洞",
@@ -48,7 +48,7 @@
   "forbiddenmicon.forbidden_arcanus.entry.decorations.text.1": "烛台可以放在地上、挂在墙上或吊在天花板上，取决于你放置的位置。放入同一颜色的原版蜡烛（最多三根，吊挂式只能一根），用打火石或火焰弹点燃，空手熄灭。\n\n蜡烛灯是关在笼子里的蜡烛，会一直燃烧。它会附着在你放置的那一面上，并且可以含水。\n\n神金玻璃镶有神金边框；符文玻璃闪烁着符文的光芒。两者都有玻璃板版本。\n\n神金灯笼有普通和灵魂两种版本，可以用神金锁链悬挂。\n\n埃德木梯子的攀爬速度是普通梯子的两倍。",
   "forbiddenmicon.forbidden_arcanus.entry.iron_blacksmith_gavel.title": "锻锤",
   "forbiddenmicon.forbidden_arcanus.entry.iron_blacksmith_gavel.text.1": "锻锤用于启动[赫菲斯托斯锻炉](forbidden_arcanus:hephaestus_forge)仪式：用它敲击锻炉。每把锻锤只能使用有限次数的仪式，材料越好越耐用。\n\n它们也可以当镐使用，有时会额外掉落矿石。\n\n神金锻锤的锻造方式与神金工具相同，需要在一个基座上放置黏土锻锤锤头，并且永不损坏，可以启动任意次数的仪式。",
-  "forbiddenmicon.forbidden_arcanus.entry.soul_extractor.text.1": "对[灵魂沙](forbidden_arcanus:soul)按住使用，即可把其中的灵质抽进灵魂提取器的储罐，每次 21，最多 1500。该方块会变成[失魂沙](forbidden_arcanus:soulless_sand)。把它放进[炉](forbidden_arcanus:clibano_core)的灵质槽即可把储罐清空到炉中。",
+  "forbiddenmicon.forbidden_arcanus.entry.soul_extractor.text.1": "对[灵魂沙](forbidden_arcanus:soul)按住使用，即可把其中的灵质抽进灵魂提取器的储罐，每次 21，最多 1500。该方块会变成[失魂沙](forbidden_arcanus:soulless_sand)。对迷失之魂使用可吸走整个灵魂：获得 21 灵质，附魔的则为 105。把它放进[炉](forbidden_arcanus:clibano_core)的灵质槽即可把储罐清空到炉中。",
   "forbiddenmicon.forbidden_arcanus.entry.quantum_catcher.text.1": "量子捕捉器可以染成全部十六种颜色。量子核心是捕捉器仪式和[量子注入器](forbidden_arcanus:quantum_injector)的核心。\n\n捕捉一只生物，让你可以随身携带并在别处释放。便于把生物带到锻炉旁获取血液。\n\n用它在锻炉中制成的首领捕捉器可以容纳首领。",
   "forbiddenmicon.forbidden_arcanus.entry.edelwood_bucket.text.1": "对鱼、美西螈、鱿鱼、蝙蝠、蜜蜂、鸡、悦灵、岩浆怪、炽足兽或史莱姆使用即可携带它们，也可以装入蘑菇煲、甜菜汤、蝙蝠汤或迷之炖菜。\n\n埃德木桶可以装多桶水、岩浆、牛奶或细雪，还能携带小型生物和汤。注意：携带岩浆可能会让木桶着火。",
   "forbiddenmicon.forbidden_arcanus.entry.spectral_eye_amulet.text.1": "携带时，附近的生物会发光，让你能隔着墙看到它们。",
@@ -90,7 +90,7 @@
   "forbiddenmicon.forbidden_arcanus.entry.whirlwind_prism.text.1": "对方块使用可在那里召唤旋风：一股十格高的上升气流，会把你抬起并在顶端给予缓降。棱镜不会消耗，所以你可以随意制造上升气流。\n\n它也被铸入[提尔靴子](forbidden_arcanus:tyr_chestplate)中。",
   "forbiddenmicon.forbidden_arcanus.entry.ferrognetic_mixture.text.1": "为靴子附加磁化修饰：你周围两格半范围内（上下一格半）的物品会飞进你的物品栏。\n\n在锻造台上使用：[修饰模板](forbidden_arcanus:apply_modifier_smithing_template) + 物品 + 混合物。一件物品只能有一个修饰。\n\n对[暗黑石基座](forbidden_arcanus:darkstone_pedestal)使用时，会把它变成磁化基座。",
   "forbiddenmicon.forbidden_arcanus.entry.soul_binding_crystal.text.1": "为任意工具或盔甲附加灵魂绑定修饰：死亡时它会留在你身上而不会掉落，重生后依然在你手中。\n\n在锻造台上使用：[修饰模板](forbidden_arcanus:apply_modifier_smithing_template) + 物品 + 水晶。一件物品只能有一个修饰。",
-  "forbiddenmicon.forbidden_arcanus.entry.stygian_steel_ingot.text.1": "冥河钢是一种由铜、铁、金和星铁在[炉](forbidden_arcanus:clibano_core)中混合而成的黑暗合金。它用于[黑曜石头骨](forbidden_arcanus:obsidian_skull_shield)、[腐化粉末](forbidden_arcanus:dark_matter)、[暗黑下界之星](forbidden_arcanus:dark_nether_star)以及许多锻炉仪式。",
+  "forbiddenmicon.forbidden_arcanus.entry.stygian_steel_ingot.text.1": "冥河钢是一种由铜、铁、金和星铁在[炉](forbidden_arcanus:clibano_core)中混合而成的黑暗合金。它用于[腐化粉末](forbidden_arcanus:dark_matter)、[暗黑下界之星](forbidden_arcanus:dark_nether_star)以及许多锻炉仪式。",
   "forbiddenmicon.forbidden_arcanus.entry.asterite.title": "陨石与星铁",
   "forbiddenmicon.forbidden_arcanus.entry.asterite.text.1": "陨石有时会坠落在主世界，留下一个陨坑，坑中闷燃的岩浆环绕着由暗黑石和星铁残骸组成的核心。\n\n星铁残骸需要钻石镐开采，会掉落星铁碎块。[炉核心](forbidden_arcanus:clibano_core)需要用它们合成，炉也会把它们熔炼成冥河钢。在高炉中熔炼碎块可得到星铁锭。",
   "forbiddenmicon.forbidden_arcanus.entry.essence_cauldron.title": "精华炼药锅",
@@ -99,5 +99,6 @@
   "forbiddenmicon.forbidden_arcanus.entry.anchored.text.1": "锚定是一种靴子附魔（最高 III 级）。它会削弱[黑洞](forbidden_arcanus:black_hole)的引力：I 级减少四分之一，II 级减少一半多一点，III 级几乎完全抵消。",
   "forbiddenmicon.forbidden_arcanus.entry.ender_pearl_fragment.text.1": "末影人有时会掉落末影珍珠碎片，抢夺附魔会让掉落更多。四个碎片可合成一颗末影珍珠，一颗末影珍珠也能拆成四个碎片。它们可用于[腐化粉末](forbidden_arcanus:dark_matter)、[收容胶囊](forbidden_arcanus:black_hole)和[灵魂绑定水晶](forbidden_arcanus:soul_binding_crystal)。",
   "forbiddenmicon.forbidden_arcanus.entry.magic_wand.title": "魔杖与魔杖书桌",
-  "forbiddenmicon.forbidden_arcanus.entry.nipa.text.1": "尼帕草是一种魔法草本，生长在平原、森林和针叶林中的小岛上；有些小岛高高漂浮在空中，甚至出现在海洋和沙漠上方。它可以挖走并种在泥土或草方块上。\n\n每三分钟它上方会长出一颗[神秘水晶粉末微粒](forbidden_arcanus:arcane_crystal)。使用这株草或给它一个红石脉冲即可让微粒掉落。在它旁边站 30 秒可获得 1 点耀金。"
+  "forbiddenmicon.forbidden_arcanus.entry.nipa.text.1": "尼帕草是一种魔法草本，生长在平原、森林和针叶林中的小岛上；有些小岛高高漂浮在空中，甚至出现在海洋和沙漠上方。它可以挖走并种在泥土或草方块上。\n\n每三分钟它上方会长出一颗[神秘水晶粉末微粒](forbidden_arcanus:arcane_crystal)。使用这株草或给它一个红石脉冲即可让微粒掉落。在它旁边站 30 秒可获得 1 点耀金。",
+  "forbiddenmicon.forbidden_arcanus.entry.obsidiansteel_ingot.text.1": "黑曜钢是在[炉](forbidden_arcanus:clibano_core)中由铁和黑曜石熔合而成的合金：熔炼黑曜石以及铁矿石或粗铁，然后选择该合金。它用于制作[黑曜石头骨](forbidden_arcanus:obsidian_skull_shield)，以及修复磨损的头骨。"
 }

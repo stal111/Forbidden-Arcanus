@@ -68,6 +68,12 @@ public class ForbiddenArcanusJEIPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(@NotNull IGuiHandlerRegistration registration) {
         registration.addGuiScreenHandler(ResearchScreen.class, guiScreen -> null);
+        registration.addGuiContainerHandler(com.stal111.forbidden_arcanus.client.gui.screen.HephaestusForgeScreen.class, new mezz.jei.api.gui.handlers.IGuiContainerHandler<>() {
+            @Override
+            public @NotNull java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(@NotNull com.stal111.forbidden_arcanus.client.gui.screen.HephaestusForgeScreen screen) {
+                return java.util.List.of(new net.minecraft.client.renderer.Rect2i(screen.getGuiLeft() - 26, screen.getGuiTop() + 16, 29, 51), new net.minecraft.client.renderer.Rect2i(screen.getGuiLeft() + 172, screen.getGuiTop() + 16, 29, 51));
+            }
+        });
     }
 
     @Override

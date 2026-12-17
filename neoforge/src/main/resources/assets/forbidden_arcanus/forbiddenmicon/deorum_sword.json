@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:deorum_sword",
   "title": "forbiddenmicon.forbidden_arcanus.entry.deorum_sword.title",
-  "order": 42,
+  "order": 43,
   "items": [
     "forbidden_arcanus:deorum_shovel",
     "forbidden_arcanus:deorum_pickaxe",

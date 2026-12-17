@@ -60,7 +60,7 @@ public abstract class LivingEntityMixin extends Entity {
 
     @ModifyReturnValue(at = @At(value = "RETURN"), method = "hasEffect")
     public boolean forbiddenArcanus_hasEffect$grantEffects(boolean original, Holder<MobEffect> effect) {
-        if (original || !(this.level() instanceof ServerLevel serverLevel)) {
+        if (original || !this.isAddedToLevel() || !(this.level() instanceof ServerLevel serverLevel)) {
             return original;
         }
 

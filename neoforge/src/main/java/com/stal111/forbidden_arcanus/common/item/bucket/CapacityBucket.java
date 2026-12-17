@@ -57,6 +57,26 @@ public interface CapacityBucket {
         return this.getFullness(stack) >= this.getCapacity(stack);
     }
 
+    default ItemStack useOnce(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
+        if (entity instanceof net.minecraft.world.entity.player.Player player && player.getAbilities().instabuild) {
+            return stack;
+        }
+        int left = this.getFullness(stack) - 1;
+        if (left > 0) {
+            stack.set(ModDataComponents.STORED_FLUID_AMOUNT, left);
+            return stack;
+        }
+        ItemStack empty = this.emptyCopy(stack);
+        stack.shrink(1);
+        if (stack.isEmpty()) {
+            return empty;
+        }
+        if (entity instanceof net.minecraft.world.entity.player.Player player && !player.getInventory().add(empty)) {
+            player.drop(empty, false);
+        }
+        return stack;
+    }
+
     default ItemStack emptyCopy(ItemStack stack) {
         ItemStack empty = stack.transmuteCopy(this.getEmptyBucket(), 1);
         empty.remove(ModDataComponents.STORED_FLUID_AMOUNT);

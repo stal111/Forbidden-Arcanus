@@ -71,6 +71,8 @@ public class LangProvider extends LanguageProvider {
        // this.add(ModEnchantments.AUREAL_RESERVOIR.get(), "Aureal Reservoir");
         this.add(Util.makeDescriptionId("enchantment", ModEnchantments.SOUL_LOOTING.location()), "Soul Looting");
         this.add(Util.makeDescriptionId("enchantment", ModEnchantments.ANCHORED.location()), "Anchored");
+        this.add(Util.makeDescriptionId("enchantment", ModEnchantments.SOUL_LOOTING.location()) + ".desc", "Gives a chance that a killed mob summons a Lost Soul, which drops souls.");
+        this.add(Util.makeDescriptionId("enchantment", ModEnchantments.ANCHORED.location()) + ".desc", "Weakens the pull of Black Holes on the wearer.");
 
         // Blocks
         this.addBlock(ModBlocks.QUANTUM_CORE, "Quantum Core");
@@ -429,6 +431,8 @@ public class LangProvider extends LanguageProvider {
         this.addItem(ModItems.ASTERITE_CHUNK, "Asterite Chunk");
         this.addItem(ModItems.ASTERITE_INGOT, "Asterite Ingot");
         this.addItem(ModItems.STYGIAN_STEEL_INGOT, "Stygian Steel Ingot");
+        this.addItem(ModItems.OBSIDIANSTEEL_INGOT, "Obsidiansteel Ingot");
+        this.addBlock(ModBlocks.OBSIDIANSTEEL_BLOCK, "Block of Obsidiansteel");
         this.addItem(ModItems.TYR_CHESTPLATE, "Tyr Chestplate");
         this.addItem(ModItems.TYR_LEGGINGS, "Tyr Leggings");
         this.addItem(ModItems.TYR_BOOTS, "Tyr Boots");

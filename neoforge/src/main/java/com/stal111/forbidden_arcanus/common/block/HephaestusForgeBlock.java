@@ -243,7 +243,11 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         }
 
         if (level instanceof ServerLevel serverLevel && serverLevel.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
-            Containers.dropContents(level, pos, blockEntity.getStacks());
+            net.neoforged.neoforge.items.ItemStackHandler handler = blockEntity.getItemStackHandler();
+            for (int slot = 0; slot < handler.getSlots(); slot++) {
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), handler.getStackInSlot(slot).copy());
+                handler.setStackInSlot(slot, ItemStack.EMPTY);
+            }
         }
 
         super.onRemove(state, level, pos, newState, movedByPiston);

@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:condensed_experience",
-  "order": 25,
+  "order": 26,
   "pages": [
     {
       "type": "text",

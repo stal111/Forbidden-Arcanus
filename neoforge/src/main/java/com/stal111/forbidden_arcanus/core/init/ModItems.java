@@ -219,6 +219,7 @@ public class ModItems implements RegistryClass {
     public static final ItemRegistryEntry<Item> ROTTEN_LEATHER = HELPER.register("rotten_leather", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> ASTERITE_CHUNK = HELPER.register("asterite_chunk", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> ASTERITE_INGOT = HELPER.register("asterite_ingot", () -> new Item(new Item.Properties()));
+    public static final ItemRegistryEntry<Item> OBSIDIANSTEEL_INGOT = HELPER.register("obsidiansteel_ingot", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> STYGIAN_STEEL_INGOT = HELPER.register("stygian_steel_ingot", () -> new Item(new Item.Properties()));
 
     private static ItemRegistryEntry<MagicWandItem> registerWand(String name) {

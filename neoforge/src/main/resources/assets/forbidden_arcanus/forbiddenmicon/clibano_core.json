@@ -2,7 +2,7 @@
   "category": "blocks",
   "icon": "forbidden_arcanus:clibano_core",
   "title": "forbiddenmicon.forbidden_arcanus.entry.clibano_core.title",
-  "order": 35,
+  "order": 36,
   "pages": [
     {
       "type": "text",

@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:purifying_soap",
-  "order": 31,
+  "order": 32,
   "items": [
     "forbidden_arcanus:wet_purifying_soap"
   ],

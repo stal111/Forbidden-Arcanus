@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:draco_arcanus_chestplate",
   "title": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_chestplate.title",
-  "order": 45,
+  "order": 46,
   "items": [
     "forbidden_arcanus:draco_arcanus_helmet",
     "forbidden_arcanus:draco_arcanus_leggings",

@@ -54,7 +54,7 @@ public class AlloySlot extends AbstractClibanoSlot {
             lines.add(this.result.getHoverName());
             lines.add(Component.translatable("container.forbidden_arcanus.clibano.requires").withStyle(ChatFormatting.GRAY));
             this.recipe.value().requiredMaterials().forEach(material -> lines.add(CommonComponents.space().append(MaterialSlot.getAmountComponent(material).copy().withStyle(ChatFormatting.GRAY))));
-            graphics.renderComponentTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY);
+            showTooltip(lines);
         }
     }
 }

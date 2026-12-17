@@ -75,7 +75,7 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.NIPA.get());
         this.dropOther(ModBlocks.WAND_DESK.get(), ModBlocks.DESK.get());
         for (Block forge : List.of(ModBlocks.HEPHAESTUS_FORGE.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_1.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_2.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_3.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_4.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_5.get())) {
-            this.add(forge, LootTable.lootTable().withPool(this.applyExplosionCondition(forge, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModBlocks.HEPHAESTUS_FORGE.get()).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState(forge).copy(ModBlockStateProperties.FORGE_TIER))))));
+            this.add(forge, LootTable.lootTable().withPool(this.applyExplosionCondition(forge, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModBlocks.HEPHAESTUS_FORGE.get()).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState(forge).copy(ModBlockStateProperties.FORGE_TIER)).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(ModDataComponents.FORGE_ESSENCES.get()))))));
         }
         this.dropSelf(ModBlocks.QUANTUM_CORE.get());
         this.dropSelf(ModBlocks.QUANTUM_INJECTOR.get());
@@ -85,6 +85,7 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.STELLARITE_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_BLOCK.get());
         this.dropSelf(ModBlocks.STYGIAN_STEEL_BLOCK.get());
+        this.dropSelf(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_LANTERN.get());
         this.dropSelf(ModBlocks.DEORUM_SOUL_LANTERN.get());
         this.dropSelf(ModBlocks.SOULLESS_SAND.get());

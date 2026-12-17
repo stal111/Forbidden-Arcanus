@@ -1,7 +1,7 @@
 {
   "category": "blocks",
   "icon": "forbidden_arcanus:magical_farmland",
-  "order": 40,
+  "order": 41,
   "pages": [
     {
       "type": "text",
