@@ -1,0 +1,29 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:iron_blacksmith_gavel",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.iron_blacksmith_gavel.title",
+  "order": 58,
+  "items": [
+    "forbidden_arcanus:wooden_blacksmith_gavel",
+    "forbidden_arcanus:stone_blacksmith_gavel",
+    "forbidden_arcanus:golden_blacksmith_gavel",
+    "forbidden_arcanus:diamond_blacksmith_gavel",
+    "forbidden_arcanus:netherite_blacksmith_gavel",
+    "forbidden_arcanus:deorum_blacksmith_gavel",
+    "forbidden_arcanus:blacksmith_gavel_head"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.iron_blacksmith_gavel.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:iron_blacksmith_gavel"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:deorum_blacksmith_gavel"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
-  "group": "obsidian_ingot",
+  "group": "obsidiansteel_ingot",
   "ingredients": [
     {
       "item": "forbidden_arcanus:obsidiansteel_block"

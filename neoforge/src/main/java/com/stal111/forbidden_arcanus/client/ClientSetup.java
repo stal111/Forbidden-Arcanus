@@ -1,5 +1,9 @@
 package com.stal111.forbidden_arcanus.client;
 
+import com.stal111.forbidden_arcanus.client.gui.screen.wand.WandDeskScreen;
+import com.stal111.forbidden_arcanus.client.model.wand.WandBakedModel;
+import com.stal111.forbidden_arcanus.core.init.ModBlocks;
+import net.minecraft.resources.ResourceLocation;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.client.gui.label.FlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.JarFlyingLabel;
@@ -18,7 +22,6 @@ import com.stal111.forbidden_arcanus.client.tooltip.ClientCapacityBucketTooltip;
 import com.stal111.forbidden_arcanus.common.block.skull.ObsidianSkullType;
 import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.common.essence.EssenceStorage;
-import com.stal111.forbidden_arcanus.common.integration.ponder.ForbiddenArcanusPonderPlugin;
 import com.stal111.forbidden_arcanus.common.item.AurealTankItem;
 import com.stal111.forbidden_arcanus.common.item.SpectralEyeAmuletItem;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
@@ -37,7 +40,6 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -69,9 +71,12 @@ public class ClientSetup {
         helper.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL, PedestalRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.BLACK_HOLE, BlackHoleRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.ESSENCE_UTREM_JAR, EssenceUtremJarRenderer::new);
+        helper.registerBlockEntityRenderer(ModBlockEntities.ESSENCE_CAULDRON, com.stal111.forbidden_arcanus.client.renderer.block.EssenceCauldronRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.OBSIDIAN_SKULL, SkullBlockRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.HEPHAESTUS_FORGE, HephaestusForgeRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.RESEARCH_DESK, ResearchDeskRenderer::new);
+        helper.registerBlockEntityRenderer(ModBlockEntities.NIPA, com.stal111.forbidden_arcanus.client.renderer.block.NipaRenderer::new);
+        helper.registerBlockEntityRenderer(ModBlockEntities.WAND_DESK, com.stal111.forbidden_arcanus.client.renderer.block.WandDeskRenderer::new);
         helper.registerBlockEntityRenderer(ModBlockEntities.QUANTUM_INJECTOR, QuantumInjectorRenderer::new);
 
         helper.registerEntityRenderer(ModEntities.BOOM_ARROW, BoomArrowRenderer::new);
@@ -97,16 +102,14 @@ public class ClientSetup {
         helper.registerScreen(ModMenuTypes.HEPHAESTUS_FORGE, HephaestusForgeScreen::new);
         helper.registerScreen(ModMenuTypes.CLIBANO, ClibanoScreen::new);
         helper.registerScreen(ModMenuTypes.RESEARCH_DESK, ResearchScreen::new);
+        helper.registerScreen(ModMenuTypes.WAND_DESK, WandDeskScreen::new);
 
         modEventBus.addListener(this::onClientSetup);
         //modEventBus.addListener(this::onTextureStitch);
         modEventBus.addListener(this::onRegisterGuiOverlays);
         modEventBus.addListener(this::onRegisterTooltipComponents);
         modEventBus.addListener(this::onRegisterParticleProviders);
-
-        if (ModList.get().isLoaded("ponder")) {
-            ForbiddenArcanusPonderPlugin.register();
-        }
+        modEventBus.addListener(this::onModifyBakingResult);
     }
 
     @SubscribeEvent
@@ -123,7 +126,13 @@ public class ClientSetup {
             }
 
             //ItemProperties.register(ModItems.FORBIDDENMICON.get(), new ResourceLocation("open"), (stack, world, entity) -> entity != null && ForbiddenmiconItem.isOpen(stack) ? 1.0F : 0.0F);
+            ItemProperties.register(ModBlocks.HEPHAESTUS_FORGE.get().asItem(), ForbiddenArcanus.location("tier"), (stack, level, entity, seed) -> {
+                Integer tier = stack.getOrDefault(net.minecraft.core.component.DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY).get(com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties.FORGE_TIER);
+                return tier == null ? 1.0F : tier;
+            });
             ItemProperties.register(ModItems.SPECTRAL_EYE_AMULET.get(), ForbiddenArcanus.location("deactivated"), (stack, level, entity, seed) -> entity != null && SpectralEyeAmuletItem.isActive(stack) ? 0.0F : 1.0F);
+            ItemProperties.register(ModItems.FORBIDDENMICON.get(), ResourceLocation.withDefaultNamespace("open"), (stack, level, entity, seed) -> entity == Minecraft.getInstance().player && Minecraft.getInstance().screen instanceof com.stal111.forbidden_arcanus.client.gui.screen.ForbiddenmiconScreen && (entity.getMainHandItem() == stack || entity.getOffhandItem() == stack) ? 1.0F : 0.0F);
+            ItemProperties.register(ModItems.OBSIDIAN_SKULL_SHIELD.get(), ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             ItemProperties.register(ModItems.BLOOD_TEST_TUBE.get(), ForbiddenArcanus.location("amount"), ESSENCE_AMOUNT_PROPERTY_FUNCTION);
 
             ItemProperties.register(ModItems.AUREAL_TANK.get(), ForbiddenArcanus.location("amount"), ESSENCE_AMOUNT_PROPERTY_FUNCTION);
@@ -149,15 +158,28 @@ public class ClientSetup {
     }
 
     @SubscribeEvent
+    public void onRegisterKeyMappings(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        ModKeyMappings.register(event);
+    }
+
+    @SubscribeEvent
     public void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, ForbiddenArcanus.location("aureal_meter"), new AurealMeterOverlay());
         event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, ForbiddenArcanus.location("flying_label"), new FlyingLabelOverlay());
         event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, ForbiddenArcanus.location("wand_indicator"), new WandIndicatorLayer());
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, ForbiddenArcanus.location("forbiddenmicon_lookup"), com.stal111.forbidden_arcanus.client.codex.CodexClientEvents::renderLookHud);
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, ForbiddenArcanus.location("structure_preview"), (graphics, deltaTracker) -> com.stal111.forbidden_arcanus.client.codex.multiblock.StructurePreview.renderHud(graphics));
     }
 
     @SubscribeEvent
     public void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(CapacityBucketTooltip.class, ClientCapacityBucketTooltip::new);
+    }
+
+    public void onModifyBakingResult(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
+        for (var wand : ModItems.WANDS) {
+            event.getModels().computeIfPresent(net.minecraft.client.resources.model.ModelResourceLocation.inventory(wand.getKey().location()), (location, model) -> new WandBakedModel(model));
+        }
     }
 
     @SubscribeEvent
@@ -168,7 +190,7 @@ public class ClientSetup {
         event.registerSpecial(ModParticles.HUGE_MAGIC_EXPLOSION.get(), new HugeMagicExplosionParticle.Factory());
         event.registerSpriteSet(ModParticles.MAGNETIC_GLOW.get(), MagneticGlowProvider::new);
         event.registerSpriteSet(ModParticles.AUREAL_DROP.get(), EssenceDropParticle.Provider::new);
-        event.registerSpriteSet(ModParticles.SOULS_DROP.get(), EssenceDropParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.ECTOPLASM_DROP.get(), EssenceDropParticle.Provider::new);
         event.registerSpriteSet(ModParticles.BLOOD_DROP.get(), EssenceDropParticle.Provider::new);
         event.registerSpriteSet(ModParticles.EXPERIENCE_DROP.get(), EssenceDropParticle.Provider::new);
         event.registerSpriteSet(ModParticles.MAGIC_GLINT.get(), sprites -> new FullbrightAnimatedParticle.Factory(sprites, 9));

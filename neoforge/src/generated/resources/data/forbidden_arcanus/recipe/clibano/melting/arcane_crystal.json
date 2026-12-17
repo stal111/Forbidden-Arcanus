@@ -1,0 +1,10 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "ingredient": {
+    "item": "forbidden_arcanus:arcane_crystal"
+  },
+  "result": {
+    "type": "forbidden_arcanus:arcane_crystal",
+    "amount": 9
+  }
+}

@@ -3,6 +3,11 @@ package com.stal111.forbidden_arcanus.common.event;
 import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
+import com.stal111.forbidden_arcanus.common.inventory.wand.WandDeskMenu;
+import com.stal111.forbidden_arcanus.common.item.wand.WandMaterial;
+import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
+import com.stal111.forbidden_arcanus.core.registry.FARegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.CommonComponents;
@@ -41,6 +46,17 @@ public class TooltipEvents {
             return;
         }
 
+        ResourceKey<WandMaterial> materialKey = stack.get(ModDataComponents.PROVIDES_WAND_MATERIAL);
+        if (materialKey != null && event.getEntity() != null && event.getEntity().containerMenu instanceof WandDeskMenu) {
+            registries.lookup(FARegistries.WAND_MATERIAL).flatMap(lookup -> lookup.get(materialKey)).ifPresent(holder -> {
+                WandMaterial material = holder.value();
+                this.expandTooltip(advanced, tooltip, Component.translatable("item.forbidden_arcanus.wand_material.info", Component.translatable("wand_part.forbidden_arcanus." + material.wandPart().getSerializedName())).withStyle(ChatFormatting.BLUE));
+                this.addStat(advanced, tooltip, "damage", material.stats().damage());
+                this.addStat(advanced, tooltip, "projectile_speed", material.stats().projectileSpeed());
+                this.addStat(advanced, tooltip, "accuracy", material.stats().accuracy());
+            });
+        }
+
         EnhancerHelper.getEnhancer(registries, stack).ifPresent(definition -> {
             this.expandTooltip(advanced, tooltip, ENHANCER_COMPONENT);
             this.expandTooltip(advanced, tooltip, CommonComponents.EMPTY);
@@ -50,6 +66,12 @@ public class TooltipEvents {
                 this.expandTooltip(advanced, tooltip, Component.literal(" ").append(test.getValue()).withStyle(DESCRIPTION_FORMAT));
             }
         });
+    }
+
+    private void addStat(boolean advanced, List<Component> tooltip, String stat, float value) {
+        if (value != 0.0F) {
+            this.expandTooltip(advanced, tooltip, Component.translatable("item.forbidden_arcanus.wand_material." + stat, String.format(java.util.Locale.ROOT, "%+.1f", value)).withStyle(value > 0.0F ? ChatFormatting.DARK_GREEN : ChatFormatting.RED));
+        }
     }
 
     private void expandTooltip(boolean advanced, List<Component> tooltip, Component addition) {

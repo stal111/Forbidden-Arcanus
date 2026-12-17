@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "ingredient": {
+    "item": "forbidden_arcanus:rotten_leather"
+  },
+  "result": {
+    "id": "minecraft:leather"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

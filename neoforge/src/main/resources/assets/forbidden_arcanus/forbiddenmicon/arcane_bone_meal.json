@@ -1,0 +1,15 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:arcane_bone_meal",
+  "order": 31,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.arcane_bone_meal.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:arcane_bone_meal"
+    }
+  ]
+}

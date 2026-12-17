@@ -84,14 +84,17 @@ public class CapacityBucketItem extends BucketItem implements CapacityFluidBucke
             return InteractionResultHolder.fail(stack);
         }
 
-        IFluidHandlerItem fluidHandlerItem = FluidUtil.getFluidHandler(stack.copyWithCount(1)).orElseThrow(() -> new IllegalStateException("CapacityBucketItem did not have a fluid handler capability!"));
+        IFluidHandlerItem fluidHandlerItem = FluidUtil.getFluidHandler(stack.copyWithCount(1)).orElse(null);
+        if (fluidHandlerItem == null) {
+            return InteractionResultHolder.pass(stack);
+        }
 
         BlockState state = level.getBlockState(pos);
         FluidState fluid = level.getFluidState(pos);
 
         boolean isEmpty = this.getFluid().isSame(Fluids.EMPTY);
 
-        if ((isEmpty || !this.isFull(stack)) && state.getBlock() instanceof BucketPickup bucketPickup && (!fluid.isEmpty() || bucketPickup instanceof PowderSnowBlock)) {
+        if ((isEmpty || !this.isFull(stack)) && state.getBlock() instanceof BucketPickup bucketPickup && ((!fluid.isEmpty() && fluidHandlerItem.isFluidValid(0, new FluidStack(fluid.getType(), FluidType.BUCKET_VOLUME))) || (isEmpty && bucketPickup instanceof PowderSnowBlock))) {
             ItemStack filledBucket = this.fillBucket(fluidHandlerItem, fluid, bucketPickup, player, level, pos, state);
 
             return InteractionResultHolder.sidedSuccess(ItemUtils.createFilledResult(stack, player, filledBucket), level.isClientSide());

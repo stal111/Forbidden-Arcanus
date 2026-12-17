@@ -41,11 +41,14 @@ public final class ClientPayloadHandler {
         return INSTANCE;
     }
 
-    public void handle(SetClibanoResiduesPayload payload, IPayloadContext context) {
+    public void handle(com.stal111.forbidden_arcanus.common.network.clientbound.InsertMoltenMaterialPayload payload, IPayloadContext context) {
         Player player = context.player();
 
-        if (player.hasContainerOpen() && player.containerMenu instanceof ClibanoMenu menu) {
-            menu.setResidueData(payload.residueAmounts().getResidueTypeAmountMap());
+        if (player.containerMenu instanceof ClibanoMenu menu) {
+            menu.getStoredMaterials().insert(payload.material());
+            if (this.minecraft.screen instanceof com.stal111.forbidden_arcanus.client.gui.screen.ClibanoScreen screen) {
+                screen.getMaterialList().updateSlots();
+            }
         }
     }
 

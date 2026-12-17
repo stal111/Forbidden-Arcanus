@@ -76,12 +76,12 @@ public class EssenceManager implements SerializableComponent {
         this.setEssence(EssenceType.AUREAL, aureal);
     }
 
-    public int getSouls() {
-        return this.getEssence(EssenceType.SOULS);
+    public int getEctoplasm() {
+        return this.getEssence(EssenceType.ECTOPLASM);
     }
 
-    public void setSouls(int souls) {
-        this.setEssence(EssenceType.SOULS, souls);
+    public void setEctoplasm(int souls) {
+        this.setEssence(EssenceType.ECTOPLASM, souls);
     }
 
     public int getBlood() {

@@ -50,7 +50,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
     public static final EnumMap<EssenceType, Integer> SLOT_FROM_ESSENCE_TYPE_MAP = Util.make(new EnumMap<>(EssenceType.class), map -> {
         map.put(EssenceType.AUREAL, 5);
-        map.put(EssenceType.SOULS, 6);
+        map.put(EssenceType.ECTOPLASM, 6);
         map.put(EssenceType.BLOOD, 7);
         map.put(EssenceType.EXPERIENCE, 8);
     });
@@ -87,7 +87,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
                 return switch (index) {
                     case 0 -> manager.getAureal();
-                    case 1 -> manager.getSouls();
+                    case 1 -> manager.getEctoplasm();
                     case 2 -> manager.getBlood();
                     case 3 -> manager.getExperience();
                     default -> 0;
@@ -100,7 +100,7 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
                 switch (index) {
                     case 0 -> manager.setAureal(value);
-                    case 1 -> manager.setSouls(value);
+                    case 1 -> manager.setEctoplasm(value);
                     case 2 -> manager.setBlood(value);
                     case 3 -> manager.setExperience(value);
                 }
@@ -113,8 +113,8 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
         };
 
 
-        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
-            this.forgeLevel = forgeBlock.getLevel();
+        if (state.hasProperty(HephaestusForgeBlock.FORGE_TIER)) {
+            this.forgeLevel = HephaestusForgeBlock.getTier(state);
         }
         this.dataCache = new ForgeDataCache(new ArrayList<>(), ItemStack.EMPTY, List.of());
         this.ritualManager = new RitualManager(this.magicCircleController, this.forgeLevel.getAsInt(), this.dataCache);
@@ -140,6 +140,13 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, HephaestusForgeBlockEntity blockEntity) {
+        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock && forgeBlock.isLegacy() && level instanceof ServerLevel serverLevel) {
+            HephaestusForgeBlock.replaceLegacy(serverLevel, pos, state, blockEntity);
+            return;
+        }
+        if (level.getGameTime() % 20 == 0 && state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
+            forgeBlock.updateState(state, level, pos);
+        }
         for (EssenceType type : EssenceType.values()) {
             int slot = SLOT_FROM_ESSENCE_TYPE_MAP.get(type);
             ItemStack stack = blockEntity.getStack(slot);
@@ -283,6 +290,31 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
 
     public ItemStack getClientMainItem() {
         return this.clientMainItem;
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.@NotNull Builder components) {
+        super.collectImplicitComponents(components);
+        if (this.getEssenceManager().getStorage().values().stream().anyMatch(amount -> amount > 0)) {
+            com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage copy = new com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage();
+            copy.putAll(this.getEssenceManager().getStorage());
+            components.set(com.stal111.forbidden_arcanus.core.init.ModDataComponents.FORGE_ESSENCES.get(), copy);
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.@NotNull DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesStorage stored = input.get(com.stal111.forbidden_arcanus.core.init.ModDataComponents.FORGE_ESSENCES.get());
+        if (stored != null) {
+            stored.forEach((type, amount) -> this.getEssenceManager().setEssence(type, Math.min(amount, this.forgeLevel.getMaxAmount(type)), false));
+        }
+    }
+
+    @Override
+    public void removeComponentsFromTag(@NotNull CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceManager.TAG_ESSENCES);
     }
 
     @Override

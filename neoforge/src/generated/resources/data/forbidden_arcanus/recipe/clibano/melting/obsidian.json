@@ -1,0 +1,11 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "cooking_time": 200,
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
+  "result": {
+    "type": "forbidden_arcanus:obsidian",
+    "amount": 9
+  }
+}

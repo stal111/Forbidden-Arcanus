@@ -1,0 +1,14 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:stellarite_piece",
+  "order": 16,
+  "items": [
+    "forbidden_arcanus:stellarite_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.stellarite_piece.text.1"
+    }
+  ]
+}

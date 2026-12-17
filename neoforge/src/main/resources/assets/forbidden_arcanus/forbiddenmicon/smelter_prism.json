@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:smelter_prism",
+  "order": 65,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.smelter_prism.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:smelter_prism"
+    }
+  ]
+}

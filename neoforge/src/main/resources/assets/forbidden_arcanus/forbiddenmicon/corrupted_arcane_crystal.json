@@ -1,0 +1,18 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:corrupted_arcane_crystal",
+  "order": 24,
+  "items": [
+    "forbidden_arcanus:corrupted_arcane_crystal_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.corrupted_arcane_crystal.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:corrupted_arcane_crystal_block"
+    }
+  ]
+}

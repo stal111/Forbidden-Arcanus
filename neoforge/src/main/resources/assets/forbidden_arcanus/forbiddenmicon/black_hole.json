@@ -1,0 +1,20 @@
+{
+  "category": "blocks",
+  "icon": "forbidden_arcanus:dark_matter",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.black_hole.title",
+  "order": 39,
+  "items": [
+    "forbidden_arcanus:containment_capsule",
+    "forbidden_arcanus:encapsulated_black_hole"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.black_hole.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:containment_capsule"
+    }
+  ]
+}

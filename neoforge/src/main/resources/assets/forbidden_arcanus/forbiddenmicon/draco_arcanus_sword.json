@@ -1,0 +1,52 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:draco_arcanus_sword",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_sword.title",
+  "order": 45,
+  "items": [
+    "forbidden_arcanus:draco_arcanus_staff",
+    "forbidden_arcanus:draco_arcanus_shovel",
+    "forbidden_arcanus:draco_arcanus_pickaxe",
+    "forbidden_arcanus:draco_arcanus_axe",
+    "forbidden_arcanus:draco_arcanus_hoe",
+    "forbidden_arcanus:draco_arcanus_scepter"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_sword.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:draco_arcanus_staff"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_sword"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_shovel"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_pickaxe"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_axe"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_hoe"
+    },
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_sword.text.2"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:draco_arcanus_scepter"
+    }
+  ]
+}

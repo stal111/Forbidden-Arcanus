@@ -1,0 +1,22 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:deorum_ingot",
+  "order": 14,
+  "items": [
+    "forbidden_arcanus:deorum_door",
+    "forbidden_arcanus:deorum_trapdoor",
+    "forbidden_arcanus:deorum_pressure_plate",
+    "forbidden_arcanus:deorum_nugget",
+    "forbidden_arcanus:deorum_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.deorum_ingot.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:deorum_ingot"
+    }
+  ]
+}

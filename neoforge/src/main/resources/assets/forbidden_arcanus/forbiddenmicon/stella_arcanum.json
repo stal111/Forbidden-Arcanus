@@ -1,0 +1,11 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:stella_arcanum",
+  "order": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.stella_arcanum.text.1"
+    }
+  ]
+}

@@ -18,6 +18,5 @@ public class ModFoods {
     public static final FoodProperties BAT_WING = new FoodProperties.Builder().nutrition(3).saturationModifier(0.2F).effect(() -> new MobEffectInstance(MobEffects.POISON, 160, 0), 0.9F).build();
     public static final FoodProperties TENTACLE = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
     public static final FoodProperties COOKED_TENTACLE = new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
-    public static final FoodProperties STRANGE_ROOT = new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build();
 
 }

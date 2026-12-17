@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "###",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "forbidden_arcanus:deorum_ingot"
+    }
+  },
+  "result": {
+    "id": "forbidden_arcanus:deorum_candelabra",
+    "count": 3
+  }
+}

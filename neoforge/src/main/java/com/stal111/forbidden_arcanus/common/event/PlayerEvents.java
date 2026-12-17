@@ -1,5 +1,7 @@
 package com.stal111.forbidden_arcanus.common.event;
 
+import net.minecraft.world.InteractionResult;
+import com.stal111.forbidden_arcanus.common.item.bucket.EdelwoodBucketInteractions;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.entity.attribute.FAAttributes;
 import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
@@ -58,6 +60,12 @@ public class PlayerEvents {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
 
+        if (EdelwoodBucketInteractions.onEntityInteract(player, event.getHand(), event.getTarget())) {
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
+
         if (event.getTarget() instanceof LivingEntity entity && stack.getItem() instanceof QuantumCatcherItem item) {
             event.setCancellationResult(item.onEntityInteract(stack, player, entity));
             event.setCanceled(true);
@@ -82,6 +90,29 @@ public class PlayerEvents {
 
             for (SoulboundInventory.Entry entry : inventory.entries()) {
                 player.getInventory().setItem(entry.slot(), entry.stack());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void onRightClickCauldron(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        net.minecraft.world.level.Level level = event.getLevel();
+        net.minecraft.core.BlockPos pos = event.getPos();
+        if (!level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAULDRON)) {
+            return;
+        }
+        net.minecraft.world.item.ItemStack stack = event.getItemStack();
+        for (com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType type : com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.values()) {
+            if (com.stal111.forbidden_arcanus.common.block.entity.EssenceCauldronBlockEntity.essenceIn(stack, type) > 0) {
+                if (!level.isClientSide()) {
+                    level.setBlockAndUpdate(pos, com.stal111.forbidden_arcanus.core.init.ModBlocks.ESSENCE_CAULDRON.get().defaultBlockState().setValue(com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties.ESSENCE_TYPE, type));
+                    if (level.getBlockEntity(pos) instanceof com.stal111.forbidden_arcanus.common.block.entity.EssenceCauldronBlockEntity blockEntity) {
+                        blockEntity.tryFill(stack, event.getEntity(), event.getHand());
+                    }
+                }
+                event.setCanceled(true);
+                event.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide()));
+                return;
             }
         }
     }

@@ -66,9 +66,14 @@ public class CapacityMilkBucketItem extends MilkBucketItem implements CapacityBu
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity livingEntity) {
-        super.finishUsingItem(stack.copy(), level, livingEntity);
-
-        return this.setFullness(stack, this.getFullness(stack) - 1);
+        if (livingEntity instanceof net.minecraft.server.level.ServerPlayer player) {
+            net.minecraft.advancements.CriteriaTriggers.CONSUME_ITEM.trigger(player, stack);
+            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+        }
+        if (!level.isClientSide()) {
+            livingEntity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
+        }
+        return this.useOnce(stack, livingEntity);
     }
 
     @Override

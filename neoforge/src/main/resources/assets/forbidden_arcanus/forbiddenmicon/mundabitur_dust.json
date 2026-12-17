@@ -1,0 +1,15 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:mundabitur_dust",
+  "order": 15,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.mundabitur_dust.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:mundabitur_dust"
+    }
+  ]
+}

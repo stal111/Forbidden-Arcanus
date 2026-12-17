@@ -1,0 +1,15 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:slimec_pickaxe",
+  "order": 52,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.slimec_pickaxe.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:slimec_pickaxe"
+    }
+  ]
+}

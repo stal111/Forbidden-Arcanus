@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:iron_ingot"
+    },
+    "U": {
+      "item": "forbidden_arcanus:utrem_jar"
+    },
+    "X": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "U#X",
+    "###",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:ecto_blaster"
+  }
+}

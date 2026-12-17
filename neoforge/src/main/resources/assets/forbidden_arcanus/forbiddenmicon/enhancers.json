@@ -1,0 +1,53 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:artisan_relic",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.enhancers.title",
+  "order": 61,
+  "items": [
+    "forbidden_arcanus:crimson_stone",
+    "forbidden_arcanus:elementarium",
+    "forbidden_arcanus:crescent_moon",
+    "forbidden_arcanus:soul_crimson_stone",
+    "forbidden_arcanus:divine_pact",
+    "forbidden_arcanus:maledictus_pact"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.text.1"
+    },
+    {
+      "type": "items",
+      "notes": [
+        {
+          "item": "forbidden_arcanus:artisan_relic",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.artisan_relic"
+        },
+        {
+          "item": "forbidden_arcanus:crimson_stone",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.crimson_stone"
+        },
+        {
+          "item": "forbidden_arcanus:elementarium",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.elementarium"
+        },
+        {
+          "item": "forbidden_arcanus:maledictus_pact",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.maledictus_pact"
+        },
+        {
+          "item": "forbidden_arcanus:crescent_moon",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.crescent_moon"
+        },
+        {
+          "item": "forbidden_arcanus:soul_crimson_stone",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.soul_crimson_stone"
+        },
+        {
+          "item": "forbidden_arcanus:divine_pact",
+          "text": "forbiddenmicon.forbidden_arcanus.entry.enhancers.note.divine_pact"
+        }
+      ]
+    }
+  ]
+}

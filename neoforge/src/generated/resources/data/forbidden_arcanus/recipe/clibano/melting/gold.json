@@ -1,0 +1,10 @@
+{
+  "type": "forbidden_arcanus:clibano_melting",
+  "ingredient": {
+    "tag": "minecraft:gold_ores"
+  },
+  "result": {
+    "type": "forbidden_arcanus:gold",
+    "amount": 9
+  }
+}

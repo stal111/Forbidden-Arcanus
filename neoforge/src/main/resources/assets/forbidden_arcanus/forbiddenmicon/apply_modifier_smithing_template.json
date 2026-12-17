@@ -1,0 +1,16 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:apply_modifier_smithing_template",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.apply_modifier_smithing_template.title",
+  "order": 29,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.apply_modifier_smithing_template.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:apply_modifier_smithing_template"
+    }
+  ]
+}

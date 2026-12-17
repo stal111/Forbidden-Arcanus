@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##"
+  ],
+  "show_notification": true,
+  "key": {
+    "#": {"item": "forbidden_arcanus:deorum_ingot"}
+  },
+  "result": {
+    "id": "forbidden_arcanus:deorum_pressure_plate"
+  }
+}

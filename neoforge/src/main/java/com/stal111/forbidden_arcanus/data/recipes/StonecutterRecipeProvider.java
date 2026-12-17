@@ -32,6 +32,37 @@ public class StonecutterRecipeProvider extends RecipeSubProvider {
         this.add(ModBlocks.POLISHED_SOULLESS_SANDSTONE_SLAB.get(), ModBlocks.SOULLESS_SANDSTONE.get(), 2);
         this.add(ModBlocks.POLISHED_SOULLESS_SANDSTONE_STAIRS.get(), ModBlocks.POLISHED_SOULLESS_SANDSTONE.get());
         this.add(ModBlocks.POLISHED_SOULLESS_SANDSTONE_SLAB.get(), ModBlocks.POLISHED_SOULLESS_SANDSTONE.get(), 2);
+        this.add(ModBlocks.DARKSTONE_SLAB.get(), ModBlocks.DARKSTONE.get(), 2);
+        this.add(ModBlocks.DARKSTONE_STAIRS.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.DARKSTONE_WALL.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_SLAB.get(), ModBlocks.DARKSTONE.get(), 2);
+        this.add(ModBlocks.POLISHED_DARKSTONE_STAIRS.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_WALL.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.CHISELED_POLISHED_DARKSTONE.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.TILED_POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_SLAB.get(), ModBlocks.POLISHED_DARKSTONE.get(), 2);
+        this.add(ModBlocks.POLISHED_DARKSTONE_STAIRS.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_WALL.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.CHISELED_POLISHED_DARKSTONE.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.TILED_POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_SLAB.get(), ModBlocks.DARKSTONE.get(), 2);
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_STAIRS.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_WALL.get(), ModBlocks.DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_SLAB.get(), ModBlocks.POLISHED_DARKSTONE.get(), 2);
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_STAIRS.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_WALL.get(), ModBlocks.POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_SLAB.get(), ModBlocks.POLISHED_DARKSTONE_BRICKS.get(), 2);
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_STAIRS.get(), ModBlocks.POLISHED_DARKSTONE_BRICKS.get());
+        this.add(ModBlocks.POLISHED_DARKSTONE_BRICK_WALL.get(), ModBlocks.POLISHED_DARKSTONE_BRICKS.get());
+        this.add(ModBlocks.TILED_POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.POLISHED_DARKSTONE_BRICKS.get());
+        this.add(ModBlocks.ARCANE_POLISHED_DARKSTONE_SLAB.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE.get(), 2);
+        this.add(ModBlocks.ARCANE_POLISHED_DARKSTONE_STAIRS.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.ARCANE_POLISHED_DARKSTONE_WALL.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.CHISELED_ARCANE_POLISHED_DARKSTONE.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE.get());
+        this.add(ModBlocks.ARCANE_POLISHED_DARKSTONE_PILLAR.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE.get());
     }
 
     private void add(ItemLike result, ItemLike material) {

@@ -21,9 +21,6 @@ package com.stal111.forbidden_arcanus.data.client;
 //        getRemainingBlockItems().removeIf(item -> ((BlockItem) item.get()).getBlock() instanceof ObsidianSkullBlock);
 //
 //        takeBlockItem(this::simpleModel,
-//                ModBlocks.PIXIE_UTREM_JAR,
-//                ModBlocks.CORRUPTED_PIXIE_UTREM_JAR,
-//                ModBlocks.NIPA,
 //                ModBlocks.ARCANE_CRYSTAL_OBELISK,
 //                ModBlocks.CORRUPTED_ARCANE_CRYSTAL_OBELISK,
 //                ModBlocks.DEORUM_CHAIN,
@@ -33,21 +30,17 @@ package com.stal111.forbidden_arcanus.data.client;
 //        );
 //        takeBlockItem(this::simpleModel,
 //                ModItems.EDELWOOD_POWDER_SNOW_BUCKET,
-//                ModItems.STRANGE_ROOT,
-//                ModItems.GOLDEN_ORCHID_SEEDS
 //        );
 //        takeBlockItem(this::simpleModelBlockTexture,
 //                ModBlocks.FUNGYSS,
 //                ModBlocks.GROWING_EDELWOOD,
 //                ModBlocks.EDELWOOD_LADDER,
 //                ModBlocks.YELLOW_ORCHID,
-//                ModBlocks.CHERRY_FLOWER_VINES
 //        );
 //        takeBlockItem(this::withParentInventory,
 //                ModBlocks.FUNGYSS_BLOCK,
 //                ModBlocks.FUNGYSS_BUTTON,
 //                ModBlocks.POLISHED_DARKSTONE_BUTTON,
-//                ModBlocks.CHERRY_LEAF_CARPET
 //        );
 //        takeBlockItem(this::utremJarModel, ModBlocks.UTREM_JAR);
 //        takeBlockItem(this::hephaestusForgeItem, ModBlocks.HEPHAESTUS_FORGE);
@@ -65,13 +58,10 @@ package com.stal111.forbidden_arcanus.data.client;
 //
 //        //Items
 //        Arrays.asList(
-//                ModItems.LENS_OF_VERITATIS,
 //                ModItems.OBSIDIAN_SKULL_SHIELD,
 //                ModItems.QUANTUM_CATCHER,
-//                ModItems.ZOMBIE_ARM,
-//                ModItems.SHINY_ZOMBIE_ARM,
 //                ModItems.SPECTRAL_EYE_AMULET,
-//                ModItems.SOUL_EXTRACTOR
+//                ModItems.ECTO_BLASTER
 //        ).forEach(getRemainingItems()::remove);
 //
 //        takeItem(this::bloodTestTubeModel, ModItems.BLOOD_TEST_TUBE);

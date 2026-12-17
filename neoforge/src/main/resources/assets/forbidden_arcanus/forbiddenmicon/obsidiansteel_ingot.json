@@ -1,0 +1,23 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:obsidiansteel_ingot",
+  "order": 22,
+  "items": [
+    "forbidden_arcanus:obsidiansteel_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.obsidiansteel_ingot.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:obsidiansteel_ingot",
+      "recipe": "forbidden_arcanus:clibano/alloying/obsidiansteel_ingot"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:obsidian_skull"
+    }
+  ]
+}

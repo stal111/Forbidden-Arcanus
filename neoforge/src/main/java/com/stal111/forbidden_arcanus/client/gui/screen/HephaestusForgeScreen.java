@@ -30,10 +30,10 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
     public static final ResourceLocation TEXTURES = ForbiddenArcanus.location("textures/gui/container/hephaestus_forge.png");
 
     public static final List<EssenceBarDefinition> ESSENCE_BAR_DEFINITIONS = ImmutableList.of(
-            new EssenceBarDefinition(EssenceType.AUREAL, 0, 12, 177),
-            new EssenceBarDefinition(EssenceType.SOULS, 1, 24, 183),
-            new EssenceBarDefinition(EssenceType.BLOOD, 2, 148, 189),
-            new EssenceBarDefinition(EssenceType.EXPERIENCE, 3, 160, 195)
+            new EssenceBarDefinition(EssenceType.AUREAL, 0, 11, ForbiddenArcanus.location("container/hephaestus_forge/aureal_bar")),
+            new EssenceBarDefinition(EssenceType.ECTOPLASM, 1, 23, ForbiddenArcanus.location("container/hephaestus_forge/ectoplasm_bar")),
+            new EssenceBarDefinition(EssenceType.BLOOD, 2, 147, ForbiddenArcanus.location("container/hephaestus_forge/blood_bar")),
+            new EssenceBarDefinition(EssenceType.EXPERIENCE, 3, 159, ForbiddenArcanus.location("container/hephaestus_forge/experience_bar"))
     );
 
     public HephaestusForgeScreen(HephaestusForgeMenu menu, Inventory inventory, Component title) {
@@ -64,10 +64,10 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
 
     @Override
     protected void renderBg(@Nonnull GuiGraphics guiGraphics, float partialTicks, int x, int y) {
-        guiGraphics.blit(TEXTURES, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize());
+        guiGraphics.blit(TEXTURES, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.getXSize(), this.getYSize(), 256, 256);
 
-        guiGraphics.blit(TEXTURES, this.getGuiLeft() - 26, this.getGuiTop() + 16, 176, 61, 29, 51);
-        guiGraphics.blit(TEXTURES, this.getGuiLeft() + 172, this.getGuiTop() + 16, 206, 61, 29, 51);
+        guiGraphics.blit(TEXTURES, this.getGuiLeft() - 26, this.getGuiTop() + 16, 176, 61, 29, 51, 256, 256);
+        guiGraphics.blit(TEXTURES, this.getGuiLeft() + 172, this.getGuiTop() + 16, 206, 61, 29, 51, 256, 256);
 
         for (Slot slotItemHandler : this.menu.slots) {
             if (slotItemHandler instanceof EnhancerSlot enhancerSlot) {
@@ -106,7 +106,7 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
         HephaestusForgeLevel level = this.menu.getLevel();
 
         for (EssenceBarDefinition definition : ESSENCE_BAR_DEFINITIONS) {
-            if (x >= definition.x() - 2 && x <= definition.x() + 5) {
+            if (x >= definition.x() - 1 && x <= definition.x() + 6) {
                 guiGraphics.renderTooltip(this.font, definition.buildComponent(data, level), screenX, screenY);
                 break;
             }
@@ -114,17 +114,19 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
     }
 
     private void renderBar(GuiGraphics guiGraphics, EssenceBarDefinition definition, int max) {
-        int ySize = Math.toIntExact(Math.round(32.0F * this.menu.getHephaestusForgeData().get(definition.dataKey()) / max));
-        guiGraphics.blit(TEXTURES, this.getGuiLeft() + definition.x(), this.getGuiTop() + 22 + 32 - ySize, definition.textureX(), 3 + 32 - ySize, 4, ySize);
+        int ySize = max <= 0 ? 0 : Math.min(32, Math.round(32.0F * this.menu.getHephaestusForgeData().get(definition.dataKey()) / max));
+        if (ySize > 0) {
+            guiGraphics.blitSprite(definition.sprite(), 6, 32, 0, 32 - ySize, this.getGuiLeft() + definition.x(), this.getGuiTop() + 22 + 32 - ySize, 6, ySize);
+        }
     }
 
     public void renderEnhancerSlot(EnhancerSlot slot, GuiGraphics guiGraphics, int guiLeft, int guiTop) {
         if (this.menu.isSlotLocked(slot.getSlotIndex())) {
-            guiGraphics.blit(TEXTURES, guiLeft + slot.x - 2, guiTop + slot.y - 2, 176, 40, 20, 20);
+            guiGraphics.blitSprite(ForbiddenArcanus.location("container/locked_slot"), guiLeft + slot.x - 2, guiTop + slot.y - 2, 20, 20);
         }
     }
 
-    private record EssenceBarDefinition(EssenceType type, int dataKey, int x, int textureX) {
+    private record EssenceBarDefinition(EssenceType type, int dataKey, int x, ResourceLocation sprite) {
 
         public int getMaxAmount(HephaestusForgeLevel level) {
             return level.getMaxAmount(this.type);

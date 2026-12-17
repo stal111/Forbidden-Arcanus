@@ -18,6 +18,7 @@
     "MultiPlayerGameModeMixin",
     "ScreenMixin",
     "client.GuiMixin",
+    "client.GuiGraphicsMixin",
     "client.HugeExplosionParticleAccessor",
     "client.MinecraftMixin"
   ],

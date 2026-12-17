@@ -1,0 +1,15 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:runic_stone",
+  "order": 3,
+  "items": [
+    "forbidden_arcanus:runic_deepslate",
+    "forbidden_arcanus:runic_darkstone"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.runic_stone.text.1"
+    }
+  ]
+}

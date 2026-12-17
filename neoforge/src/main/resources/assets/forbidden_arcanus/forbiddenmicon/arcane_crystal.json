@@ -1,0 +1,18 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:arcane_crystal",
+  "order": 1,
+  "items": [
+    "forbidden_arcanus:arcane_crystal_ore",
+    "forbidden_arcanus:deepslate_arcane_crystal_ore",
+    "forbidden_arcanus:arcane_crystal_dust",
+    "forbidden_arcanus:arcane_crystal_dust_speck",
+    "forbidden_arcanus:arcane_crystal_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.arcane_crystal.text.1"
+    }
+  ]
+}

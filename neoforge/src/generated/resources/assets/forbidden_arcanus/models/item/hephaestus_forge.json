@@ -1,0 +1,29 @@
+{
+  "parent": "forbidden_arcanus:block/hephaestus_forge_tier_1",
+  "overrides": [
+    {
+      "model": "forbidden_arcanus:block/hephaestus_forge_tier_2",
+      "predicate": {
+        "forbidden_arcanus:tier": 2.0
+      }
+    },
+    {
+      "model": "forbidden_arcanus:block/hephaestus_forge_tier_3",
+      "predicate": {
+        "forbidden_arcanus:tier": 3.0
+      }
+    },
+    {
+      "model": "forbidden_arcanus:block/hephaestus_forge_tier_4",
+      "predicate": {
+        "forbidden_arcanus:tier": 4.0
+      }
+    },
+    {
+      "model": "forbidden_arcanus:block/hephaestus_forge_tier_5",
+      "predicate": {
+        "forbidden_arcanus:tier": 5.0
+      }
+    }
+  ]
+}

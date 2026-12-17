@@ -1,5 +1,11 @@
 {
   "values": [
-    "minecraft:elytra"
+    "minecraft:elytra",
+    "forbidden_arcanus:deorum_sword",
+    "forbidden_arcanus:deorum_shovel",
+    "forbidden_arcanus:deorum_pickaxe",
+    "forbidden_arcanus:deorum_axe",
+    "forbidden_arcanus:deorum_hoe",
+    "forbidden_arcanus:deorum_blacksmith_gavel"
   ]
 }

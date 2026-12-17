@@ -34,6 +34,9 @@ public class CommonSetup {
 
     public static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+                com.stal111.forbidden_arcanus.common.integration.curios.CuriosCompat.register();
+            }
             ModWoodTypes.registerWoodTypes();
 
             CompostableRegistry.register();

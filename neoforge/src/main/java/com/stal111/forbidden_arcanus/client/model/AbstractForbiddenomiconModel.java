@@ -24,6 +24,10 @@ public abstract class AbstractForbiddenomiconModel<T extends Entity> extends Hie
         this.root = context.bakeLayer(LAYER_LOCATION);
     }
 
+    public AbstractForbiddenomiconModel(ModelPart root) {
+        this.root = root;
+    }
+
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition partDefinition = meshDefinition.getRoot();

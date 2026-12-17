@@ -4,7 +4,6 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFrameBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.ResiduesStorage;
 import com.stal111.forbidden_arcanus.core.init.other.ModPOITypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -69,7 +68,8 @@ public abstract class AbstractClibanoFrameBlock extends Block implements EntityB
 
                 if (blockEntity instanceof ClibanoMainBlockEntity clibanoMainBlockEntity) {
                     player.openMenu(clibanoMainBlockEntity, buffer -> {
-                        ResiduesStorage.STREAM_CODEC.encode(buffer, clibanoMainBlockEntity.getResiduesStorage());
+                        com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage.STREAM_CODEC.encode(buffer, clibanoMainBlockEntity.getStoredMaterials());
+                        com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState.STREAM_CODEC.encode(buffer, clibanoMainBlockEntity.getSelectedSlotState());
                     });
                 }
             });

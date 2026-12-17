@@ -1,0 +1,15 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:dark_nether_star",
+  "order": 25,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.dark_nether_star.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:dark_nether_star"
+    }
+  ]
+}

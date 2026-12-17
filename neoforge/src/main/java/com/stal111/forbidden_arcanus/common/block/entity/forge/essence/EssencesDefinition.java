@@ -14,25 +14,25 @@ import java.util.function.BiConsumer;
  * @author stal111
  * @since 2023-01-04
  */
-public record EssencesDefinition(int aureal, int souls, int blood, int experience) {
+public record EssencesDefinition(int aureal, int ectoplasm, int blood, int experience) {
 
     public static final EssencesDefinition EMPTY = new EssencesDefinition(0, 0, 0, 0);
 
     public static final Codec<EssencesDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("aureal", 0).forGetter(EssencesDefinition::aureal),
-            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("souls", 0).forGetter(EssencesDefinition::souls),
+            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("ectoplasm", 0).forGetter(EssencesDefinition::ectoplasm),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("blood", 0).forGetter(EssencesDefinition::blood),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("experience", 0).forGetter(EssencesDefinition::experience)
     ).apply(instance, EssencesDefinition::new));
 
-    public static EssencesDefinition of(int aureal, int souls, int blood, int experience) {
-        return new EssencesDefinition(aureal, souls, blood, experience);
+    public static EssencesDefinition of(int aureal, int ectoplasm, int blood, int experience) {
+        return new EssencesDefinition(aureal, ectoplasm, blood, experience);
     }
 
     public int get(EssenceType type) {
         return switch (type) {
             case AUREAL -> this.aureal;
-            case SOULS -> this.souls;
+            case ECTOPLASM -> this.ectoplasm;
             case BLOOD -> this.blood;
             case EXPERIENCE -> this.experience;
         };
@@ -62,14 +62,14 @@ public record EssencesDefinition(int aureal, int souls, int blood, int experienc
     }
 
     public EssencesStorage mutable() {
-        return new EssencesStorage(this.aureal, this.souls, this.blood, this.experience);
+        return new EssencesStorage(this.aureal, this.ectoplasm, this.blood, this.experience);
     }
 
     @Override
     public String toString() {
         return "EssencesDefinition{" +
                 "aureal=" + this.aureal +
-                ", souls=" + this.souls +
+                ", ectoplasm=" + this.ectoplasm +
                 ", blood=" + this.blood +
                 ", experience=" + this.experience +
                 '}';

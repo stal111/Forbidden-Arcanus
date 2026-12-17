@@ -1,5 +1,7 @@
 package com.stal111.forbidden_arcanus.data.server.loot;
 
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.clibano.AbstractClibanoFrameBlock;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.valhelsia.valhelsia_core.datagen.ValhelsiaBlockLootTables;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -68,11 +71,12 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.DARKSTONE_PEDESTAL.get());
         this.dropSelf(ModBlocks.MAGNETIZED_DARKSTONE_PEDESTAL.get());
         this.dropSelf(ModBlocks.CLIBANO_CORE.get());
-        this.dropSelf(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get());
-        this.dropSelf(ModBlocks.HEPHAESTUS_FORGE_TIER_2.get());
-        this.dropSelf(ModBlocks.HEPHAESTUS_FORGE_TIER_3.get());
-        this.dropSelf(ModBlocks.HEPHAESTUS_FORGE_TIER_4.get());
-        this.dropSelf(ModBlocks.HEPHAESTUS_FORGE_TIER_5.get());
+        this.dropSelf(ModBlocks.DESK.get());
+        this.dropSelf(ModBlocks.NIPA.get());
+        this.dropOther(ModBlocks.WAND_DESK.get(), ModBlocks.DESK.get());
+        for (Block forge : List.of(ModBlocks.HEPHAESTUS_FORGE.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_1.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_2.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_3.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_4.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_5.get())) {
+            this.add(forge, LootTable.lootTable().withPool(this.applyExplosionCondition(forge, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModBlocks.HEPHAESTUS_FORGE.get()).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState(forge).copy(ModBlockStateProperties.FORGE_TIER)).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(ModDataComponents.FORGE_ESSENCES.get()))))));
+        }
         this.dropSelf(ModBlocks.QUANTUM_CORE.get());
         this.dropSelf(ModBlocks.QUANTUM_INJECTOR.get());
         this.dropSelf(ModBlocks.ARCANE_CRYSTAL_BLOCK.get());
@@ -80,6 +84,7 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.RUNE_BLOCK.get());
         this.dropSelf(ModBlocks.STELLARITE_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_BLOCK.get());
+        this.dropSelf(ModBlocks.STYGIAN_STEEL_BLOCK.get());
         this.dropSelf(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_LANTERN.get());
         this.dropSelf(ModBlocks.DEORUM_SOUL_LANTERN.get());
@@ -135,10 +140,8 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.DEORUM_CHAIN.get());
         this.dropSelf(ModBlocks.YELLOW_ORCHID.get());
         this.dropSelf(ModBlocks.UTREM_JAR.get());
-        //this.dropSelf(ModBlocks.FORBIDDENOMICON.get());
-        //this.dropSelf(ModBlocks.DESK.get());
-        //this.dropSelf(ModBlocks.RESEARCH_DESK.get());
         this.dropSelf(ModBlocks.OBSIDIAN_SKULL.getSkull());
+        this.dropOther(ModBlocks.ESSENCE_CAULDRON.get(), net.minecraft.world.item.Items.CAULDRON);
         this.dropOther(ModBlocks.OBSIDIAN_SKULL.getWallSkull(), ModBlocks.OBSIDIAN_SKULL.getSkull());
         this.dropSelf(ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull());
         this.dropOther(ModBlocks.CRACKED_OBSIDIAN_SKULL.getWallSkull(), ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull());
@@ -169,8 +172,8 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropWhenSilkTouch(ModBlocks.RUNIC_GLASS.get());
         this.dropWhenSilkTouch(ModBlocks.RUNIC_GLASS_PANE.get());
 
-        this.add(ModBlocks.ARCANE_CRYSTAL_ORE.get(), block -> this.createOreDrop(block, ModItems.ARCANE_CRYSTAL.get()));
-        this.add(ModBlocks.DEEPSLATE_ARCANE_CRYSTAL_ORE.get(), block -> this.createOreDrop(block, ModItems.ARCANE_CRYSTAL.get()));
+        this.add(ModBlocks.ARCANE_CRYSTAL_ORE.get(), block -> this.createOreDrop(block, ModItems.ARCANE_CRYSTAL.get()).withPool(LootPool.lootPool().when(this.doesNotHaveSilkTouch()).add(LootItem.lootTableItem(ModItems.ARCANE_CRYSTAL_DUST_SPECK.get()).apply(net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(0.0F, 2.0F))))));
+        this.add(ModBlocks.DEEPSLATE_ARCANE_CRYSTAL_ORE.get(), block -> this.createOreDrop(block, ModItems.ARCANE_CRYSTAL.get()).withPool(LootPool.lootPool().when(this.doesNotHaveSilkTouch()).add(LootItem.lootTableItem(ModItems.ARCANE_CRYSTAL_DUST_SPECK.get()).apply(net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(0.0F, 2.0F))))));
         this.add(ModBlocks.RUNIC_STONE.get(), block -> this.createOreDrop(block, ModItems.RUNE.get()));
         this.add(ModBlocks.RUNIC_DEEPSLATE.get(), block -> this.createOreDrop(block, ModItems.RUNE.get()));
         this.add(ModBlocks.RUNIC_DARKSTONE.get(), block -> this.createOreDrop(block, ModItems.RUNE.get()));
@@ -193,6 +196,25 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
 
         this.dropPottedContents(ModBlocks.POTTED_FUNGYSS.get());
         this.dropPottedContents(ModBlocks.POTTED_AURUM_SAPLING.get());
+        this.dropSelf(ModBlocks.ARCANE_DARK_STONE.get());
+        this.dropSelf(ModBlocks.CANDLE_LAMP.get());
+        this.dropOther(ModBlocks.STONE_CANDELABRA.get(), ModItems.STONE_CANDELABRA.get());
+        this.dropOther(ModBlocks.WALL_STONE_CANDELABRA.get(), ModItems.STONE_CANDELABRA.get());
+        this.dropOther(ModBlocks.HANGING_STONE_CANDELABRA.get(), ModItems.STONE_CANDELABRA.get());
+        this.dropOther(ModBlocks.IRON_CANDELABRA.get(), ModItems.IRON_CANDELABRA.get());
+        this.dropOther(ModBlocks.WALL_IRON_CANDELABRA.get(), ModItems.IRON_CANDELABRA.get());
+        this.dropOther(ModBlocks.HANGING_IRON_CANDELABRA.get(), ModItems.IRON_CANDELABRA.get());
+        this.dropOther(ModBlocks.DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
+        this.dropOther(ModBlocks.WALL_DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
+        this.dropOther(ModBlocks.HANGING_DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
+        this.dropSelf(ModBlocks.ASTERITE_BLOCK.get());
+        this.add(ModBlocks.ASTERITE_DEBRIS.get(), block -> this.createOreDrop(block, ModItems.ASTERITE_CHUNK.get()));
+        this.dropSelf(ModBlocks.STYGIAN_STEEL_BLOCK.get());
+        this.dropSelf(ModBlocks.GILDED_DARKSTONE.get());
+        this.dropSelf(ModBlocks.ARCANE_CHISELED_DARKSTONE.get());
+        this.dropSelf(ModBlocks.RUNIC_CHISELED_POLISHED_DARKSTONE.get());
+        this.dropSelf(ModBlocks.ARCANE_POLISHED_DARKSTONE_ROD.get());
+        this.dropSelf(ModBlocks.DEORUM_PRESSURE_PLATE.get());
         this.dropPottedContents(ModBlocks.POTTED_GROWING_EDELWOOD.get());
         this.dropPottedContents(ModBlocks.POTTED_YELLOW_ORCHID.get());
     }

@@ -2,8 +2,8 @@
   "essences": {
     "aureal": 700,
     "blood": 405,
-    "experience": 370,
-    "souls": 5
+    "ectoplasm": 5,
+    "experience": 370
   },
   "forge_tier": 2,
   "inputs": [
@@ -16,7 +16,7 @@
     {
       "amount": 2,
       "ingredient": {
-        "item": "forbidden_arcanus:obsidiansteel_ingot"
+        "item": "forbidden_arcanus:stygian_steel_ingot"
       }
     }
   ],

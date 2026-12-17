@@ -1,0 +1,12 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:aureal_bottle",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.essences.title",
+  "order": 59,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.essences.text.1"
+    }
+  ]
+}

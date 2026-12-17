@@ -1,0 +1,40 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:magic_wand",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.magic_wand.title",
+  "order": 44,
+  "items": [
+    "forbidden_arcanus:oak_wand",
+    "forbidden_arcanus:spruce_wand",
+    "forbidden_arcanus:birch_wand",
+    "forbidden_arcanus:jungle_wand",
+    "forbidden_arcanus:acacia_wand",
+    "forbidden_arcanus:dark_oak_wand",
+    "forbidden_arcanus:mangrove_wand",
+    "forbidden_arcanus:cherry_wand",
+    "forbidden_arcanus:bamboo_wand",
+    "forbidden_arcanus:crimson_wand",
+    "forbidden_arcanus:warped_wand",
+    "forbidden_arcanus:aurum_wand",
+    "forbidden_arcanus:edelwood_wand",
+    "forbidden_arcanus:desk"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.magic_wand.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:magic_wand"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:oak_wand"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:desk"
+    }
+  ]
+}

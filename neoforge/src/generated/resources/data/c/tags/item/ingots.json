@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:ingots/deorum",
-    "#c:ingots/obsidiansteel"
+    "#c:ingots/stygian_steel",
+    "#c:ingots/obsidiansteel",
+    "forbidden_arcanus:asterite_ingot"
   ]
 }

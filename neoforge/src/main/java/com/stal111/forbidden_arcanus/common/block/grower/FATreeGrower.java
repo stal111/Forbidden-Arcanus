@@ -1,5 +1,8 @@
 package com.stal111.forbidden_arcanus.common.block.grower;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.core.init.world.ModConfiguredFeatures;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
@@ -17,4 +20,5 @@ public class FATreeGrower {
             Optional.of(ModConfiguredFeatures.AURUM),
             Optional.empty()
     );
+
 }

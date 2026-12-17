@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "asterite_ingot",
+  "ingredients": [
+    {
+      "item": "forbidden_arcanus:asterite_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "forbidden_arcanus:asterite_ingot"
+  }
+}
