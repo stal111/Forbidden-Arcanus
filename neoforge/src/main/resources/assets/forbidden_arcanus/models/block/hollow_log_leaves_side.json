@@ -1,0 +1,28 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#leaves"
+	},
+	"elements": [
+		{
+			"name": "leaves_0",
+			"from": [8, 5, -8],
+			"to": [8, 13, 0],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [8, 0, 16, 8], "texture": "#leaves", "cullface": "north"},
+				"west": {"uv": [16, 0, 8, 8], "texture": "#leaves", "cullface": "north"}
+			}
+		},
+		{
+			"name": "leaves_1",
+			"from": [8, 7, -8],
+			"to": [8, 15, 0],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [8, 8, 0, 16], "texture": "#leaves", "cullface": "north"},
+				"west": {"uv": [0, 8, 8, 16], "texture": "#leaves", "cullface": "north"}
+			}
+		}
+	]
+}

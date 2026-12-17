@@ -123,7 +123,6 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         addBlock(ModBlocks.FUNGYSS_STEM, "Fungyss Stem")
         addBlock(ModBlocks.AURUM_LOG, "Aurum Log")
         addBlock(ModBlocks.EDELWOOD_LOG, "Edelwood Log")
-        addBlock(ModBlocks.CARVED_EDELWOOD_LOG, "Carved Edelwood Log")
         addBlock(ModBlocks.EDELWOOD_BRANCH, "Edelwood Branch")
         addBlock(ModBlocks.STRIPPED_AURUM_LOG, "Stripped Aurum Log")
         addBlock(ModBlocks.FUNGYSS_HYPHAE, "Fungyss Hyphae")

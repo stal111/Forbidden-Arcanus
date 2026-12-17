@@ -81,7 +81,6 @@ class ModBlockLoot(
         dropSelf(ModBlocks.FUNGYSS_STEM.get())
         dropSelf(ModBlocks.AURUM_LOG.get())
         dropSelf(ModBlocks.EDELWOOD_LOG.get())
-        dropSelf(ModBlocks.CARVED_EDELWOOD_LOG.get())
         dropSelf(ModBlocks.STRIPPED_AURUM_LOG.get())
         dropSelf(ModBlocks.FUNGYSS_HYPHAE.get())
         dropSelf(ModBlocks.AURUM_WOOD.get())

@@ -121,20 +121,20 @@ object ModTextureMapping {
             .put(TextureSlot.INSIDE, getBlockTexture(block, EDELWOOD_LOG, "_inside"))
     }
 
-    fun edelwoodLogWithFace(leaves: Boolean): TextureMapping {
+    fun edelwoodLogCarved(): TextureMapping {
         val block: Block = ModBlocks.EDELWOOD_LOG.get()
 
-        val mapping = TextureMapping()
-            .put(ModTextureSlots.LOG, getBlockTexture(block, EDELWOOD_LOG))
+        return TextureMapping()
+            .put(ModTextureSlots.LOG, getBlockTexture(block, EDELWOOD_LOG, "_face"))
             .put(TextureSlot.TOP, getBlockTexture(block, EDELWOOD_LOG, "_top"))
             .put(TextureSlot.INSIDE, getBlockTexture(block, EDELWOOD_LOG, "_inside"))
-            .put(TextureSlot.FRONT, getBlockTexture(block, EDELWOOD_LOG, "_face"))
+    }
 
-        if (leaves) {
-            mapping.put(ModTextureSlots.LEAVES, getBlockTexture(block, EDELWOOD_LOG, "_leaves"))
-        }
+    fun edelwoodLogLeaves(): TextureMapping {
+        val block: Block = ModBlocks.EDELWOOD_LOG.get()
 
-        return mapping
+        return TextureMapping()
+            .put(ModTextureSlots.LEAVES, getBlockTexture(block, EDELWOOD_LOG, "_leaves"))
     }
 
     fun getBlockTexture(block: Block): Material {

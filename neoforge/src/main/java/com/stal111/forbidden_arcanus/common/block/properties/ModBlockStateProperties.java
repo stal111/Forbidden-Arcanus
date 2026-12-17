@@ -22,6 +22,10 @@ public class ModBlockStateProperties {
     public static final BooleanProperty OILY = BooleanProperty.create("oily");
     public static final BooleanProperty LEAVES = BooleanProperty.create("leaves");
     public static final BooleanProperty MIRRORED = BooleanProperty.create("mirrored");
+    public static final BooleanProperty CARVED_0 = BooleanProperty.create("carved_0");
+    public static final BooleanProperty CARVED_1 = BooleanProperty.create("carved_1");
+    public static final BooleanProperty CARVED_2 = BooleanProperty.create("carved_2");
+    public static final BooleanProperty CARVED_3 = BooleanProperty.create("carved_3");
 
     public static final IntegerProperty AGE_6 = IntegerProperty.create("age", 0, 6);
 

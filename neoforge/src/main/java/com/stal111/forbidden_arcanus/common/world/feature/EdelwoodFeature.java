@@ -3,6 +3,7 @@ package com.stal111.forbidden_arcanus.common.world.feature;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.stal111.forbidden_arcanus.common.block.EdelwoodLogBlock;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -71,9 +72,11 @@ public record EdelwoodFeature(
             this.setBlock(level, mutable, log);
         }
 
-        BlockState carvedLog = ModBlocks.CARVED_EDELWOOD_LOG.get().defaultBlockState()
-                .setValue(ModBlockStateProperties.LEAVES, true)
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+        BlockState carvedLog = EdelwoodLogBlock.setCarved(
+                log.setValue(ModBlockStateProperties.LEAVES, true),
+                facing,
+                true
+        );
 
         mutable.setWithOffset(pos, 0, height - 1, 0);
         this.setBlock(level, mutable, carvedLog);

@@ -1,4 +1,4 @@
-// 26.4	2026-12-16T16:07:48.9202212	forbidden_arcanus-global/Registries for Reloadable (forbidden_arcanus[0]): [forbidden_arcanus]
+// 26.4	2026-12-17T16:37:15.3664967	forbidden_arcanus-global/Registries for Reloadable (forbidden_arcanus[0]): [forbidden_arcanus]
 7720bb8c698623213c52588c26b823df5cb35a50 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_crystal_from_arcane_crystal_block.json
 a7c959fcaf9385ad6cab25f846a82b027003fe17 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_edelwood_planks.json
 dc7e857513b35a92c9a029d39ce2eedd71d07a78 data/forbidden_arcanus/advancement/recipes/building_blocks/arcane_polished_darkstone_pillar.json
@@ -194,7 +194,6 @@ b064a18c028230a1c40fc08a9455766b1a10e555 data/forbidden_arcanus/loot_table/block
 d5cd3622dd750e36e4497f77cf442c3326338ea5 data/forbidden_arcanus/loot_table/blocks/aurum_trapdoor.json
 4a722f6369293c66c137a6e620a8df2bb1a3e8e7 data/forbidden_arcanus/loot_table/blocks/aurum_wood.json
 5f96b6f8b32ce0557adb619ffd3efe250ddb0e2d data/forbidden_arcanus/loot_table/blocks/black_hole.json
-dc9804bfbeb376b855d7f271fa39085c26837bbc data/forbidden_arcanus/loot_table/blocks/carved_edelwood_log.json
 bfabc886362840d283116234462ce2e15a915034 data/forbidden_arcanus/loot_table/blocks/chiseled_arcane_polished_darkstone.json
 7dd60be91ddb6a90de34b532d7f01c18d5c41a8c data/forbidden_arcanus/loot_table/blocks/chiseled_polished_darkstone.json
 4d0a3ab66a67fec0df42d152621051f70b6553dd data/forbidden_arcanus/loot_table/blocks/clibano_center.json

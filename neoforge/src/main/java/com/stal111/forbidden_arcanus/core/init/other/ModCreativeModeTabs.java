@@ -103,7 +103,6 @@ public class ModCreativeModeTabs {
                             output.accept(ModBlocks.FUNGYSS_STEM.get());
                             output.accept(ModBlocks.AURUM_LOG.get());
                             output.accept(ModBlocks.EDELWOOD_LOG.get());
-                            output.accept(ModBlocks.CARVED_EDELWOOD_LOG.get());
                             output.accept(ModBlocks.EDELWOOD_BRANCH.get());
                             output.accept(ModBlocks.STRIPPED_AURUM_LOG.get());
                             output.accept(ModBlocks.FUNGYSS_HYPHAE.get());

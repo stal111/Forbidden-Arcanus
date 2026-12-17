@@ -13,7 +13,6 @@ public class ModFlammables {
 
         registerLog(ModBlocks.AURUM_LOG.get());
         registerLog(ModBlocks.EDELWOOD_LOG.get());
-        registerLog(ModBlocks.CARVED_EDELWOOD_LOG.get());
         registerLog(ModBlocks.STRIPPED_AURUM_LOG.get());
         registerLog(ModBlocks.AURUM_WOOD.get());
         registerLog(ModBlocks.STRIPPED_AURUM_WOOD.get());

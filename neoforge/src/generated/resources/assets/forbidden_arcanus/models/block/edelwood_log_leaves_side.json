@@ -1,0 +1,6 @@
+{
+  "parent": "forbidden_arcanus:block/hollow_log_leaves_side",
+  "textures": {
+    "leaves": "forbidden_arcanus:block/edelwood_log/edelwood_log_leaves"
+  }
+}

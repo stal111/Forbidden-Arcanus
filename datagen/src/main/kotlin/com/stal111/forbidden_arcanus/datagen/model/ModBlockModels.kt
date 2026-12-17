@@ -3,6 +3,7 @@ package com.stal111.forbidden_arcanus.datagen.model
 import com.stal111.forbidden_arcanus.ForbiddenArcanus
 import com.stal111.forbidden_arcanus.client.renderer.special.EssenceUtremJarSpecialRenderer
 import com.stal111.forbidden_arcanus.common.block.DeskBlock
+import com.stal111.forbidden_arcanus.common.block.EdelwoodLogBlock
 import com.stal111.forbidden_arcanus.common.block.HephaestusForgeBlock
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeTier
 import com.stal111.forbidden_arcanus.common.block.pedestal.PedestalBlock
@@ -14,7 +15,8 @@ import com.stal111.forbidden_arcanus.data.FABlockFamilies
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.clibanoCore
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.desk
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.edelwoodLog
-import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.edelwoodLogWithFace
+import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.edelwoodLogCarved
+import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.edelwoodLogLeaves
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.emissiveCube
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.emissiveLayerCube
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.forbiddenomicon
@@ -22,7 +24,9 @@ import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.hephaestusF
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.pedestal
 import com.stal111.forbidden_arcanus.datagen.model.ModTextureMapping.utremJar
 import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.BlockModelGenerators.condition
 import net.minecraft.client.data.models.BlockModelGenerators.plainVariant
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
 import net.minecraft.client.data.models.blockstates.PropertyDispatch
 import net.minecraft.client.data.models.model.*
@@ -149,7 +153,6 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
                 ModBlocks.STRIPPED_AURUM_WOOD.get()
             )
         this.createHollowLog(ModBlocks.EDELWOOD_LOG.get())
-        this.createHollowLogWithFace(ModBlocks.CARVED_EDELWOOD_LOG.get())
         this.createEdelwoodBranch()
         defaultGenerators.createFarmland(ModBlocks.MAGICAL_FARMLAND.get(),
             Material(ForbiddenArcanus.identifier("block/magical_dirt")),
@@ -497,35 +500,66 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
     }
 
     private fun createHollowLog(block: Block) {
-        val textureMapping = edelwoodLog()
-        val model = plainVariant(ModModelTemplates.HOLLOW_LOG.create(block, textureMapping, this.modelOutput))
+        val logTextures = edelwoodLog()
+        val carvedTextures = edelwoodLogCarved()
+        val leavesTextures = edelwoodLogLeaves()
 
-        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, model))
-    }
+        // Full model used for the item model
+        ModModelTemplates.HOLLOW_LOG.create(block, logTextures, this.modelOutput)
 
-    private fun createHollowLogWithFace(block: Block) {
-        val textureMapping = edelwoodLogWithFace(false)
-        val textureMappingWithLeaves = edelwoodLogWithFace(true)
+        val wall = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL.createWithSuffix(block, "_wall", logTextures, this.modelOutput))
+        val wallCarved = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL.createWithSuffix(block, "_wall_carved", carvedTextures, this.modelOutput))
+        val wallHorizontal = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL.createWithSuffix(block, "_wall_horizontal", logTextures, this.modelOutput))
+        val wallHorizontalCarved = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL.createWithSuffix(block, "_wall_horizontal_carved", carvedTextures, this.modelOutput))
+        val leavesSide = plainVariant(ModModelTemplates.HOLLOW_LOG_LEAVES_SIDE.createWithSuffix(block, "_leaves_side", leavesTextures, this.modelOutput))
 
-        val model = plainVariant(ModModelTemplates.HOLLOW_LOG_FACE.create(block, textureMapping, this.modelOutput))
-        val modelWithLaves = plainVariant(
-            ModModelTemplates.HOLLOW_LOG_FACE_AND_LEAVES.createWithSuffix(
-                block,
-                "_leaves",
-                textureMappingWithLeaves,
-                this.modelOutput
-            )
+        val generator = MultiPartGenerator.multiPart(block)
+
+        val yRotations = listOf(
+            BlockModelGenerators.NOP,
+            BlockModelGenerators.Y_ROT_90,
+            BlockModelGenerators.Y_ROT_180,
+            BlockModelGenerators.Y_ROT_270
         )
-        this.blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(block)
-                .with(
-                    BlockModelGenerators.createBooleanModelDispatch(
-                        ModBlockStateProperties.LEAVES,
-                        modelWithLaves,
-                        model
-                    )
-                ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        for (i in 0..3) {
+            val carved = EdelwoodLogBlock.CARVED_SIDES[i]
+            val rot = yRotations[i]
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Y).term(carved, false), wall.with(rot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Y).term(carved, true), wallCarved.with(rot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Y).term(carved, false).term(EdelwoodLogBlock.LEAVES, true), leavesSide.with(rot))
+        }
+
+        val zSides = listOf(
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_270) to BlockModelGenerators.X_ROT_270,
+            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_180) to BlockModelGenerators.Y_ROT_90,
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90) to BlockModelGenerators.X_ROT_90,
+            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.NOP) to BlockModelGenerators.Y_ROT_270
         )
+        for (i in 0..3) {
+            val carved = EdelwoodLogBlock.CARVED_SIDES[i]
+            val (wallSpec, leavesRot) = zSides[i]
+            val (plainWall, carvedWall, wallRot) = wallSpec
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Z).term(carved, false), plainWall.with(wallRot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Z).term(carved, true), carvedWall.with(wallRot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Z).term(carved, false).term(EdelwoodLogBlock.LEAVES, true), leavesSide.with(leavesRot))
+        }
+
+        val xSides = listOf(
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_270.then(BlockModelGenerators.Y_ROT_90)) to BlockModelGenerators.X_ROT_270,
+            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_270) to BlockModelGenerators.Y_ROT_180,
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_90)) to BlockModelGenerators.X_ROT_90,
+            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_90) to BlockModelGenerators.NOP
+        )
+        for (i in 0..3) {
+            val carved = EdelwoodLogBlock.CARVED_SIDES[i]
+            val (wallSpec, leavesRot) = xSides[i]
+            val (plainWall, carvedWall, wallRot) = wallSpec
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.X).term(carved, false), plainWall.with(wallRot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.X).term(carved, true), carvedWall.with(wallRot))
+            generator.with(condition().term(RotatedPillarBlock.AXIS, Direction.Axis.X).term(carved, false).term(EdelwoodLogBlock.LEAVES, true), leavesSide.with(leavesRot))
+        }
+
+        this.blockStateOutput.accept(generator)
     }
 
     private fun createEdelwoodBranch() {

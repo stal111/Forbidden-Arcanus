@@ -22,7 +22,7 @@ class ModBlockItemTagsProvider(
             ModBlocks.STRIPPED_AURUM_LOG.get(),
             ModBlocks.STRIPPED_AURUM_WOOD.get()
         )
-        this.tag(edelwoodLogs).add(ModBlocks.EDELWOOD_LOG.get(), ModBlocks.CARVED_EDELWOOD_LOG.get())
+        this.tag(edelwoodLogs).add(ModBlocks.EDELWOOD_LOG.get())
         this.tag(BlockItemTags.LOGS).addTag(fungyssStems, mysterywoodLogs, edelwoodLogs)
 
         this.tag(BlockItemTags.PLANKS).add(

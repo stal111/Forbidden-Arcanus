@@ -1,7 +1,374 @@
 {
-  "variants": {
-    "": {
-      "model": "forbidden_arcanus:block/edelwood_log"
+  "multipart": [
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall"
+      },
+      "when": {
+        "axis": "y",
+        "carved_0": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved"
+      },
+      "when": {
+        "axis": "y",
+        "carved_0": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side"
+      },
+      "when": {
+        "axis": "y",
+        "carved_0": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "y": 90
+      },
+      "when": {
+        "axis": "y",
+        "carved_1": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "y": 90
+      },
+      "when": {
+        "axis": "y",
+        "carved_1": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 90
+      },
+      "when": {
+        "axis": "y",
+        "carved_1": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "y": 180
+      },
+      "when": {
+        "axis": "y",
+        "carved_2": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "y": 180
+      },
+      "when": {
+        "axis": "y",
+        "carved_2": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 180
+      },
+      "when": {
+        "axis": "y",
+        "carved_2": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "y": 270
+      },
+      "when": {
+        "axis": "y",
+        "carved_3": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "y": 270
+      },
+      "when": {
+        "axis": "y",
+        "carved_3": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 270
+      },
+      "when": {
+        "axis": "y",
+        "carved_3": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "x": 270
+      },
+      "when": {
+        "axis": "z",
+        "carved_0": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "x": 270
+      },
+      "when": {
+        "axis": "z",
+        "carved_0": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "x": 270
+      },
+      "when": {
+        "axis": "z",
+        "carved_0": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal",
+        "y": 180
+      },
+      "when": {
+        "axis": "z",
+        "carved_1": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved",
+        "y": 180
+      },
+      "when": {
+        "axis": "z",
+        "carved_1": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "carved_1": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "carved_2": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "carved_2": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "carved_2": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal"
+      },
+      "when": {
+        "axis": "z",
+        "carved_3": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved"
+      },
+      "when": {
+        "axis": "z",
+        "carved_3": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 270
+      },
+      "when": {
+        "axis": "z",
+        "carved_3": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "x": 270,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_0": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "x": 270,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_0": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "x": 270
+      },
+      "when": {
+        "axis": "x",
+        "carved_0": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal",
+        "y": 270
+      },
+      "when": {
+        "axis": "x",
+        "carved_1": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved",
+        "y": 270
+      },
+      "when": {
+        "axis": "x",
+        "carved_1": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "y": 180
+      },
+      "when": {
+        "axis": "x",
+        "carved_1": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_2": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_2": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side",
+        "x": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_2": "false",
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal",
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_3": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved",
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "carved_3": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forbidden_arcanus:block/edelwood_log_leaves_side"
+      },
+      "when": {
+        "axis": "x",
+        "carved_3": "false",
+        "leaves": "true"
+      }
     }
-  }
+  ]
 }

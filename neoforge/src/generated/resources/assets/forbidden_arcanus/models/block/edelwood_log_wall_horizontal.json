@@ -1,7 +1,6 @@
 {
-  "parent": "forbidden_arcanus:block/hollow_log_face",
+  "parent": "forbidden_arcanus:block/hollow_log_wall_horizontal",
   "textures": {
-    "front": "forbidden_arcanus:block/edelwood_log/edelwood_log_face",
     "inside": "forbidden_arcanus:block/edelwood_log/edelwood_log_inside",
     "log": "forbidden_arcanus:block/edelwood_log/edelwood_log",
     "top": "forbidden_arcanus:block/edelwood_log/edelwood_log_top"
