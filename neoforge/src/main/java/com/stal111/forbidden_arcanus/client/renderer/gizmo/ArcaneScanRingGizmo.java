@@ -38,9 +38,7 @@ public record ArcaneScanRingGizmo(
         float radiusEase = 1.0F - inv * inv * inv;
 
         float fadeIn = Math.clamp(progress / 0.12F, 0.0F, 1.0F);
-        float fadeOut = progress < 0.45F
-                ? 1.0F
-                : Math.clamp(1.0F - (progress - 0.45F) / 0.55F, 0.0F, 1.0F);
+        float fadeOut = progress < 0.45F ? 1.0F : Math.clamp(1.0F - (progress - 0.45F) / 0.55F, 0.0F, 1.0F);
         float alpha = fadeIn * fadeOut * fadeOut;
 
         if (alpha <= 0.01F) {

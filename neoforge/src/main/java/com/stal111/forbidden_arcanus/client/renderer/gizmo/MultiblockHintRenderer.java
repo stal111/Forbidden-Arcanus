@@ -21,6 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -46,19 +47,14 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
             return;
         }
 
-        Optional<MultiblockPattern.Placement> placement = pattern.findBestPlacement(level, anchorPos, preferredForwards);
+        Optional<MultiblockPattern.Evaluation> evaluation = pattern.evaluate(level, anchorPos, preferredForwards);
 
-        if (placement.isEmpty()) {
+        if (evaluation.isEmpty()) {
             this.clear();
             return;
         }
 
-        List<MultiblockPattern.Mismatch> mismatches = pattern.findMismatches(level, anchorPos, placement.get());
-
-        if (mismatches.isEmpty()) {
-            this.clear();
-            return;
-        }
+        List<MultiblockPattern.Mismatch> mismatches = evaluation.get().mismatches();
 
         float maxHorizontalDist = 0.0F;
 
@@ -76,7 +72,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
                 originPos.immutable(),
                 anchorPos.immutable(),
                 anchorBlock,
-                placement.get(),
+                evaluation.get().placement(),
                 Util.getMillis(),
                 scanRadius,
                 mismatches
@@ -253,7 +249,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         private final BlockPos originPos;
         private final BlockPos anchorPos;
         private final Block anchorBlock;
-        private final MultiblockPattern.Placement placement;
+        private final UpwardsBlockPattern.Placement placement;
         private final long pinnedAtMillis;
         private final float scanRadius;
         private List<MultiblockPattern.Mismatch> currentMismatches;
@@ -264,7 +260,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
                 BlockPos originPos,
                 BlockPos anchorPos,
                 Block anchorBlock,
-                MultiblockPattern.Placement placement,
+                UpwardsBlockPattern.Placement placement,
                 long pinnedAtMillis,
                 float scanRadius,
                 List<MultiblockPattern.Mismatch> currentMismatches
