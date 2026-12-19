@@ -6,7 +6,9 @@ import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProper
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -64,6 +66,11 @@ public class EssenceCauldronBlock extends Block implements EntityBlock {
     }
 
     @Override
+    protected VoxelShape getEntityInsideCollisionShape(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
+        return SHAPE_INSIDE;
+    }
+
+    @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         return Items.CAULDRON.getDefaultInstance();
     }
@@ -83,6 +90,15 @@ public class EssenceCauldronBlock extends Block implements EntityBlock {
     }
 
     @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof EssenceCauldronBlockEntity blockEntity) {
+            return Mth.ceil(blockEntity.getEssenceStorage().getFillPercentage() * 15.0F);
+        }
+
+        return 0;
+    }
+
+    @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return false;
     }
@@ -91,7 +107,7 @@ public class EssenceCauldronBlock extends Block implements EntityBlock {
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (level instanceof ServerLevel serverLevel && entity instanceof ItemEntity itemEntity && itemEntity.verticalCollisionBelow && itemEntity.tickCount % 4 == 0) {
             level.getBlockEntity(pos, ModBlockEntities.ESSENCE_CAULDRON.get()).ifPresent(blockEntity -> {
-                blockEntity.tryTransformItem(serverLevel, itemEntity.getItem());
+                blockEntity.tryTransformItem(serverLevel, itemEntity);
             });
         }
 
