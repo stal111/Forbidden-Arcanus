@@ -511,6 +511,8 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
         val wallCarved = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL.createWithSuffix(block, "_wall_carved", carvedTextures, this.modelOutput))
         val wallHorizontal = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL.createWithSuffix(block, "_wall_horizontal", logTextures, this.modelOutput))
         val wallHorizontalCarved = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL.createWithSuffix(block, "_wall_horizontal_carved", carvedTextures, this.modelOutput))
+        val wallHorizontalFlipped = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL_FLIPPED.createWithSuffix(block, "_wall_horizontal_flipped", logTextures, this.modelOutput))
+        val wallHorizontalFlippedCarved = plainVariant(ModModelTemplates.HOLLOW_LOG_WALL_HORIZONTAL_FLIPPED.createWithSuffix(block, "_wall_horizontal_flipped_carved", carvedTextures, this.modelOutput))
         val leavesSide = plainVariant(ModModelTemplates.HOLLOW_LOG_LEAVES_SIDE.createWithSuffix(block, "_leaves_side", leavesTextures, this.modelOutput))
 
         val generator = MultiPartGenerator.multiPart(block)
@@ -531,8 +533,8 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
 
         val zSides = listOf(
             Triple(wall, wallCarved, BlockModelGenerators.X_ROT_270) to BlockModelGenerators.X_ROT_270,
-            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_180) to BlockModelGenerators.Y_ROT_90,
-            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90) to BlockModelGenerators.X_ROT_90,
+            Triple(wallHorizontalFlipped, wallHorizontalFlippedCarved, BlockModelGenerators.Y_ROT_180) to BlockModelGenerators.Y_ROT_90,
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_180)) to BlockModelGenerators.X_ROT_90,
             Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.NOP) to BlockModelGenerators.Y_ROT_270
         )
         for (i in 0..3) {
@@ -546,8 +548,8 @@ class ModBlockModels(private val defaultGenerators: BlockModelGenerators) : Bloc
 
         val xSides = listOf(
             Triple(wall, wallCarved, BlockModelGenerators.X_ROT_270.then(BlockModelGenerators.Y_ROT_90)) to BlockModelGenerators.X_ROT_270,
-            Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_270) to BlockModelGenerators.Y_ROT_180,
-            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_90)) to BlockModelGenerators.X_ROT_90,
+            Triple(wallHorizontalFlipped, wallHorizontalFlippedCarved, BlockModelGenerators.Y_ROT_270) to BlockModelGenerators.Y_ROT_180,
+            Triple(wall, wallCarved, BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_270)) to BlockModelGenerators.X_ROT_90,
             Triple(wallHorizontal, wallHorizontalCarved, BlockModelGenerators.Y_ROT_90) to BlockModelGenerators.NOP
         )
         for (i in 0..3) {

@@ -1,0 +1,40 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#log"
+	},
+	"elements": [
+		{
+			"name": "outer",
+			"from": [0, 0, 0],
+			"to": [2, 16, 16],
+			"faces": {
+				"west": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#log", "cullface": "west"}
+			}
+		},
+		{
+			"name": "inner",
+			"from": [0, 2, 0],
+			"to": [2, 14, 16],
+			"faces": {
+				"east": {"uv": [2, 0, 14, 16], "rotation": 270, "texture": "#inside"}
+			}
+		},
+		{
+			"name": "north_rim",
+			"from": [0, 2, 0],
+			"to": [2, 16, 16],
+			"faces": {
+				"north": {"uv": [14, 0, 16, 14], "texture": "#top", "cullface": "north"}
+			}
+		},
+		{
+			"name": "south_rim",
+			"from": [0, 0, 0],
+			"to": [2, 14, 16],
+			"faces": {
+				"south": {"uv": [0, 2, 2, 16], "texture": "#top", "cullface": "south"}
+			}
+		}
+	]
+}

@@ -51,6 +51,10 @@ object ModModelTemplates {
         "hollow_log_wall_horizontal",
         TextureSlot.INSIDE, ModTextureSlots.LOG, TextureSlot.TOP
     )
+    val HOLLOW_LOG_WALL_HORIZONTAL_FLIPPED = create(
+        "hollow_log_wall_horizontal_flipped",
+        TextureSlot.INSIDE, ModTextureSlots.LOG, TextureSlot.TOP
+    )
     val HOLLOW_LOG_LEAVES_SIDE = create("hollow_log_leaves_side", ModTextureSlots.LEAVES)
 
     fun create(name: String, vararg textureSlots: TextureSlot): ModelTemplate {

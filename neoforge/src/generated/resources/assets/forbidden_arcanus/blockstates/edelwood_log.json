@@ -154,7 +154,7 @@
     },
     {
       "apply": {
-        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal",
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_flipped",
         "y": 180
       },
       "when": {
@@ -164,7 +164,7 @@
     },
     {
       "apply": {
-        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved",
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_flipped_carved",
         "y": 180
       },
       "when": {
@@ -186,7 +186,8 @@
     {
       "apply": {
         "model": "forbidden_arcanus:block/edelwood_log_wall",
-        "x": 90
+        "x": 90,
+        "y": 180
       },
       "when": {
         "axis": "z",
@@ -196,7 +197,8 @@
     {
       "apply": {
         "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
-        "x": 90
+        "x": 90,
+        "y": 180
       },
       "when": {
         "axis": "z",
@@ -278,7 +280,7 @@
     },
     {
       "apply": {
-        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal",
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_flipped",
         "y": 270
       },
       "when": {
@@ -288,7 +290,7 @@
     },
     {
       "apply": {
-        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_carved",
+        "model": "forbidden_arcanus:block/edelwood_log_wall_horizontal_flipped_carved",
         "y": 270
       },
       "when": {
@@ -311,7 +313,7 @@
       "apply": {
         "model": "forbidden_arcanus:block/edelwood_log_wall",
         "x": 90,
-        "y": 90
+        "y": 270
       },
       "when": {
         "axis": "x",
@@ -322,7 +324,7 @@
       "apply": {
         "model": "forbidden_arcanus:block/edelwood_log_wall_carved",
         "x": 90,
-        "y": 90
+        "y": 270
       },
       "when": {
         "axis": "x",
