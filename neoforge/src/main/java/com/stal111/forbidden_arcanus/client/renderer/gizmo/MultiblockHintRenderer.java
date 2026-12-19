@@ -1,5 +1,6 @@
 package com.stal111.forbidden_arcanus.client.renderer.gizmo;
 
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHint;
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import com.stal111.forbidden_arcanus.core.init.ModParticles;
@@ -12,8 +13,11 @@ import net.minecraft.gizmos.Gizmos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.jspecify.annotations.Nullable;
@@ -128,14 +132,57 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
             return;
         }
 
+        BlockState focusedBlock = resolveFocusedBlock(player, mismatches);
+
         for (MultiblockPattern.Mismatch mismatch : mismatches) {
             float distance = (float) Math.sqrt(blueprint.originPos.distSqr(mismatch.pos()));
             float delaySeconds = Math.min(distance * RIPPLE_DELAY_SECONDS_PER_BLOCK, MAX_RIPPLE_DELAY_SECONDS);
             MultiblockHintStyle style = MultiblockHintStyle.of(mismatch.hint());
+            MultiblockHintGizmo.Focus focus = resolveFocus(mismatch, focusedBlock);
 
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, MultiblockHintGizmo.Pass.FOREGROUND));
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, focus, MultiblockHintGizmo.Pass.FOREGROUND));
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, focus, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
         }
+    }
+
+    private static @Nullable BlockState resolveFocusedBlock(LocalPlayer player, List<MultiblockPattern.Mismatch> mismatches) {
+        BlockState mainHand = blockStateOf(player.getMainHandItem());
+        if (mainHand != null && anyMatches(mismatches, mainHand)) {
+            return mainHand;
+        }
+
+        BlockState offHand = blockStateOf(player.getOffhandItem());
+        if (offHand != null && anyMatches(mismatches, offHand)) {
+            return offHand;
+        }
+
+        return null;
+    }
+
+    private static @Nullable BlockState blockStateOf(ItemStack stack) {
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            return blockItem.getBlock().defaultBlockState();
+        }
+        return null;
+    }
+
+    private static boolean anyMatches(List<MultiblockPattern.Mismatch> mismatches, BlockState state) {
+        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+            if (mismatch.matchesBlock(state)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static MultiblockHintGizmo.Focus resolveFocus(MultiblockPattern.Mismatch mismatch, @Nullable BlockState focusedBlock) {
+        if (focusedBlock == null || mismatch.hint() == MultiblockHint.AIR) {
+            return MultiblockHintGizmo.Focus.NORMAL;
+        }
+
+        return mismatch.matchesBlock(focusedBlock)
+                ? MultiblockHintGizmo.Focus.EMPHASIZED
+                : MultiblockHintGizmo.Focus.DIMMED;
     }
 
     private void emitScanRing(BlockPos originPos, float radius) {

@@ -16,6 +16,7 @@ public record MultiblockHintGizmo(
         boolean occupied,
         long pinnedAtMillis,
         float rippleDelaySeconds,
+        Focus focus,
         Pass pass
 ) implements Gizmo {
 
@@ -68,23 +69,23 @@ public record MultiblockHintGizmo(
     }
 
     private void emitForeground(GizmoPrimitives primitives, Vec3 center, double fillHalf, double frameHalf, float activeSeconds, float alpha) {
-        int fillColor = ARGB.multiplyAlpha(this.style.fillColor(), alpha);
+        int fillColor = scaleAlpha(this.style.fillColor(), alpha * this.focus.fillAlphaScale);
         AABB fillBox = AABB.ofSize(center, fillHalf * 2.0, fillHalf * 2.0, fillHalf * 2.0);
         new CuboidGizmo(fillBox, GizmoStyle.fill(fillColor), false).emit(primitives, 1.0F);
 
-        int strokeColor = ARGB.multiplyAlpha(this.style.strokeColor(), alpha);
-        emitCornerBrackets(primitives, center, frameHalf, strokeColor, FOREGROUND_LINE_WIDTH);
-        emitMotif(primitives, this.style.motif(), center, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH);
+        int strokeColor = scaleAlpha(this.style.strokeColor(), alpha * this.focus.strokeAlphaScale);
+        emitCornerBrackets(primitives, center, frameHalf, strokeColor, FOREGROUND_LINE_WIDTH * this.focus.lineWidthScale);
+        emitMotif(primitives, this.style.motif(), center, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH * this.focus.lineWidthScale);
 
-        if (!this.occupied) {
+        if (!this.occupied && this.focus != Focus.DIMMED) {
             this.emitRisingMotes(primitives, center, fillHalf, activeSeconds, alpha);
         }
     }
 
     private void emitXray(GizmoPrimitives primitives, Vec3 center, double frameHalf, float alpha) {
-        int xrayColor = ARGB.multiplyAlpha(this.style.strokeColor(), alpha * this.style.xrayAlphaScale());
-        emitCornerBrackets(primitives, center, frameHalf, xrayColor, XRAY_LINE_WIDTH);
-        emitMotif(primitives, this.style.motif(), center, frameHalf, xrayColor, XRAY_MOTIF_WIDTH);
+        int xrayColor = scaleAlpha(this.style.strokeColor(), alpha * this.style.xrayAlphaScale() * this.focus.xrayAlphaScale);
+        emitCornerBrackets(primitives, center, frameHalf, xrayColor, XRAY_LINE_WIDTH * this.focus.lineWidthScale);
+        emitMotif(primitives, this.style.motif(), center, frameHalf, xrayColor, XRAY_MOTIF_WIDTH * this.focus.lineWidthScale);
     }
 
     private void emitRisingMotes(GizmoPrimitives primitives, Vec3 center, double half, float activeSeconds, float alpha) {
@@ -177,9 +178,32 @@ public record MultiblockHintGizmo(
         }
     }
 
+    private static int scaleAlpha(int color, float factor) {
+        float alpha = Math.clamp(ARGB.alphaFloat(color) * factor, 0.0F, 0.99F);
+        return ARGB.color(alpha, color);
+    }
+
     private static float easeOutCubic(float t) {
         float inv = 1.0F - t;
         return 1.0F - inv * inv * inv;
+    }
+
+    public enum Focus {
+        NORMAL(1.0F, 1.0F, 1.0F, 1.0F),
+        EMPHASIZED(1.12F, 1.45F, 1.25F, 1.18F),
+        DIMMED(0.32F, 0.25F, 0.35F, 0.85F);
+
+        private final float strokeAlphaScale;
+        private final float fillAlphaScale;
+        private final float xrayAlphaScale;
+        private final float lineWidthScale;
+
+        Focus(float strokeAlphaScale, float fillAlphaScale, float xrayAlphaScale, float lineWidthScale) {
+            this.strokeAlphaScale = strokeAlphaScale;
+            this.fillAlphaScale = fillAlphaScale;
+            this.xrayAlphaScale = xrayAlphaScale;
+            this.lineWidthScale = lineWidthScale;
+        }
     }
 
     public enum Pass {
