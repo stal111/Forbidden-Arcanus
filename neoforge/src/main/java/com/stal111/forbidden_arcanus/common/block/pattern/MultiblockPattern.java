@@ -5,9 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
+import net.minecraft.world.level.block.state.predicate.BlockStatePredicate;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
@@ -25,19 +27,22 @@ public final class MultiblockPattern {
     private final boolean symmetric;
     private final MultiblockHint[][][] hints;
     private final @Nullable Predicate<BlockState>[][][] statePredicates;
+    private final @Nullable Block[][][] expectedBlocks;
 
     private MultiblockPattern(
             UpwardsBlockPattern pattern,
             List<Vec3i> anchors,
             boolean symmetric,
             MultiblockHint[][][] hints,
-            @Nullable Predicate<BlockState>[][][] statePredicates
+            @Nullable Predicate<BlockState>[][][] statePredicates,
+            @Nullable Block[][][] expectedBlocks
     ) {
         this.pattern = pattern;
         this.anchors = anchors;
         this.symmetric = symmetric;
         this.hints = hints;
         this.statePredicates = statePredicates;
+        this.expectedBlocks = expectedBlocks;
     }
 
     public static Builder builder() {
@@ -169,7 +174,8 @@ public final class MultiblockPattern {
                                 worldPos,
                                 hint != null ? hint : MultiblockHint.DARKSTONE,
                                 !block.getState().isAir(),
-                                statePredicate != null ? statePredicate : _ -> false
+                                statePredicate != null ? statePredicate : _ -> false,
+                                this.expectedBlocks[z][y][x]
                         ));
                     }
                 }
@@ -198,7 +204,13 @@ public final class MultiblockPattern {
     public record Placement(Vec3i anchor, Direction forwards) {
     }
 
-    public record Mismatch(BlockPos pos, MultiblockHint hint, boolean occupied, Predicate<BlockState> expectedState) {
+    public record Mismatch(
+            BlockPos pos,
+            MultiblockHint hint,
+            boolean occupied,
+            Predicate<BlockState> expectedState,
+            @Nullable Block expectedBlock
+    ) {
 
         public boolean matchesBlock(BlockState state) {
             return this.hint != MultiblockHint.AIR && this.expectedState.test(state);
@@ -210,6 +222,7 @@ public final class MultiblockPattern {
         private final List<String[]> aisles = new ArrayList<>();
         private final Map<Character, Predicate<BlockState>> predicates = new HashMap<>();
         private final Map<Character, MultiblockHint> symbolHints = new HashMap<>();
+        private final Map<Character, Block> symbolBlocks = new HashMap<>();
         private final List<Vec3i> anchors = new ArrayList<>();
         private boolean symmetric;
 
@@ -219,6 +232,11 @@ public final class MultiblockPattern {
         public Builder aisle(String... aisle) {
             this.aisles.add(aisle);
             return this;
+        }
+
+        public Builder where(char symbol, Block block, MultiblockHint hint) {
+            this.symbolBlocks.put(symbol, block);
+            return this.where(symbol, BlockStatePredicate.forBlock(block), hint);
         }
 
         public Builder where(char symbol, Predicate<BlockState> predicate, MultiblockHint hint) {
@@ -258,6 +276,7 @@ public final class MultiblockPattern {
             MultiblockHint[][][] hints = new MultiblockHint[depth][height][width];
             @SuppressWarnings("unchecked")
             Predicate<BlockState>[][][] statePredicates = new Predicate[depth][height][width];
+            Block[][][] expectedBlocks = new Block[depth][height][width];
 
             for (int z = 0; z < depth; z++) {
                 String[] aisle = this.aisles.get(z);
@@ -267,11 +286,12 @@ public final class MultiblockPattern {
                         char symbol = row.charAt(x);
                         hints[z][y][x] = this.symbolHints.get(symbol);
                         statePredicates[z][y][x] = this.predicates.get(symbol);
+                        expectedBlocks[z][y][x] = this.symbolBlocks.get(symbol);
                     }
                 }
             }
 
-            return new MultiblockPattern(pattern, List.copyOf(this.anchors), this.symmetric, hints, statePredicates);
+            return new MultiblockPattern(pattern, List.copyOf(this.anchors), this.symmetric, hints, statePredicates, expectedBlocks);
         }
     }
 }

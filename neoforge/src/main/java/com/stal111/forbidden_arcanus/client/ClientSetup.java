@@ -77,6 +77,8 @@ public class ClientSetup {
         MultiblockHintRenderer multiblockHintRenderer = new MultiblockHintRenderer();
         MultiblockHints.setRenderer(multiblockHintRenderer);
         NeoForge.EVENT_BUS.addListener(multiblockHintRenderer::onClientTick);
+
+        FLYING_LABELS.add(new MultiblockFlyingLabel(multiblockHintRenderer));
     }
 
     private void registerCosmetics() {

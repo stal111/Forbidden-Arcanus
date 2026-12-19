@@ -339,6 +339,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("tooltip", "action.cast_spell", "Cast Spell")
         add("tooltip", "action.catch", "Catch")
         add("tooltip", "action.fire_protection", "Per Second on Fire")
+        add("tooltip", "multiblock.must_be_empty", "Must be empty")
 
         add("attribute.name.generic.aureal_regeneration", "Aureal Regeneration")
 

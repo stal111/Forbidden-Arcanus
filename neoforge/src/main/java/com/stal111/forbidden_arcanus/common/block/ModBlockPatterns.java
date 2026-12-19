@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import net.minecraft.world.level.block.state.predicate.BlockPredicate;
-import net.minecraft.world.level.block.state.predicate.BlockStatePredicate;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 
 /**
@@ -30,10 +29,10 @@ public class ModBlockPatterns {
             .aisle(" ~#~~~#~ ", " PAPPPAP ")
             .aisle(" ~~~#~~~ ", " PPPAPPP ")
             .aisle("   ~~~   ", "   PPP   ")
-            .where('^', BlockStatePredicate.forBlock(Blocks.SMITHING_TABLE), MultiblockHint.DARKSTONE)
-            .where('A', BlockStatePredicate.forBlock(ModBlocks.GILDED_CHISELED_POLISHED_DARKSTONE.get()), MultiblockHint.GILDED)
-            .where('C', BlockStatePredicate.forBlock(ModBlocks.CHISELED_ARCANE_POLISHED_DARKSTONE.get()), MultiblockHint.ARCANE)
-            .where('P', BlockStatePredicate.forBlock(ModBlocks.POLISHED_DARKSTONE.get()), MultiblockHint.DARKSTONE)
+            .where('^', Blocks.SMITHING_TABLE, MultiblockHint.DARKSTONE)
+            .where('A', ModBlocks.GILDED_CHISELED_POLISHED_DARKSTONE.get(), MultiblockHint.GILDED)
+            .where('C', ModBlocks.CHISELED_ARCANE_POLISHED_DARKSTONE.get(), MultiblockHint.ARCANE)
+            .where('P', ModBlocks.POLISHED_DARKSTONE.get(), MultiblockHint.DARKSTONE)
             .where('~', BlockBehaviour.BlockStateBase::isAir, MultiblockHint.AIR)
             .where('#', state -> state.is(ModTags.Blocks.PEDESTALS) || state.isAir(), MultiblockHint.AIR)
             .anchor(4, 0, 4).symmetric().build();
@@ -48,24 +47,24 @@ public class ModBlockPatterns {
             .aisle(" PAPPPAP ")
             .aisle(" PPPAPPP ")
             .aisle("   PPP   ")
-            .where('A', BlockStatePredicate.forBlock(ModBlocks.GILDED_CHISELED_POLISHED_DARKSTONE.get()), MultiblockHint.GILDED)
-            .where('C', BlockStatePredicate.forBlock(ModBlocks.CHISELED_ARCANE_POLISHED_DARKSTONE.get()), MultiblockHint.ARCANE)
-            .where('P', BlockStatePredicate.forBlock(ModBlocks.POLISHED_DARKSTONE.get()), MultiblockHint.DARKSTONE)
+            .where('A', ModBlocks.GILDED_CHISELED_POLISHED_DARKSTONE.get(), MultiblockHint.GILDED)
+            .where('C', ModBlocks.CHISELED_ARCANE_POLISHED_DARKSTONE.get(), MultiblockHint.ARCANE)
+            .where('P', ModBlocks.POLISHED_DARKSTONE.get(), MultiblockHint.DARKSTONE)
             .anchor(4, 0, 4).symmetric().build();
 
     public static final MultiblockPattern ARCANE_CRYSTAL_OBELISK_PATTERN = MultiblockPattern.builder()
             .aisle("#", "#", "X")
-            .where('#', BlockStatePredicate.forBlock(ModBlocks.ARCANE_CRYSTAL_BLOCK.get()), MultiblockHint.ARCANE)
-            .where('X', BlockStatePredicate.forBlock(ModBlocks.ARCANE_POLISHED_DARKSTONE.get()), MultiblockHint.DARKSTONE)
+            .where('#', ModBlocks.ARCANE_CRYSTAL_BLOCK.get(), MultiblockHint.ARCANE)
+            .where('X', ModBlocks.ARCANE_POLISHED_DARKSTONE.get(), MultiblockHint.DARKSTONE)
             .anchor(0, 2, 0).anchor(0, 1, 0).anchor(0, 0, 0).symmetric().build();
 
     public static final MultiblockPattern CLIBANO_COMBUSTION_BASE = MultiblockPattern.builder()
             .aisle("PBP", "BBB", "PBP")
             .aisle("BBB", "BAB", "BBB")
             .aisle("PBP", "BCB", "PBP")
-            .where('P', BlockStatePredicate.forBlock(ModBlocks.POLISHED_DARKSTONE.get()), MultiblockHint.DARKSTONE)
-            .where('B', BlockStatePredicate.forBlock(ModBlocks.POLISHED_DARKSTONE_BRICKS.get()), MultiblockHint.DARKSTONE_BRICKS)
-            .where('C', BlockStatePredicate.forBlock(ModBlocks.CLIBANO_CORE.get()), MultiblockHint.DARKSTONE)
+            .where('P', ModBlocks.POLISHED_DARKSTONE.get(), MultiblockHint.DARKSTONE)
+            .where('B', ModBlocks.POLISHED_DARKSTONE_BRICKS.get(), MultiblockHint.DARKSTONE_BRICKS)
+            .where('C', ModBlocks.CLIBANO_CORE.get(), MultiblockHint.DARKSTONE)
             .where('A', BlockBehaviour.BlockStateBase::isAir, MultiblockHint.AIR)
             .anchor(1, 1, 2).build();
 

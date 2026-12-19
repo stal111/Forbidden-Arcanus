@@ -306,5 +306,6 @@
   "tooltip.forbidden_arcanus.action.fire_protection": "Per Second on Fire",
   "tooltip.forbidden_arcanus.essence.cost_description": "(%s)",
   "tooltip.forbidden_arcanus.essence.cost_format": "%s %s",
-  "tooltip.forbidden_arcanus.essence.storage_format": "%s/%s"
+  "tooltip.forbidden_arcanus.essence.storage_format": "%s/%s",
+  "tooltip.forbidden_arcanus.multiblock.must_be_empty": "Must be empty"
 }

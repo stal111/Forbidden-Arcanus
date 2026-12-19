@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.client.ClientSetup;
 import com.stal111.forbidden_arcanus.client.gui.label.BlockFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.EntityFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.FlyingLabel;
+import com.stal111.forbidden_arcanus.client.gui.label.WorldFlyingLabel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -59,6 +60,10 @@ public class FlyingLabelOverlay implements HudLayer {
             } else if (hitResult instanceof EntityHitResult result) {
                 components = this.collectComponents(EntityFlyingLabel.class, stack, result);
             }
+        }
+
+        if (components.isEmpty()) {
+            components = this.collectComponents(WorldFlyingLabel.class, stack, hitResult);
         }
 
         float delta = Math.min(guiGraphics.deltaTracker().getRealtimeDeltaTicks(), 3.0F);
