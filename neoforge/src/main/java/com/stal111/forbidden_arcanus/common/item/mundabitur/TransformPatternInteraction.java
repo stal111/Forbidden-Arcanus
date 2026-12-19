@@ -44,9 +44,7 @@ public abstract class TransformPatternInteraction implements MundabiturInteracti
     }
 
     private void highlightMismatches(TransformPatternContext context) {
-        if (context.level().isClientSide()) {
-            MultiblockHints.togglePin(context.level(), this.pattern, context.pos(), context.pos(), context.clickedFace());
-        }
+        MultiblockHints.togglePin(context.level(), this.pattern, context.pos(), context.clickedFace());
     }
 
     protected abstract void transform(TransformPatternContext context, BlockPattern.BlockPatternMatch match);

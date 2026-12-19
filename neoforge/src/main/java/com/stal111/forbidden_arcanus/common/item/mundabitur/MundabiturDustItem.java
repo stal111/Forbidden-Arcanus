@@ -66,9 +66,9 @@ public class MundabiturDustItem extends Item {
         for (MundabiturInteraction<T> interaction : interactions) {
             switch (interaction.prepare(context)) {
                 case MundabiturInteraction.Result.Success(var action) -> {
-                    if (level.isClientSide()) {
-                        MultiblockHints.clear();
-                    } else {
+                    MultiblockHints.clear(level);
+
+                    if (!level.isClientSide()) {
                         action.run();
 
                         stack.consume(1, player);

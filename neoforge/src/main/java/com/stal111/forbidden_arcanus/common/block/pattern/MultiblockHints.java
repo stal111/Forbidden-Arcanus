@@ -31,11 +31,23 @@ public final class MultiblockHints {
         MultiblockHints.renderer = renderer;
     }
 
+    public static void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos pos, @Nullable Direction preferredForwards) {
+        togglePin(level, pattern, pos, pos, preferredForwards);
+    }
+
     public static void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+        if (!level.isClientSide()) {
+            return;
+        }
+
         renderer.togglePin(level, pattern, originPos, anchorPos, preferredForwards);
     }
 
-    public static void clear() {
+    public static void clear(Level level) {
+        if (!level.isClientSide()) {
+            return;
+        }
+
         renderer.clear();
     }
 

@@ -138,18 +138,16 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         state = this.updateState(state, level, pos);
 
         if (state.getValue(ACTIVATED)) {
-            if (level.isClientSide()) {
-                MultiblockHints.clear();
-            } else if (level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
+            MultiblockHints.clear(level);
+
+            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
                 player.openMenu(blockEntity);
             }
 
             return InteractionResult.SUCCESS;
         }
 
-        if (level.isClientSide()) {
-            MultiblockHints.togglePin(level, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, pos, pos.below(), result.getDirection());
-        }
+        MultiblockHints.togglePin(level, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, pos, pos.below(), result.getDirection());
 
         return InteractionResult.SUCCESS;
     }
