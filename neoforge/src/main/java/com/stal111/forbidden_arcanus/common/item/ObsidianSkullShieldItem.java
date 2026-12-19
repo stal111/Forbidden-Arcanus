@@ -41,7 +41,7 @@ public class ObsidianSkullShieldItem extends ShieldItem {
 
     @Override
     public boolean isValidRepairItem(@NotNull ItemStack toRepair, @NotNull ItemStack repair) {
-        return repair.is(ModItems.STYGIAN_STEEL_INGOT.get()) || super.isValidRepairItem(toRepair, repair);
+        return repair.is(ModItems.OBSIDIANSTEEL_INGOT.get()) || super.isValidRepairItem(toRepair, repair);
     }
 
     @Override

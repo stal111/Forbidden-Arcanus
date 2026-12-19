@@ -71,7 +71,7 @@ public class CraftingRecipeProvider extends RecipeSubProvider {
 
         this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DARKSTONE_PEDESTAL.get(), builder -> builder.pattern("###").pattern(" * ").pattern("XXX").define('#', ModBlocks.ARCANE_POLISHED_DARKSTONE_SLAB.get()).define('*', ModBlocks.ARCANE_POLISHED_DARKSTONE_PILLAR.get()).define('X', ModBlocks.POLISHED_DARKSTONE.get()).unlockedBy(this, ModBlocks.POLISHED_DARKSTONE.get()));
 
-        this.shaped(RecipeCategory.MISC, ModItems.DARK_NETHER_STAR, builder -> builder.pattern(" # ").pattern("#X#").pattern(" # ").define('#', ModItems.STYGIAN_STEEL_INGOT).define('X', Items.NETHER_STAR).unlockedBy(this, ModItems.STYGIAN_STEEL_INGOT).unlockedBy(this, Items.NETHER_STAR));
+        this.shaped(RecipeCategory.MISC, ModItems.DARK_NETHER_STAR, builder -> builder.pattern(" # ").pattern("#X#").pattern(" # ").define('#', ModItems.OBSIDIANSTEEL_INGOT).define('X', Items.NETHER_STAR).unlockedBy(this, ModItems.OBSIDIANSTEEL_INGOT).unlockedBy(this, Items.NETHER_STAR));
         this.shaped(RecipeCategory.MISC, ModItems.DEORUM_INGOT, builder -> builder.pattern("#*#").pattern("MXM").pattern("#*#").define('#', Items.CHARCOAL).define('X', Items.GOLD_INGOT).define('M', ModItems.MUNDABITUR_DUST).define('*', ModItems.ARCANE_CRYSTAL_DUST).unlockedBy(this, Items.GOLD_INGOT).unlockedBy(this, ModItems.ARCANE_CRYSTAL_DUST).unlockedBy(this, ModItems.MUNDABITUR_DUST));
 
         this.shaped(RecipeCategory.DECORATIONS, ModBlocks.DEORUM_CHAIN.get(), builder -> builder.pattern("#").pattern("X").pattern("#").define('#', ModTags.Items.DEORUM_NUGGETS).define('X', ModTags.Items.DEORUM_INGOTS).unlockedBy(this, RecipePart.of(ModTags.Items.DEORUM_INGOTS)).unlockedBy(this, RecipePart.of(ModTags.Items.DEORUM_NUGGETS)));
@@ -98,7 +98,7 @@ public class CraftingRecipeProvider extends RecipeSubProvider {
         this.shapeless(RecipeCategory.MISC, ModItems.TEST_TUBE, builder -> builder.requires(Items.GLASS_BOTTLE).requires(ModItems.RUNE).unlockedBy("has_item", has(ModItems.RUNE)));
         this.shapeless(RecipeCategory.MISC, ModItems.MUNDABITUR_DUST, 4, builder -> builder.requires(ModItems.ARCANE_CRYSTAL_DUST).requires(Items.REDSTONE).requires(Items.BLAZE_POWDER).requires(Items.BONE_MEAL).requires(Items.PHANTOM_MEMBRANE).requires(Items.GUNPOWDER).unlockedBy("has_arcane_crystal_dust", has(ModItems.ARCANE_CRYSTAL_DUST)).unlockedBy("has_redstone", has(Items.REDSTONE)).unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER)).unlockedBy("has_bone_meal", has(Items.BONE_MEAL)).unlockedBy("has_phantom_membrane", has(Items.PHANTOM_MEMBRANE)).unlockedBy("has_gunpowder", has(Items.GUNPOWDER)));
         this.shapeless(RecipeCategory.MISC, ModItems.WAX, 2, builder -> builder.requires(Items.HONEY_BOTTLE).requires(Items.SLIME_BALL).unlockedBy("has_honey_bottle", has(Items.HONEY_BOTTLE)).unlockedBy("has_slime_ball", has(Items.SLIME_BALL)));
-        this.shapeless(RecipeCategory.MISC, ModItems.CORRUPTI_DUST, 4, builder -> builder.requires(ModItems.STYGIAN_STEEL_INGOT).requires(Items.BLAZE_POWDER).requires(Items.NETHER_WART).requires(ModItems.ARCANE_CRYSTAL_DUST).requires(ModItems.ENDER_PEARL_FRAGMENT).unlockedBy("has_stygian_steel_ingot", has(ModItems.STYGIAN_STEEL_INGOT)).unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER)).unlockedBy("has_nether_wart", has(Items.NETHER_WART)).unlockedBy("has_arcane_crystal_dust", has(ModItems.ARCANE_CRYSTAL_DUST)).unlockedBy("has_ender_pearl_fragment", has(ModItems.ENDER_PEARL_FRAGMENT)));
+        this.shapeless(RecipeCategory.MISC, ModItems.CORRUPTI_DUST, 4, builder -> builder.requires(ModItems.OBSIDIANSTEEL_INGOT).requires(Items.BLAZE_POWDER).requires(Items.NETHER_WART).requires(ModItems.ARCANE_CRYSTAL_DUST).requires(ModItems.ENDER_PEARL_FRAGMENT).unlockedBy("has_obsidiansteel_ingot", has(ModItems.OBSIDIANSTEEL_INGOT)).unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER)).unlockedBy("has_nether_wart", has(Items.NETHER_WART)).unlockedBy("has_arcane_crystal_dust", has(ModItems.ARCANE_CRYSTAL_DUST)).unlockedBy("has_ender_pearl_fragment", has(ModItems.ENDER_PEARL_FRAGMENT)));
         this.shapeless(RecipeCategory.MISC, ModBlocks.OBSIDIAN_SKULL.getSkull(), builder -> builder.requires(ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull()).requires(ModItems.OBSIDIANSTEEL_INGOT, 2).unlockedBy("has_cracked_obsidian_skull", has(ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull())).unlockedBy("has_obsidiansteel_ingot", has(ModItems.OBSIDIANSTEEL_INGOT)), "obsidian_skull_from_cracked_obsidian_skull");
         this.shapeless(RecipeCategory.MISC, ModBlocks.CRACKED_OBSIDIAN_SKULL.getSkull(), builder -> builder.requires(ModBlocks.FRAGMENTED_OBSIDIAN_SKULL.getSkull()).requires(ModItems.OBSIDIANSTEEL_INGOT, 2).unlockedBy("has_fragmented_obsidian_skull", has(ModBlocks.FRAGMENTED_OBSIDIAN_SKULL.getSkull())).unlockedBy("has_obsidiansteel_ingot", has(ModItems.OBSIDIANSTEEL_INGOT)));
         this.shapeless(RecipeCategory.MISC, ModBlocks.FRAGMENTED_OBSIDIAN_SKULL.getSkull(), builder -> builder.requires(ModBlocks.FADING_OBSIDIAN_SKULL.getSkull()).requires(ModItems.OBSIDIANSTEEL_INGOT, 2).unlockedBy("has_fading_obsidian_skull", has(ModBlocks.FADING_OBSIDIAN_SKULL.getSkull())).unlockedBy("has_obsidiansteel_ingot", has(ModItems.OBSIDIANSTEEL_INGOT)));
@@ -134,10 +134,8 @@ public class CraftingRecipeProvider extends RecipeSubProvider {
         this.addStonecutterRecipe(ModBlocks.TILED_POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.POLISHED_DARKSTONE.get());
         this.addStonecutterRecipe(ModBlocks.TILED_POLISHED_DARKSTONE_BRICKS.get(), ModBlocks.POLISHED_DARKSTONE_BRICKS.get());
 
-        this.storageRecipe(ModItems.STYGIAN_STEEL_INGOT.get(), ModBlocks.STYGIAN_STEEL_BLOCK.get(), "stygian_steel_ingot", null);
         this.storageRecipe(ModItems.OBSIDIANSTEEL_INGOT.get(), ModBlocks.OBSIDIANSTEEL_BLOCK.get(), "obsidiansteel_ingot", null);
         this.storageRecipe(ModItems.DEORUM_INGOT.get(), ModBlocks.DEORUM_BLOCK.get(), "deorum_ingot", null);
-        this.storageRecipe(ModItems.ASTERITE_INGOT.get(), ModBlocks.ASTERITE_BLOCK.get(), "asterite_ingot", null);
         this.storageRecipe(ModItems.DEORUM_NUGGET.get(), ModItems.DEORUM_INGOT.get(), null, "deorum_ingot");
         this.storageRecipe(ModItems.STELLARITE_PIECE.get(), ModBlocks.STELLARITE_BLOCK.get());
         this.storageRecipe(ModItems.ARCANE_CRYSTAL.get(), ModBlocks.ARCANE_CRYSTAL_BLOCK.get());
@@ -176,7 +174,7 @@ public class CraftingRecipeProvider extends RecipeSubProvider {
         this.chestBoat(ModItems.AURUM_CHEST_BOAT.get(), ModItems.AURUM_BOAT.get());
         this.chestBoat(ModItems.EDELWOOD_CHEST_BOAT.get(), ModItems.EDELWOOD_BOAT.get());
 
-        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CLIBANO_CORE.get(), builder -> builder.pattern("X#X").pattern("#B#").pattern("X#X").define('X', ModItems.ASTERITE_CHUNK).define('#', ModBlocks.DARKSTONE.get()).define('B', Blocks.BLAST_FURNACE).unlockedBy(this, ModItems.ASTERITE_CHUNK));
+        this.surroundingItem(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CLIBANO_CORE.get(), RecipePart.of(Blocks.BLAST_FURNACE), RecipePart.of(ModBlocks.DARKSTONE.get()), 1);
 
         this.lantern(ModBlocks.DEORUM_LANTERN.get(), Blocks.TORCH, RecipePart.of(ModTags.Items.DEORUM_NUGGETS));
         this.lantern(ModBlocks.DEORUM_SOUL_LANTERN.get(), Blocks.SOUL_TORCH, RecipePart.of(ModTags.Items.DEORUM_NUGGETS));

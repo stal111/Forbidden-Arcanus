@@ -1,7 +1,7 @@
 {
   "category": "rituals",
   "icon": "forbidden_arcanus:soul_binding_crystal",
-  "order": 70,
+  "order": 69,
   "pages": [
     {
       "type": "text",

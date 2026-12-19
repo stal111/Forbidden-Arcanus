@@ -1,11 +1,21 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_asterite_chunk": {
+    "has_blast_furnace": {
       "conditions": {
         "items": [
           {
-            "items": "forbidden_arcanus:asterite_chunk"
+            "items": "minecraft:blast_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_darkstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "forbidden_arcanus:darkstone"
           }
         ]
       },
@@ -21,7 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_asterite_chunk"
+      "has_blast_furnace",
+      "has_darkstone"
     ]
   ],
   "rewards": {

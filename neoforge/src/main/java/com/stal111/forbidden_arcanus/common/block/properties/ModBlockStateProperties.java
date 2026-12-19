@@ -22,7 +22,6 @@ public class ModBlockStateProperties {
     public static final BooleanProperty LEAVES = BooleanProperty.create("leaves");
     public static final BooleanProperty MIRRORED = BooleanProperty.create("mirrored");
 
-    public static final IntegerProperty FORGE_TIER = IntegerProperty.create("tier", 1, 5);
     public static final IntegerProperty AGE_6 = IntegerProperty.create("age", 0, 6);
 
     public static final EnumProperty<PillarType> PILLAR_TYPE = EnumProperty.create("type", PillarType.class);

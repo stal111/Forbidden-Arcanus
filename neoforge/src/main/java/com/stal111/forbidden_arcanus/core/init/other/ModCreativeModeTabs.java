@@ -26,7 +26,7 @@ public class ModCreativeModeTabs implements RegistryClass {
     public static final MappedRegistryHelper<CreativeModeTab> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(Registries.CREATIVE_MODE_TAB);
 
     public static final RegistryEntry<CreativeModeTab, CreativeModeTab> MAIN = HELPER.register("main", CreativeTabFactory.create(builder -> {
-                builder.icon(() -> new ItemStack(ModBlocks.HEPHAESTUS_FORGE.get()))
+                builder.icon(() -> new ItemStack(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get()))
                         .title(Component.translatable("itemGroup.forbidden_arcanus.main"))
                         .displayItems((itemDisplayParameters, output) -> {
                             var lookup = itemDisplayParameters.holders();
@@ -142,9 +142,6 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModBlocks.STELLARITE_BLOCK.get());
                             output.accept(ModBlocks.DEORUM_BLOCK.get());
                             output.accept(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
-                            output.accept(ModBlocks.STYGIAN_STEEL_BLOCK.get());
-                            output.accept(ModBlocks.ASTERITE_DEBRIS.get());
-                            output.accept(ModBlocks.ASTERITE_BLOCK.get());
                             output.accept(ModBlocks.DEORUM_DOOR.get());
                             output.accept(ModBlocks.DEORUM_TRAPDOOR.get());
                             output.accept(ModBlocks.DEORUM_PRESSURE_PLATE.get());
@@ -161,11 +158,11 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModItems.DEORUM_CANDELABRA.get());
                             output.accept(ModBlocks.ARCANE_DRAGON_EGG.get());
 
-                            for (com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeLevel tier : com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeLevel.values()) {
-
-                                output.accept(tier.createItem());
-
-                            }
+                            output.accept(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get());
+                            output.accept(ModBlocks.HEPHAESTUS_FORGE_TIER_2.get());
+                            output.accept(ModBlocks.HEPHAESTUS_FORGE_TIER_3.get());
+                            output.accept(ModBlocks.HEPHAESTUS_FORGE_TIER_4.get());
+                            output.accept(ModBlocks.HEPHAESTUS_FORGE_TIER_5.get());
                             output.accept(ModBlocks.DARKSTONE_PEDESTAL.get());
                             output.accept(ModBlocks.MAGNETIZED_DARKSTONE_PEDESTAL.get());
                             output.accept(ModBlocks.ARCANE_CRYSTAL_OBELISK.get());
@@ -195,9 +192,6 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModItems.DEORUM_NUGGET.get());
                             output.accept(ModItems.DEORUM_INGOT.get());
                             output.accept(ModItems.OBSIDIANSTEEL_INGOT.get());
-                            output.accept(ModItems.STYGIAN_STEEL_INGOT.get());
-                            output.accept(ModItems.ASTERITE_CHUNK.get());
-                            output.accept(ModItems.ASTERITE_INGOT.get());
                             output.accept(ModItems.MUNDABITUR_DUST.get());
                             output.accept(ModItems.CORRUPTI_DUST.get());
                             output.accept(ModItems.DARK_MATTER.get());
@@ -216,6 +210,7 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModItems.EDELWOOD_OIL.get());
                             output.accept(ModItems.WAX.get());
                             output.accept(ModItems.SPAWNER_SCRAP.get());
+                            output.accept(ModItems.CLOTH.get());
                             output.accept(ModItems.ROTTEN_LEATHER.get());
 
                             output.accept(ModItems.AUREAL_BOTTLE.get());
@@ -318,6 +313,10 @@ public class ModCreativeModeTabs implements RegistryClass {
                             output.accept(ModItems.TYR_CHESTPLATE.get());
                             output.accept(ModItems.TYR_LEGGINGS.get());
                             output.accept(ModItems.TYR_BOOTS.get());
+                            output.accept(ModItems.MORTEM_HELMET.get());
+                            output.accept(ModItems.MORTEM_CHESTPLATE.get());
+                            output.accept(ModItems.MORTEM_LEGGINGS.get());
+                            output.accept(ModItems.MORTEM_BOOTS.get());
 
                             output.accept(ModItems.CHERRY.get());
                             output.accept(ModItems.BAT_SOUP.get());

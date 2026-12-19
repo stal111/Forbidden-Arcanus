@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:draco_arcanus_sword",
   "title": "forbiddenmicon.forbidden_arcanus.entry.draco_arcanus_sword.title",
-  "order": 45,
+  "order": 43,
   "items": [
     "forbidden_arcanus:draco_arcanus_staff",
     "forbidden_arcanus:draco_arcanus_shovel",

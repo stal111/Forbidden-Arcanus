@@ -49,7 +49,9 @@ public class ClibanoMainPartBlock extends Block implements EntityBlock {
         }
 
         if (level instanceof ServerLevel serverLevel && serverLevel.getBlockEntity(pos) instanceof ClibanoMainBlockEntity blockEntity) {
-            Containers.dropContents(level, pos, blockEntity.getDrops());
+            Containers.dropContents(level, pos, blockEntity.getStacks());
+
+            blockEntity.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
 
             super.onRemove(state, level, pos, newState, isMoving);
         }

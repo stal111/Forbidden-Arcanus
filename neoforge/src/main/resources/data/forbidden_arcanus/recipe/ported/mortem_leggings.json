@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " X ",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "forbidden_arcanus:cloth"
+    },
+    "X": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "forbidden_arcanus:mortem_leggings"
+  }
+}

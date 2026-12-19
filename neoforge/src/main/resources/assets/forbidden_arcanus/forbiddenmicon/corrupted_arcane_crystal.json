@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:corrupted_arcane_crystal",
-  "order": 24,
+  "order": 22,
   "items": [
     "forbidden_arcanus:corrupted_arcane_crystal_block"
   ],

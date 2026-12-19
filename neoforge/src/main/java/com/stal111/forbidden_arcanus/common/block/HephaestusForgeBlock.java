@@ -1,12 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block;
 
-import com.stal111.forbidden_arcanus.core.init.ModBlocks;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeLevel;
@@ -71,7 +64,6 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
     private static final String TIER_ID = Util.makeDescriptionId("block", ForbiddenArcanus.location("hephaestus_forge.tier"));
 
     public static final BooleanProperty ACTIVATED = ModBlockStateProperties.ACTIVATED;
-    public static final IntegerProperty FORGE_TIER = ModBlockStateProperties.FORGE_TIER;
 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -89,43 +81,15 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
             BooleanOp.ONLY_FIRST
     );
 
-    @Nullable
-    private final HephaestusForgeLevel legacyTier;
+    private final HephaestusForgeLevel level;
 
-    public HephaestusForgeBlock(Properties properties) {
-        this(null, properties);
-    }
-
-    public HephaestusForgeBlock(@Nullable HephaestusForgeLevel legacyTier, Properties properties) {
+    public HephaestusForgeBlock(HephaestusForgeLevel level, Properties properties) {
         super(properties);
-        this.legacyTier = legacyTier;
+        this.level = level;
         this.registerDefaultState(this.getStateDefinition().any()
-                .setValue(FORGE_TIER, legacyTier == null ? 1 : legacyTier.getAsInt())
                 .setValue(ACTIVATED, false)
                 .setValue(WATERLOGGED, false)
         );
-    }
-
-    public boolean isLegacy() {
-        return this.legacyTier != null;
-    }
-
-    public static HephaestusForgeLevel getTier(BlockState state) {
-        return HephaestusForgeLevel.getFromIndex(state.getValue(FORGE_TIER));
-    }
-
-    public static void replaceLegacy(ServerLevel level, BlockPos pos, BlockState state, HephaestusForgeBlockEntity blockEntity) {
-        CompoundTag tag = blockEntity.saveWithoutMetadata(level.registryAccess());
-        BlockState newState = ModBlocks.HEPHAESTUS_FORGE.get().defaultBlockState()
-                .setValue(FORGE_TIER, state.getValue(FORGE_TIER))
-                .setValue(ACTIVATED, state.getValue(ACTIVATED))
-                .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
-        level.setBlock(pos, newState, Block.UPDATE_ALL);
-        if (level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity newBlockEntity) {
-            newBlockEntity.loadWithComponents(tag, level.registryAccess());
-            newBlockEntity.setForgeLevel(getTier(newState));
-            newBlockEntity.setChanged();
-        }
     }
 
     @Nullable
@@ -141,8 +105,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-        Integer tier = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(FORGE_TIER);
-        components.add(Component.translatable(TIER_ID, tier == null ? 1 : tier).withStyle(ChatFormatting.GRAY));
+        components.add(Component.translatable(TIER_ID, this.level.getAsInt()).withStyle(ChatFormatting.GRAY));
     }
 
     @Override
@@ -159,7 +122,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         level.getBlockEntity(pos, ModBlockEntities.HEPHAESTUS_FORGE.get()).ifPresent(blockEntity -> {
-            blockEntity.setForgeLevel(getTier(state));
+            blockEntity.setForgeLevel(this.level);
         });
     }
 
@@ -253,9 +216,8 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
-    @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        return getTier(state).createItem();
+    public HephaestusForgeLevel getLevel() {
+        return this.level;
     }
 
     @Override
@@ -265,6 +227,6 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FORGE_TIER, ACTIVATED, WATERLOGGED);
+        builder.add(ACTIVATED, WATERLOGGED);
     }
 }

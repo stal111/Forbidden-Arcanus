@@ -2,7 +2,6 @@ package com.stal111.forbidden_arcanus.data.worldgen.placement;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.core.init.world.ModConfiguredFeatures;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -32,7 +31,6 @@ public class ModOrePlacements extends DatapackRegistryClass<PlacedFeature> {
     public static final ResourceKey<PlacedFeature> RUNIC_STONE_LOWER = HELPER.createKey("runic_stone_lower");
     public static final ResourceKey<PlacedFeature> DARKSTONE = HELPER.createKey("darkstone");
     public static final ResourceKey<PlacedFeature> STELLA_ARCANUM = HELPER.createKey("stella_arcanum");
-    public static final ResourceKey<PlacedFeature> METEORITE = HELPER.createKey("meteorite");
 
     public ModOrePlacements(BootstrapContext<PlacedFeature> context) {
         super(context);
@@ -55,6 +53,5 @@ public class ModOrePlacements extends DatapackRegistryClass<PlacedFeature> {
         PlacementUtils.register(context, RUNIC_STONE_LOWER, configuredFeatureRegistry.getOrThrow(ModConfiguredFeatures.RUNIC_STONE_LOWER), this.commonOrePlacement(5, HeightRangePlacement.triangle(VerticalAnchor.absolute(-85), VerticalAnchor.absolute(-20))));
         PlacementUtils.register(context, DARKSTONE, configuredFeatureRegistry.getOrThrow(ModConfiguredFeatures.DARKSTONE), this.commonOrePlacement(28, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(13))));
         PlacementUtils.register(context, STELLA_ARCANUM, configuredFeatureRegistry.getOrThrow(ModConfiguredFeatures.STELLA_ARCANUM), this.commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(-63), VerticalAnchor.absolute(42))));
-        PlacementUtils.register(context, METEORITE, configuredFeatureRegistry.getOrThrow(ModConfiguredFeatures.METEORITE), RarityFilter.onAverageOnceEvery(600), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
     }
 }

@@ -37,7 +37,7 @@ public class DataComponentEvents {
         wandMaterial(event, ModItems.CORRUPTED_ARCANE_CRYSTAL.get(), "corrupted_arcane_crystal");
         wandMaterial(event, ModItems.RUNE.get(), "rune");
         wandMaterial(event, ModItems.DEORUM_INGOT.get(), "deorum");
-        wandMaterial(event, ModItems.STYGIAN_STEEL_INGOT.get(), "stygian_steel");
+        wandMaterial(event, ModItems.OBSIDIANSTEEL_INGOT.get(), "obsidiansteel");
         wandMaterial(event, ModItems.STELLARITE_PIECE.get(), "stellarite");
         wandMaterial(event, Items.AMETHYST_SHARD, "amethyst");
         wandMaterial(event, Items.DIAMOND, "diamond");

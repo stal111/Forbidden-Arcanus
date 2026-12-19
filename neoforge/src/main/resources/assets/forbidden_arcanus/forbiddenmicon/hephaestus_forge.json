@@ -1,8 +1,14 @@
 {
   "category": "rituals",
-  "icon": "forbidden_arcanus:hephaestus_forge",
+  "icon": "forbidden_arcanus:hephaestus_forge_tier_1",
   "title": "forbiddenmicon.forbidden_arcanus.entry.hephaestus_forge.title",
-  "order": 57,
+  "order": 56,
+  "items": [
+    "forbidden_arcanus:hephaestus_forge_tier_2",
+    "forbidden_arcanus:hephaestus_forge_tier_3",
+    "forbidden_arcanus:hephaestus_forge_tier_4",
+    "forbidden_arcanus:hephaestus_forge_tier_5"
+  ],
   "pages": [
     {
       "type": "text",

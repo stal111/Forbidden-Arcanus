@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:dark_nether_star",
-  "order": 25,
+  "order": 23,
   "pages": [
     {
       "type": "text",

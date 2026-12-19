@@ -111,5 +111,12 @@ public class RegisterExtensionEvents {
                 return false;
             }
         }, java.util.stream.Stream.concat(java.util.stream.Stream.of(ModItems.MAGIC_WAND), ModItems.WANDS.stream()).map(entry -> (net.minecraft.world.item.Item) entry.get()).toArray(net.minecraft.world.item.Item[]::new));
+
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public int getDefaultDyeColor(@NotNull ItemStack stack) {
+                return net.minecraft.util.FastColor.ARGB32.opaque(net.minecraft.world.item.component.DyedItemColor.getOrDefault(stack, 0x7E7E7E));
+            }
+        }, ModItems.MORTEM_HELMET.get(), ModItems.MORTEM_CHESTPLATE.get(), ModItems.MORTEM_LEGGINGS.get(), ModItems.MORTEM_BOOTS.get());
     }
 }

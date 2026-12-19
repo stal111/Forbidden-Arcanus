@@ -63,14 +63,6 @@ public final class PortAliases {
             Map.entry("forbidden_arcanus:candle", "minecraft:candle")
     );
 
-    public static final Map<String, String> ITEMS_ONLY = Map.of(
-            "hephaestus_forge_tier_1", "hephaestus_forge",
-            "hephaestus_forge_tier_2", "hephaestus_forge",
-            "hephaestus_forge_tier_3", "hephaestus_forge",
-            "hephaestus_forge_tier_4", "hephaestus_forge",
-            "hephaestus_forge_tier_5", "hephaestus_forge"
-    );
-
     private PortAliases() {
     }
 
@@ -78,9 +70,6 @@ public final class PortAliases {
         if (event.getRegistryKey().equals(Registries.ITEM) || event.getRegistryKey().equals(Registries.BLOCK)) {
             MERGED.forEach((from, to) -> event.getRegistry().addAlias(ForbiddenArcanus.location(from), ForbiddenArcanus.location(to)));
             REPLACED_BY.forEach((from, to) -> event.getRegistry().addAlias(net.minecraft.resources.ResourceLocation.parse(from), net.minecraft.resources.ResourceLocation.parse(to)));
-        }
-        if (event.getRegistryKey().equals(Registries.ITEM)) {
-            ITEMS_ONLY.forEach((from, to) -> event.getRegistry().addAlias(ForbiddenArcanus.location(from), ForbiddenArcanus.location(to)));
         }
     }
 }

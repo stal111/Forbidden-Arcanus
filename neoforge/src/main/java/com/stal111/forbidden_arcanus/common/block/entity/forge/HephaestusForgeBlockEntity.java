@@ -113,8 +113,8 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
         };
 
 
-        if (state.hasProperty(HephaestusForgeBlock.FORGE_TIER)) {
-            this.forgeLevel = HephaestusForgeBlock.getTier(state);
+        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
+            this.forgeLevel = forgeBlock.getLevel();
         }
         this.dataCache = new ForgeDataCache(new ArrayList<>(), ItemStack.EMPTY, List.of());
         this.ritualManager = new RitualManager(this.magicCircleController, this.forgeLevel.getAsInt(), this.dataCache);
@@ -140,10 +140,6 @@ public class HephaestusForgeBlockEntity extends ValhelsiaContainerBlockEntity<He
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, HephaestusForgeBlockEntity blockEntity) {
-        if (state.getBlock() instanceof HephaestusForgeBlock forgeBlock && forgeBlock.isLegacy() && level instanceof ServerLevel serverLevel) {
-            HephaestusForgeBlock.replaceLegacy(serverLevel, pos, state, blockEntity);
-            return;
-        }
         if (level.getGameTime() % 20 == 0 && state.getBlock() instanceof HephaestusForgeBlock forgeBlock) {
             forgeBlock.updateState(state, level, pos);
         }

@@ -75,6 +75,7 @@ public class ModItems implements RegistryClass {
     public static final ItemRegistryEntry<Item> MUNDABITUR_DUST = HELPER.register("mundabitur_dust", () -> new MundabiturDustItem(new Item.Properties()));
     public static final ItemRegistryEntry<Item> CORRUPTI_DUST = HELPER.register("corrupti_dust", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> DARK_MATTER = HELPER.register("dark_matter", () -> new DarkMatterItem(new Item.Properties()));
+    public static final ItemRegistryEntry<Item> OBSIDIANSTEEL_INGOT = HELPER.register("obsidiansteel_ingot", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> SOUL = HELPER.register("soul", () -> new Item(new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1))));
     public static final ItemRegistryEntry<DarkSoulItem> CORRUPT_SOUL = HELPER.register("corrupt_soul", () -> new DarkSoulItem(new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 1))));
     public static final ItemRegistryEntry<Item> ENCHANTED_SOUL = HELPER.register("enchanted_soul", () -> new Item(new Item.Properties().component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 10))));
@@ -113,7 +114,7 @@ public class ModItems implements RegistryClass {
 
     public static final ItemRegistryEntry<AurealBottleItem> AUREAL_BOTTLE = HELPER.register("aureal_bottle", () -> new AurealBottleItem(new Item.Properties().stacksTo(16).component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.AUREAL, 35)).component(ModDataComponents.SHOWS_AUREAL_METER.get(), Unit.INSTANCE)));
     public static final ItemRegistryEntry<SplashAurealBottleItem> SPLASH_AUREAL_BOTTLE = HELPER.register("splash_aureal_bottle", () -> new SplashAurealBottleItem(new Item.Properties().stacksTo(16).component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.AUREAL, 30)).component(ModDataComponents.SHOWS_AUREAL_METER.get(), Unit.INSTANCE)));
-    public static final ItemRegistryEntry<Item> ECTOPLASM_BOTTLE = HELPER.register("ectoplasm_bottle", () -> new Item(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 21))));
+    public static final ItemRegistryEntry<Item> ECTOPLASM_BOTTLE = HELPER.register("ectoplasm_bottle", () -> new Item(new Item.Properties().stacksTo(16).component(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.ECTOPLASM, 21))));
     public static final ItemRegistryEntry<Item> CONTAINMENT_CAPSULE = HELPER.register("containment_capsule", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final ItemRegistryEntry<Item> ENCAPSULATED_BLACK_HOLE = HELPER.register("encapsulated_black_hole", () -> new EncapsulatedBlackHoleItem(ModBlocks.BLACK_HOLE.get(), new Item.Properties().stacksTo(1)));
     public static final ItemRegistryEntry<ArcaneBoneMealItem> ARCANE_BONE_MEAL = HELPER.register("arcane_bone_meal", () -> new ArcaneBoneMealItem(new Item.Properties()));
@@ -188,6 +189,10 @@ public class ModItems implements RegistryClass {
     public static final ItemRegistryEntry<Item> TYR_CHESTPLATE = HELPER.register("tyr_chestplate", () -> new ArmorItem(FAArmorMaterials.TYR, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(42))));
     public static final ItemRegistryEntry<Item> TYR_LEGGINGS = HELPER.register("tyr_leggings", () -> new ArmorItem(FAArmorMaterials.TYR, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(42))));
     public static final ItemRegistryEntry<Item> TYR_BOOTS = HELPER.register("tyr_boots", () -> new ArmorItem(FAArmorMaterials.TYR, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(42))));
+    public static final ItemRegistryEntry<Item> MORTEM_HELMET = HELPER.register("mortem_helmet", () -> new ArmorItem(FAArmorMaterials.MORTEM, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(40))));
+    public static final ItemRegistryEntry<Item> MORTEM_CHESTPLATE = HELPER.register("mortem_chestplate", () -> new ArmorItem(FAArmorMaterials.MORTEM, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(40))));
+    public static final ItemRegistryEntry<Item> MORTEM_LEGGINGS = HELPER.register("mortem_leggings", () -> new ArmorItem(FAArmorMaterials.MORTEM, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(40))));
+    public static final ItemRegistryEntry<Item> MORTEM_BOOTS = HELPER.register("mortem_boots", () -> new ArmorItem(FAArmorMaterials.MORTEM, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(40))));
 
     public static final ItemRegistryEntry<CandelabraItem> STONE_CANDELABRA = HELPER.register("stone_candelabra", () -> new CandelabraItem(ModBlocks.STONE_CANDELABRA.get(), ModBlocks.WALL_STONE_CANDELABRA.get(), ModBlocks.HANGING_STONE_CANDELABRA, new Item.Properties()));
     public static final ItemRegistryEntry<CandelabraItem> IRON_CANDELABRA = HELPER.register("iron_candelabra", () -> new CandelabraItem(ModBlocks.IRON_CANDELABRA.get(), ModBlocks.WALL_IRON_CANDELABRA.get(), ModBlocks.HANGING_IRON_CANDELABRA, new Item.Properties()));
@@ -216,11 +221,8 @@ public class ModItems implements RegistryClass {
     public static final ItemRegistryEntry<EdelwoodSuspiciousStewBucketItem> EDELWOOD_SUSPICIOUS_STEW_BUCKET = HELPER.register("edelwood_suspicious_stew_bucket", () -> new EdelwoodSuspiciousStewBucketItem(BucketFamily.EDELWOOD_BUCKET, new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).alwaysEdible().build()).component(DataComponents.SUSPICIOUS_STEW_EFFECTS, SuspiciousStewEffects.EMPTY)));
     public static final ItemRegistryEntry<PickaxeItem> SLIMEC_PICKAXE = HELPER.register("slimec_pickaxe", () -> new PickaxeItem(ModTiers.SLIMEC, new Item.Properties().attributes(DiggerItem.createAttributes(ModTiers.SLIMEC, 1.0F, -2.5F))));
     public static final ItemRegistryEntry<Item> CHERRY = HELPER.register("cherry", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
+    public static final ItemRegistryEntry<Item> CLOTH = HELPER.register("cloth", () -> new Item(new Item.Properties()));
     public static final ItemRegistryEntry<Item> ROTTEN_LEATHER = HELPER.register("rotten_leather", () -> new Item(new Item.Properties()));
-    public static final ItemRegistryEntry<Item> ASTERITE_CHUNK = HELPER.register("asterite_chunk", () -> new Item(new Item.Properties()));
-    public static final ItemRegistryEntry<Item> ASTERITE_INGOT = HELPER.register("asterite_ingot", () -> new Item(new Item.Properties()));
-    public static final ItemRegistryEntry<Item> OBSIDIANSTEEL_INGOT = HELPER.register("obsidiansteel_ingot", () -> new Item(new Item.Properties()));
-    public static final ItemRegistryEntry<Item> STYGIAN_STEEL_INGOT = HELPER.register("stygian_steel_ingot", () -> new Item(new Item.Properties()));
 
     private static ItemRegistryEntry<MagicWandItem> registerWand(String name) {
         return HELPER.register(name, () -> new MagicWandItem(new Item.Properties().stacksTo(1).component(ModDataComponents.SHOWS_AUREAL_METER, Unit.INSTANCE).component(ModDataComponents.AUREAL_COST, new AurealCost(5))));

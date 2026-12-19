@@ -1,7 +1,7 @@
 {
   "category": "items",
   "icon": "forbidden_arcanus:spawner_scrap",
-  "order": 27,
+  "order": 25,
   "pages": [
     {
       "type": "text",

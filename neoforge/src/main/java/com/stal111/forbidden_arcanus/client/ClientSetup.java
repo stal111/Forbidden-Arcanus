@@ -2,7 +2,6 @@ package com.stal111.forbidden_arcanus.client;
 
 import com.stal111.forbidden_arcanus.client.gui.screen.wand.WandDeskScreen;
 import com.stal111.forbidden_arcanus.client.model.wand.WandBakedModel;
-import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.resources.ResourceLocation;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.client.gui.label.FlyingLabel;
@@ -126,10 +125,6 @@ public class ClientSetup {
             }
 
             //ItemProperties.register(ModItems.FORBIDDENMICON.get(), new ResourceLocation("open"), (stack, world, entity) -> entity != null && ForbiddenmiconItem.isOpen(stack) ? 1.0F : 0.0F);
-            ItemProperties.register(ModBlocks.HEPHAESTUS_FORGE.get().asItem(), ForbiddenArcanus.location("tier"), (stack, level, entity, seed) -> {
-                Integer tier = stack.getOrDefault(net.minecraft.core.component.DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY).get(com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties.FORGE_TIER);
-                return tier == null ? 1.0F : tier;
-            });
             ItemProperties.register(ModItems.SPECTRAL_EYE_AMULET.get(), ForbiddenArcanus.location("deactivated"), (stack, level, entity, seed) -> entity != null && SpectralEyeAmuletItem.isActive(stack) ? 0.0F : 1.0F);
             ItemProperties.register(ModItems.FORBIDDENMICON.get(), ResourceLocation.withDefaultNamespace("open"), (stack, level, entity, seed) -> entity == Minecraft.getInstance().player && Minecraft.getInstance().screen instanceof com.stal111.forbidden_arcanus.client.gui.screen.ForbiddenmiconScreen && (entity.getMainHandItem() == stack || entity.getOffhandItem() == stack) ? 1.0F : 0.0F);
             ItemProperties.register(ModItems.OBSIDIAN_SKULL_SHIELD.get(), ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);

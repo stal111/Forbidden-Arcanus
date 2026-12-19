@@ -1,7 +1,7 @@
 {
   "category": "blocks",
   "icon": "forbidden_arcanus:quantum_injector",
-  "order": 38,
+  "order": 36,
   "pages": [
     {
       "type": "text",

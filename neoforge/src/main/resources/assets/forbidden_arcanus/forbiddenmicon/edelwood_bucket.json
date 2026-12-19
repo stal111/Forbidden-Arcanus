@@ -1,7 +1,7 @@
 {
   "category": "equipment",
   "icon": "forbidden_arcanus:edelwood_bucket",
-  "order": 51,
+  "order": 50,
   "items": [
     "forbidden_arcanus:edelwood_powder_snow_bucket",
     "forbidden_arcanus:edelwood_pufferfish_bucket",

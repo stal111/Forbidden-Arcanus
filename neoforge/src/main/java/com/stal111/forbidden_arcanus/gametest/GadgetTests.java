@@ -48,30 +48,6 @@ public class GadgetTests {
     }
 
     @GameTest(template = "empty")
-    public static void clibanoMeltsAndAlloys(GameTestHelper helper) {
-        var level = helper.getLevel();
-        var melting = level.getRecipeManager().getRecipeFor(com.stal111.forbidden_arcanus.core.init.ModRecipeTypes.CLIBANO_MELTING.get(), new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(net.minecraft.world.item.Items.IRON_ORE)), level);
-        helper.assertTrue(melting.isPresent(), "iron ore should melt in the clibano");
-        var materials = level.registryAccess().registryOrThrow(com.stal111.forbidden_arcanus.core.registry.FARegistries.MOLTEN_MATERIAL_TYPE);
-        var iron = materials.getHolderOrThrow(com.stal111.forbidden_arcanus.data.clibano.ModMoltenMaterialTypes.IRON);
-        var copper = materials.getHolderOrThrow(com.stal111.forbidden_arcanus.data.clibano.ModMoltenMaterialTypes.COPPER);
-        var gold = materials.getHolderOrThrow(com.stal111.forbidden_arcanus.data.clibano.ModMoltenMaterialTypes.GOLD);
-        var asterite = materials.getHolderOrThrow(com.stal111.forbidden_arcanus.data.clibano.ModMoltenMaterialTypes.ASTERITE);
-        var storage = com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage.createEmpty();
-        storage.insert(melting.get().value().result());
-        storage.insert(new com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial(iron, 9));
-        storage.insert(new com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial(copper, 36));
-        storage.insert(new com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial(gold, 18));
-        storage.insert(new com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial(asterite, 36));
-        var input = new com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoAlloyingRecipeInput(storage.getAll());
-        var alloy = level.getRecipeManager().getAllRecipesFor(com.stal111.forbidden_arcanus.core.init.ModRecipeTypes.CLIBANO_ALLOYING.get()).stream()
-                .filter(holder -> holder.value().result().is(ModItems.STYGIAN_STEEL_INGOT.get())).findFirst();
-        helper.assertTrue(alloy.isPresent() && alloy.get().value().matches(input, level), "copper, iron, gold and asterite should alloy into stygian steel");
-        helper.assertTrue(storage.getAmount(iron) == 18, "melting one iron ore should store 9 iron");
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
     public static void essenceCauldronTransformsItems(GameTestHelper helper) {
         net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(1, 1, 1);
         helper.setBlock(pos, com.stal111.forbidden_arcanus.core.init.ModBlocks.ESSENCE_CAULDRON.get().defaultBlockState());
@@ -112,31 +88,14 @@ public class GadgetTests {
     }
 
     @GameTest(template = "empty")
-    public static void meteoritePlacesAsteriteCore(GameTestHelper helper) {
+    public static void mortemArmourCanBeDyed(GameTestHelper helper) {
         var level = helper.getLevel();
-        for (int y = 1; y <= 3; y++) {
-            helper.setBlock(new BlockPos(1, y, 1), net.minecraft.world.level.block.Blocks.STONE);
-        }
-        BlockPos origin = helper.absolutePos(new BlockPos(1, 1, 1));
-        var config = new com.stal111.forbidden_arcanus.common.world.feature.config.MeteoriteConfiguration(2, net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple(ModBlocks.ASTERITE_DEBRIS.get()), 0, 0.0F, 0.0F, 0, 0.0F);
-        boolean placed = com.stal111.forbidden_arcanus.core.init.world.ModFeatures.METEORITE.get().place(config, level, level.getChunkSource().getGenerator(), net.minecraft.util.RandomSource.create(7L), origin);
-        helper.assertTrue(placed, "the meteorite should be placed");
-        boolean core = BlockPos.betweenClosedStream(origin.offset(-6, -8, -6), origin.offset(6, 4, 6)).anyMatch(pos -> level.getBlockState(pos).is(ModBlocks.ASTERITE_DEBRIS.get()));
-        helper.assertTrue(core, "the meteorite core should contain asterite");
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(new ItemStack(ModItems.MORTEM_CHESTPLATE.get()), new ItemStack(net.minecraft.world.item.Items.RED_DYE)));
+        var recipe = level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+        helper.assertTrue(recipe.isPresent(), "mortem armour should have a dye recipe");
+        ItemStack result = recipe.get().value().assemble(input, level.registryAccess());
+        helper.assertTrue(result.is(ModItems.MORTEM_CHESTPLATE.get()) && result.has(net.minecraft.core.component.DataComponents.DYED_COLOR), "the chestplate should come out dyed");
         helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void legacyForgeKeepsItsTier(GameTestHelper helper) {
-        BlockPos pos = new BlockPos(1, 1, 1);
-        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE_TIER_3.get());
-        helper.succeedWhen(() -> {
-            helper.assertBlockPresent(ModBlocks.HEPHAESTUS_FORGE.get(), pos);
-            helper.assertBlockProperty(pos, com.stal111.forbidden_arcanus.common.block.HephaestusForgeBlock.FORGE_TIER, 3);
-            new com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.result.UpgradeTierResult(4).executeLevelEffect(helper.getLevel(), helper.absolutePos(pos));
-            helper.assertBlockProperty(pos, com.stal111.forbidden_arcanus.common.block.HephaestusForgeBlock.FORGE_TIER, 4);
-            helper.assertTrue(com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeLevel.FOUR.createItem().is(ModBlocks.HEPHAESTUS_FORGE.get().asItem()), "tier items should be the single forge item");
-        });
     }
 
     @GameTest(template = "empty")
@@ -162,7 +121,7 @@ public class GadgetTests {
     @GameTest(template = "empty")
     public static void brokenForgeDropsItemsAndKeepsEssences(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE.get());
+        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE_TIER_1.get());
         var forge = (com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity) helper.getBlockEntity(pos);
         forge.getItemStackHandler().setStackInSlot(4, new ItemStack(Items.DIAMOND));
         forge.getEssenceManager().setEssence(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 500);
@@ -170,7 +129,7 @@ public class GadgetTests {
         helper.assertTrue(components.has(ModDataComponents.FORGE_ESSENCES.get()), "the forge item should keep its essences");
         helper.getLevel().destroyBlock(helper.absolutePos(pos), true);
         helper.assertItemEntityPresent(Items.DIAMOND, pos, 2.0);
-        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE.get());
+        helper.setBlock(pos, ModBlocks.HEPHAESTUS_FORGE_TIER_1.get());
         var placed = (com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity) helper.getBlockEntity(pos);
         placed.applyComponents(components, net.minecraft.core.component.DataComponentPatch.EMPTY);
         helper.assertTrue(placed.getEssenceManager().getStorage().getOrDefault(com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 0) == 500, "placing the forge item should restore its essences");

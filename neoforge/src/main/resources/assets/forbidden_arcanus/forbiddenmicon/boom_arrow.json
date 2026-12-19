@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:boom_arrow",
   "title": "forbiddenmicon.forbidden_arcanus.entry.boom_arrow.title",
-  "order": 54,
+  "order": 53,
   "items": [
     "forbidden_arcanus:draco_arcanus_arrow"
   ],

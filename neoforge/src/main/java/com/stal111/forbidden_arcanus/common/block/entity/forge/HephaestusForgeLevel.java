@@ -1,10 +1,5 @@
 package com.stal111.forbidden_arcanus.common.block.entity.forge;
 
-import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
-
 import com.stal111.forbidden_arcanus.common.block.HephaestusForgeBlock;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssencesDefinition;
@@ -21,26 +16,22 @@ import java.util.function.IntSupplier;
  * @since 2021-06-29
  */
 public enum HephaestusForgeLevel implements IntSupplier {
-    ONE(1000, 10, 10000, 900),
-    TWO(3000, 50, 15000, 1350),
-    THREE(5000, 100, 30000, 2500),
-    FOUR(10000, 500, 50000, 5000),
-    FIVE(20000, 1000, 100000, 7500);
+    ONE(ModBlocks.HEPHAESTUS_FORGE_TIER_1, 1000, 10, 10000, 900),
+    TWO(ModBlocks.HEPHAESTUS_FORGE_TIER_2, 3000, 50, 15000, 1350),
+    THREE(ModBlocks.HEPHAESTUS_FORGE_TIER_3, 5000, 100, 30000, 2500),
+    FOUR(ModBlocks.HEPHAESTUS_FORGE_TIER_4, 10000, 500, 50000, 5000),
+    FIVE(ModBlocks.HEPHAESTUS_FORGE_TIER_5, 20000, 1000, 100000, 7500);
 
+    private final BlockRegistryEntry<HephaestusForgeBlock> block;
     private final EssencesDefinition maxEssences;
 
-    HephaestusForgeLevel(int maxAureal, int maxSouls, int maxBlood, int maxExperience) {
+    HephaestusForgeLevel(BlockRegistryEntry<HephaestusForgeBlock> block, int maxAureal, int maxSouls, int maxBlood, int maxExperience) {
+        this.block = block;
         this.maxEssences = new EssencesDefinition(maxAureal, maxSouls, maxBlood, maxExperience);
     }
 
     public HephaestusForgeBlock getBlock() {
-        return ModBlocks.HEPHAESTUS_FORGE.get();
-    }
-
-    public ItemStack createItem() {
-        ItemStack stack = new ItemStack(ModBlocks.HEPHAESTUS_FORGE.get());
-        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(ModBlockStateProperties.FORGE_TIER, this.getAsInt()));
-        return stack;
+        return this.block.get();
     }
 
     public int getMaxAmount(EssenceType type) {

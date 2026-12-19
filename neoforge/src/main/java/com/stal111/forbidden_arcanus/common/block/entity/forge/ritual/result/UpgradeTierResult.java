@@ -23,6 +23,15 @@ import java.util.Map;
  */
 public record UpgradeTierResult(int resultTier) implements RitualResult {
 
+    //TODO
+    private static final Map<Integer, BlockRegistryEntry<HephaestusForgeBlock>> FORGE_TIERS = ImmutableMap.of(
+            1, ModBlocks.HEPHAESTUS_FORGE_TIER_1,
+            2, ModBlocks.HEPHAESTUS_FORGE_TIER_2,
+            3, ModBlocks.HEPHAESTUS_FORGE_TIER_3,
+            4, ModBlocks.HEPHAESTUS_FORGE_TIER_4,
+            5, ModBlocks.HEPHAESTUS_FORGE_TIER_5
+    );
+
     public static final MapCodec<UpgradeTierResult> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ExtraCodecs.intRange(1, 5).fieldOf("result_tier").forGetter(UpgradeTierResult::resultTier)
     ).apply(instance, UpgradeTierResult::new));
@@ -36,7 +45,7 @@ public record UpgradeTierResult(int resultTier) implements RitualResult {
     public void executeLevelEffect(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
 
-        level.setBlockAndUpdate(pos, ModBlocks.HEPHAESTUS_FORGE.get().withPropertiesOf(state).setValue(HephaestusForgeBlock.FORGE_TIER, this.resultTier));
+        level.setBlockAndUpdate(pos, FORGE_TIERS.get(this.resultTier).get().withPropertiesOf(state));
 
         CrimsonLightningBoltEntity entity = ModEntities.CRIMSON_LIGHTNING_BOLT.get().create(level);
 

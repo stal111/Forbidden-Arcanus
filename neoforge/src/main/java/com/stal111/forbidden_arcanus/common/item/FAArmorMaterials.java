@@ -38,6 +38,13 @@ public class FAArmorMaterials {
         map.put(ArmorItem.Type.HELMET, 8);
     }), 15, SoundEvents.ARMOR_EQUIP_GENERIC, () -> Ingredient.of(ModItems.GOLDEN_DRAGON_SCALE.get(), ModItems.AQUATIC_DRAGON_SCALE.get()), 3.0F, 0.1F);
 
+    public static final Holder<ArmorMaterial> MORTEM = HELPER.register("mortem", () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), map ->  {
+        map.put(ArmorItem.Type.BOOTS, 1);
+        map.put(ArmorItem.Type.LEGGINGS, 4);
+        map.put(ArmorItem.Type.CHESTPLATE, 5);
+        map.put(ArmorItem.Type.HELMET, 1);
+    }), 6, SoundEvents.ARMOR_EQUIP_GENERIC, () -> Ingredient.of(ModItems.CLOTH.get()), List.of(new ArmorMaterial.Layer(ForbiddenArcanus.location("mortem"), "", true), new ArmorMaterial.Layer(ForbiddenArcanus.location("mortem"), "_overlay", false)), 1.0F, 0.0F));
+
     public static Holder<ArmorMaterial> register(String name, EnumMap<ArmorItem.Type, Integer> protectionFunctionForType, int enchantmentValue, Holder<SoundEvent> sound, Supplier<Ingredient> repairIngredient, float toughness, float knockbackResistance) {
         return HELPER.register(name, () -> new ArmorMaterial(protectionFunctionForType, enchantmentValue, sound, repairIngredient, List.of(new ArmorMaterial.Layer(ForbiddenArcanus.location(name))), toughness, knockbackResistance));
     }

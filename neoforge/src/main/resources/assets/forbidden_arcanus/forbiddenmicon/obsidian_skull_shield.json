@@ -1,7 +1,7 @@
 {
   "category": "equipment",
   "icon": "forbidden_arcanus:obsidian_skull_shield",
-  "order": 53,
+  "order": 52,
   "items": [
     "forbidden_arcanus:cracked_obsidian_skull",
     "forbidden_arcanus:fragmented_obsidian_skull",

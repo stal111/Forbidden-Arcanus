@@ -27,7 +27,6 @@ public class ModBiomeModifiers extends ValhelsiaBiomeModifierProvider {
     public static final ResourceKey<BiomeModifier> ADD_RUNIC_STONE = HELPER.createKey("add_runic_stone");
     public static final ResourceKey<BiomeModifier> ADD_DARKSTONE = HELPER.createKey("add_darkstone");
     public static final ResourceKey<BiomeModifier> ADD_STELLA_ARCANUM = HELPER.createKey("add_stella_arcanum");
-    public static final ResourceKey<BiomeModifier> ADD_METEORITE = HELPER.createKey("add_meteorite");
 
     public static final ResourceKey<BiomeModifier> ADD_AURUM_TREES = HELPER.createKey("add_aurum_trees");
     public static final ResourceKey<BiomeModifier> ADD_YELLOW_ORCHIDS = HELPER.createKey("add_yellow_orchids");
@@ -47,7 +46,6 @@ public class ModBiomeModifiers extends ValhelsiaBiomeModifierProvider {
         this.addFeature(ADD_RUNIC_STONE, this.isOverworld, this.directFeature(ModOrePlacements.RUNIC_STONE), GenerationStep.Decoration.UNDERGROUND_ORES);
         this.addFeature(ADD_DARKSTONE, this.isOverworld, this.directFeature(ModOrePlacements.DARKSTONE), GenerationStep.Decoration.UNDERGROUND_ORES);
         this.addFeature(ADD_STELLA_ARCANUM, this.isOverworld, this.directFeature(ModOrePlacements.STELLA_ARCANUM), GenerationStep.Decoration.UNDERGROUND_ORES);
-        this.addFeature(ADD_METEORITE, this.isOverworld, this.directFeature(ModOrePlacements.METEORITE), GenerationStep.Decoration.RAW_GENERATION);
 
         this.addFeature(ADD_AURUM_TREES, this.directBiome(Biomes.FLOWER_FOREST), this.directFeature(ModTreePlacements.AURUM_TREES), GenerationStep.Decoration.VEGETAL_DECORATION);
         this.addFeature(ADD_YELLOW_ORCHIDS, this.directBiome(Biomes.FLOWER_FOREST), this.directFeature(ModVegetationPlacements.YELLOW_ORCHID), GenerationStep.Decoration.VEGETAL_DECORATION);

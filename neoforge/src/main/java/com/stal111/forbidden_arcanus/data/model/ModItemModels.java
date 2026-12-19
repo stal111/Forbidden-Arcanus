@@ -2,9 +2,9 @@ package com.stal111.forbidden_arcanus.data.model;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.core.init.ModItems;
+import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.ItemModelGenerators;
@@ -56,6 +56,7 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ModItems.EDELWOOD_BEETROOT_SOUP_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_BAT_SOUP_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_SUSPICIOUS_STEW_BUCKET);
+        this.generateFlatItem(ModItems.OBSIDIANSTEEL_INGOT);
         this.generateFlatItem(ModItems.MUNDABITUR_DUST);
         this.generateFlatItem(ModItems.CORRUPTI_DUST);
         this.generateFlatItem(ModItems.FERROGNETIC_MIXTURE);
@@ -134,15 +135,16 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ARMOR, ModItems.TYR_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.TYR_LEGGINGS, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.TYR_BOOTS, ModelTemplates.FLAT_ITEM);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_HELMET.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_helmet"), ForbiddenArcanus.location("item/armor/mortem_helmet_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_CHESTPLATE.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_chestplate"), ForbiddenArcanus.location("item/armor/mortem_chestplate_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_LEGGINGS.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_leggings"), ForbiddenArcanus.location("item/armor/mortem_leggings_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_BOOTS.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_boots"), ForbiddenArcanus.location("item/armor/mortem_boots_overlay")), this.output);
         this.generateFlatItem(ModItems.PURIFYING_SOAP);
         this.generateFlatItem(ModItems.WET_PURIFYING_SOAP);
         this.generateFlatItem(TOOL, ModItems.SLIMEC_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem(ModItems.CHERRY);
+        this.generateFlatItem(ModItems.CLOTH);
         this.generateFlatItem(ModItems.ROTTEN_LEATHER);
-        this.generateFlatItem(ModItems.ASTERITE_CHUNK);
-        this.generateFlatItem(ModItems.ASTERITE_INGOT);
-        this.generateFlatItem(ModItems.STYGIAN_STEEL_INGOT);
-        this.generateFlatItem(ModItems.OBSIDIANSTEEL_INGOT);
 
         this.generateFlatItem("enhancer", ModItems.ARTISAN_RELIC, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem("enhancer", ModItems.CRESCENT_MOON, ModelTemplates.FLAT_ITEM);
@@ -167,16 +169,6 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ModItems.SOUL_BINDING_CRYSTAL);
         this.generateFlatItem(ModItems.AUREAL_WARDSTONE);
         this.generateWandItem(ModItems.MAGIC_WAND, "wooden_magic_wand", "arcane_crystal");
-        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ModBlocks.HEPHAESTUS_FORGE.get().asItem()), TextureMapping.layer0(ForbiddenArcanus.location("block/hephaestus_forge_tier_1")), this.output, (modelLocation, map) -> {
-            JsonObject jsonObject = new JsonObject();
-            jsonObject.addProperty("parent", ForbiddenArcanus.location("block/hephaestus_forge_tier_1").toString());
-            JsonArray overrides = new JsonArray();
-            for (int tier = 2; tier <= 5; tier++) {
-                new ModelPredicate(ForbiddenArcanus.location("block/hephaestus_forge_tier_" + tier), ModelProperty.of("tier", tier)).serialize(overrides);
-            }
-            jsonObject.add("overrides", overrides);
-            return jsonObject;
-        });
         ModItems.WANDS.forEach(wand -> ModelTemplates.FLAT_HANDHELD_ROD_ITEM.create(ModelLocationUtils.getModelLocation(wand.get()), TextureMapping.layer0(ForbiddenArcanus.location("item/wand/" + wand.getKey().location().getPath())), this.output));
 
         ModModelTemplates.QUANTUM_CATCHER.create(ModelLocationUtils.getModelLocation(ModItems.QUANTUM_CATCHER.get()), ModTextureMapping.quantumCatcher(""), this.output);

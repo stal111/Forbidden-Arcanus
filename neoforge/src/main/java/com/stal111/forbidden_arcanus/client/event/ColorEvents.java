@@ -1,5 +1,6 @@
 package com.stal111.forbidden_arcanus.client.event;
 
+import com.stal111.forbidden_arcanus.core.init.ModItems;
 import com.stal111.forbidden_arcanus.common.block.candelabra.AbstractCandelabraBlock;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 
@@ -17,6 +18,7 @@ public class ColorEvents {
 
     @SubscribeEvent
     public static void onRenderTooltipColor(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> tintIndex == 0 ? net.minecraft.util.FastColor.ARGB32.opaque(net.minecraft.world.item.component.DyedItemColor.getOrDefault(stack, 0x7E7E7E)) : -1, ModItems.MORTEM_HELMET.get(), ModItems.MORTEM_CHESTPLATE.get(), ModItems.MORTEM_LEGGINGS.get(), ModItems.MORTEM_BOOTS.get());
     }
 
     @SubscribeEvent

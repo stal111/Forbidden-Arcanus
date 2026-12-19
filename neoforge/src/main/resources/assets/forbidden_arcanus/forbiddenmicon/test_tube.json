@@ -2,7 +2,7 @@
   "category": "rituals",
   "icon": "forbidden_arcanus:test_tube",
   "title": "forbiddenmicon.forbidden_arcanus.entry.test_tube.title",
-  "order": 60,
+  "order": 59,
   "items": [
     "forbidden_arcanus:blood_test_tube"
   ],

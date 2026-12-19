@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "forbidden_arcanus:magic_wand",
   "title": "forbiddenmicon.forbidden_arcanus.entry.magic_wand.title",
-  "order": 44,
+  "order": 42,
   "items": [
     "forbidden_arcanus:oak_wand",
     "forbidden_arcanus:spruce_wand",

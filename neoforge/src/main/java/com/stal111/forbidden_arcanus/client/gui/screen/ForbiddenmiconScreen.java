@@ -76,7 +76,7 @@ public class ForbiddenmiconScreen extends Screen {
     private static final int TITLE_COLOR = 0x5A1414;
 
     private static String lastChapter;
-    private static final Map<String, Supplier<? extends ItemLike>> CHAPTER_ICONS = Map.of("nature", ModBlocks.EDELWOOD_LOG, "items", ModItems.DEORUM_INGOT, "equipment", ModItems.DEORUM_SWORD, "rituals", ModBlocks.HEPHAESTUS_FORGE);
+    private static final Map<String, Supplier<? extends ItemLike>> CHAPTER_ICONS = Map.of("nature", ModBlocks.EDELWOOD_LOG, "items", ModItems.DEORUM_INGOT, "equipment", ModItems.DEORUM_SWORD, "rituals", ModBlocks.HEPHAESTUS_FORGE_TIER_1);
     @Nullable
     private static CodexEntry lastEntry;
     private static int lastSpread;
@@ -481,7 +481,7 @@ public class ForbiddenmiconScreen extends Screen {
     }
 
     private static final List<Supplier<? extends RecipeType<?>>> RECIPE_TYPES = List.of(
-            () -> RecipeType.CRAFTING, () -> RecipeType.SMITHING, ModRecipeTypes.CLIBANO_ALLOYING::get, () -> RecipeType.SMELTING,
+            () -> RecipeType.CRAFTING, () -> RecipeType.SMITHING, ModRecipeTypes.CLIBANO_COMBUSTION::get, () -> RecipeType.SMELTING,
             () -> RecipeType.BLASTING, () -> RecipeType.SMOKING, () -> RecipeType.CAMPFIRE_COOKING, () -> RecipeType.STONECUTTING);
 
     private static Optional<RecipeHolder<?>> findRecipe(net.minecraft.resources.ResourceLocation id) {
@@ -511,7 +511,7 @@ public class ForbiddenmiconScreen extends Screen {
         RecipeType<?> type = holder.value().getType();
         String name = type == RecipeType.CRAFTING ? "crafting" : type == RecipeType.SMITHING ? "smithing" : type == RecipeType.SMELTING ? "smelting"
                 : type == RecipeType.BLASTING ? "blasting" : type == RecipeType.SMOKING ? "smoking" : type == RecipeType.CAMPFIRE_COOKING ? "campfire"
-                : type == RecipeType.STONECUTTING ? "stonecutting" : type == ModRecipeTypes.CLIBANO_ALLOYING.get() ? "clibano" : "crafting";
+                : type == RecipeType.STONECUTTING ? "stonecutting" : type == ModRecipeTypes.CLIBANO_COMBUSTION.get() ? "clibano" : "crafting";
         return Component.translatable("forbiddenmicon." + ForbiddenArcanus.MOD_ID + (name.equals("crafting") ? ".crafting" : ".recipe." + name));
     }
 
@@ -1039,7 +1039,13 @@ public class ForbiddenmiconScreen extends Screen {
     }
 
     private static ItemStack forgeItem(int tier) {
-        return com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeLevel.getFromIndex(Mth.clamp(tier, 1, 5)).createItem();
+        return new ItemStack(switch (Mth.clamp(tier, 1, 5)) {
+            case 2 -> ModBlocks.HEPHAESTUS_FORGE_TIER_2.get();
+            case 3 -> ModBlocks.HEPHAESTUS_FORGE_TIER_3.get();
+            case 4 -> ModBlocks.HEPHAESTUS_FORGE_TIER_4.get();
+            case 5 -> ModBlocks.HEPHAESTUS_FORGE_TIER_5.get();
+            default -> ModBlocks.HEPHAESTUS_FORGE_TIER_1.get();
+        });
     }
 
     private void renderSlot(GuiGraphics graphics, ItemStack stack, int x, int y, int mouseX, int mouseY) {

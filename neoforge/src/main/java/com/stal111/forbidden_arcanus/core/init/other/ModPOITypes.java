@@ -27,7 +27,6 @@ import java.util.function.Supplier;
 public class ModPOITypes implements RegistryClass {
 
     private static final List<BlockRegistryEntry<HephaestusForgeBlock>> HEPHAESTUS_FORGE_BLOCKS = ImmutableList.of(
-            ModBlocks.HEPHAESTUS_FORGE,
             ModBlocks.HEPHAESTUS_FORGE_TIER_1,
             ModBlocks.HEPHAESTUS_FORGE_TIER_2,
             ModBlocks.HEPHAESTUS_FORGE_TIER_3,

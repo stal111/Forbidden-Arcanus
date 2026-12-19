@@ -5,17 +5,14 @@
     "#": {
       "item": "forbidden_arcanus:darkstone"
     },
-    "B": {
-      "item": "minecraft:blast_furnace"
-    },
     "X": {
-      "item": "forbidden_arcanus:asterite_chunk"
+      "item": "minecraft:blast_furnace"
     }
   },
   "pattern": [
-    "X#X",
-    "#B#",
-    "X#X"
+    "###",
+    "#X#",
+    "###"
   ],
   "result": {
     "count": 1,

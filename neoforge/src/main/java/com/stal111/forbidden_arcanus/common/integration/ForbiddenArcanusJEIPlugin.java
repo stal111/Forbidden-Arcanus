@@ -8,6 +8,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.result.Tra
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.result.UpgradeTierResult;
 import com.stal111.forbidden_arcanus.common.integration.hephaestus_forge.SmithingCategory;
 import com.stal111.forbidden_arcanus.common.integration.hephaestus_forge.UpgradeTierCategory;
+import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoRecipe;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
@@ -34,13 +35,13 @@ public class ForbiddenArcanusJEIPlugin implements IModPlugin {
 
     public IRecipeCategory<?> hephaestusSmithing;
     public IRecipeCategory<?> hephaestusForgeUpgrading;
+    public IRecipeCategory<?> clibanoCombustion;
 
     public static final RecipeType<Ritual> HEPHAESTUS_SMITHING = RecipeType.create(ForbiddenArcanus.MOD_ID, "hephaestus_smithing", Ritual.class);
     public static final RecipeType<Ritual> HEPHAESTUS_FORGE_UPGRADING = RecipeType.create(ForbiddenArcanus.MOD_ID, "hephaestus_forge_upgrading", Ritual.class);
 
-    public static final RecipeType<com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe> CLIBANO_MELTING = RecipeType.create(ForbiddenArcanus.MOD_ID, "clibano_melting", com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe.class);
     public static final RecipeType<com.stal111.forbidden_arcanus.common.item.crafting.EssenceTransformRecipe> ESSENCE_TRANSFORM = RecipeType.create(ForbiddenArcanus.MOD_ID, "essence_transform", com.stal111.forbidden_arcanus.common.item.crafting.EssenceTransformRecipe.class);
-    public static final RecipeType<com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe> CLIBANO_ALLOYING = RecipeType.create(ForbiddenArcanus.MOD_ID, "clibano_alloying", com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe.class);
+    public static final RecipeType<ClibanoRecipe> CLIBANO_COMBUSTION = RecipeType.create(ForbiddenArcanus.MOD_ID, "clibano_combustion", ClibanoRecipe.class);
 
     @NotNull
     @Override
@@ -87,17 +88,16 @@ public class ForbiddenArcanusJEIPlugin implements IModPlugin {
         registration.addRecipes(HEPHAESTUS_SMITHING, registry.stream().filter(ritual -> ritual.result() instanceof CreateItemResult || ritual.result() instanceof TransmuteInputResult).toList());
         registration.addRecipes(HEPHAESTUS_FORGE_UPGRADING, registry.stream().filter(ritual -> ritual.result() instanceof UpgradeTierResult).toList());
 
-        registration.addRecipes(CLIBANO_MELTING, level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.CLIBANO_MELTING.get()).stream().map(RecipeHolder::value).toList());
         registration.addRecipes(ESSENCE_TRANSFORM, level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.ESSENCE_TRANSFORM.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(CLIBANO_ALLOYING, level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.CLIBANO_ALLOYING.get()).stream().map(RecipeHolder::value).toList());
         registration.addIngredientInfo(new ItemStack(ModBlocks.BLACK_HOLE.get()), mezz.jei.api.constants.VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.translatable("jei.forbidden_arcanus.info.black_hole"));
+        registration.addRecipes(CLIBANO_COMBUSTION, level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.CLIBANO_COMBUSTION.get()).stream().map(RecipeHolder::value).toList());
     }
 
     @Override
     public void registerRecipeCatalysts(@NotNull IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.HEPHAESTUS_FORGE.get()), HEPHAESTUS_SMITHING, HEPHAESTUS_FORGE_UPGRADING);
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.CLIBANO_CORE.get()), CLIBANO_MELTING, CLIBANO_ALLOYING);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get()), HEPHAESTUS_SMITHING, HEPHAESTUS_FORGE_UPGRADING);
         registration.addRecipeCatalyst(new ItemStack(net.minecraft.world.item.Items.CAULDRON), ESSENCE_TRANSFORM);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.CLIBANO_CORE.get()), CLIBANO_COMBUSTION);
     }
 
     @Override
@@ -107,9 +107,8 @@ public class ForbiddenArcanusJEIPlugin implements IModPlugin {
         registration.addRecipeCategories(
                 this.hephaestusSmithing = new SmithingCategory(guiHelper),
                 this.hephaestusForgeUpgrading = new UpgradeTierCategory(guiHelper),
-                new ClibanoMeltingCategory(guiHelper),
-                new ClibanoAlloyingCategory(guiHelper),
-                new EssenceTransformCategory(guiHelper)
+                new EssenceTransformCategory(guiHelper),
+                this.clibanoCombustion = new ClibanoCombustionCategory(guiHelper)
         );
     }
 

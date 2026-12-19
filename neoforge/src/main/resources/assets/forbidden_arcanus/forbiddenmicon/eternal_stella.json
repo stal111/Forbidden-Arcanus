@@ -1,7 +1,7 @@
 {
   "category": "rituals",
   "icon": "forbidden_arcanus:eternal_stella",
-  "order": 64,
+  "order": 63,
   "pages": [
     {
       "type": "text",

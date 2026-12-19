@@ -13,13 +13,6 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "block": "forbidden_arcanus:hephaestus_forge_tier_4",
-              "function": "minecraft:copy_state",
-              "properties": [
-                "tier"
-              ]
-            },
-            {
               "function": "minecraft:copy_components",
               "include": [
                 "forbidden_arcanus:forge_essences"
@@ -27,7 +20,7 @@
               "source": "block_entity"
             }
           ],
-          "name": "forbidden_arcanus:hephaestus_forge"
+          "name": "forbidden_arcanus:hephaestus_forge_tier_4"
         }
       ],
       "rolls": 1.0

@@ -2,7 +2,7 @@
   "category": "equipment",
   "icon": "minecraft:enchanted_book",
   "title": "forbiddenmicon.forbidden_arcanus.entry.soul_looting.title",
-  "order": 55,
+  "order": 54,
   "pages": [
     {
       "type": "text",

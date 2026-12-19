@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.world.feature.config.BigFungyssFeatureConfig;
-import com.stal111.forbidden_arcanus.common.world.feature.config.MeteoriteConfiguration;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -62,7 +61,6 @@ public class ModConfiguredFeatures extends DatapackRegistryClass<ConfiguredFeatu
     public static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_BIG_FUNGYSS = HELPER.createKey("cave_big_fungyss");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> EDELWOOD = HELPER.createKey("edelwood");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> METEORITE = HELPER.createKey("meteorite");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_FUNGYSS_0 = HELPER.createKey("big_fungyss_0");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_FUNGYSS_1 = HELPER.createKey("big_fungyss_1");
@@ -97,11 +95,6 @@ public class ModConfiguredFeatures extends DatapackRegistryClass<ConfiguredFeatu
                 new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.FUNGYSS.get())),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(ModBlocks.FUNGYSS.get().defaultBlockState(), BlockPos.ZERO))))));
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
-        BlockStateProvider meteoriteBlocks = new WeightedStateProvider(weightedBlockStateBuilder().add(ModBlocks.DARKSTONE.get().defaultBlockState(), 3).add(ModBlocks.ASTERITE_DEBRIS.get().defaultBlockState(), 1));
-        context.register(METEORITE, new ConfiguredFeature<>(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(net.minecraft.core.HolderSet.direct(
-                PlacementUtils.inlinePlaced(ModFeatures.METEORITE.get(), new MeteoriteConfiguration(2, meteoriteBlocks, 8, 0.4F, 0.3F, 3, 0.12F)),
-                PlacementUtils.inlinePlaced(ModFeatures.METEORITE.get(), new MeteoriteConfiguration(3, meteoriteBlocks, 12, 0.45F, 0.3F, 4, 0.12F)),
-                PlacementUtils.inlinePlaced(ModFeatures.METEORITE.get(), new MeteoriteConfiguration(4, meteoriteBlocks, 15, 0.45F, 0.3F, 5, 0.12F))))));
         context.register(CAVE_BIG_FUNGYSS, new ConfiguredFeature<>(Feature.RANDOM_BOOLEAN_SELECTOR, new RandomBooleanFeatureConfiguration(
                 PlacementUtils.inlinePlaced(configured.getOrThrow(BIG_FUNGYSS_0)), PlacementUtils.inlinePlaced(configured.getOrThrow(BIG_FUNGYSS_1)))));
         context.register(YELLOW_ORCHID, new ConfiguredFeature<>(Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.YELLOW_ORCHID.get()))))));

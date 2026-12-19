@@ -1,0 +1,37 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:mortem_chestplate",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.mortem_chestplate.title",
+  "order": 46,
+  "items": [
+    "forbidden_arcanus:mortem_helmet",
+    "forbidden_arcanus:mortem_leggings",
+    "forbidden_arcanus:mortem_boots"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.mortem_chestplate.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:mortem_helmet",
+      "recipe": "forbidden_arcanus:ported/mortem_helmet"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:mortem_chestplate",
+      "recipe": "forbidden_arcanus:ported/mortem_chestplate"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:mortem_leggings",
+      "recipe": "forbidden_arcanus:ported/mortem_leggings"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:mortem_boots",
+      "recipe": "forbidden_arcanus:ported/mortem_boots"
+    }
+  ]
+}

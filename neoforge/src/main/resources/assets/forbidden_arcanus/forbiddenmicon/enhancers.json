@@ -2,7 +2,7 @@
   "category": "rituals",
   "icon": "forbidden_arcanus:artisan_relic",
   "title": "forbiddenmicon.forbidden_arcanus.entry.enhancers.title",
-  "order": 61,
+  "order": 60,
   "items": [
     "forbidden_arcanus:crimson_stone",
     "forbidden_arcanus:elementarium",

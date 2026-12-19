@@ -29,7 +29,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.valhelsia.valhelsia_core.datagen.ValhelsiaBlockLootTables;
 
-import java.util.List;
 import java.util.Set;
 
 /**
@@ -74,8 +73,8 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.DESK.get());
         this.dropSelf(ModBlocks.NIPA.get());
         this.dropOther(ModBlocks.WAND_DESK.get(), ModBlocks.DESK.get());
-        for (Block forge : List.of(ModBlocks.HEPHAESTUS_FORGE.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_1.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_2.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_3.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_4.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_5.get())) {
-            this.add(forge, LootTable.lootTable().withPool(this.applyExplosionCondition(forge, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModBlocks.HEPHAESTUS_FORGE.get()).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState(forge).copy(ModBlockStateProperties.FORGE_TIER)).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(ModDataComponents.FORGE_ESSENCES.get()))))));
+        for (Block forge : java.util.List.of(ModBlocks.HEPHAESTUS_FORGE_TIER_1.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_2.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_3.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_4.get(), ModBlocks.HEPHAESTUS_FORGE_TIER_5.get())) {
+            this.add(forge, LootTable.lootTable().withPool(this.applyExplosionCondition(forge, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(forge).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(ModDataComponents.FORGE_ESSENCES.get()))))));
         }
         this.dropSelf(ModBlocks.QUANTUM_CORE.get());
         this.dropSelf(ModBlocks.QUANTUM_INJECTOR.get());
@@ -84,7 +83,6 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropSelf(ModBlocks.RUNE_BLOCK.get());
         this.dropSelf(ModBlocks.STELLARITE_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_BLOCK.get());
-        this.dropSelf(ModBlocks.STYGIAN_STEEL_BLOCK.get());
         this.dropSelf(ModBlocks.OBSIDIANSTEEL_BLOCK.get());
         this.dropSelf(ModBlocks.DEORUM_LANTERN.get());
         this.dropSelf(ModBlocks.DEORUM_SOUL_LANTERN.get());
@@ -207,9 +205,6 @@ public class ModBlockLootTables extends ValhelsiaBlockLootTables {
         this.dropOther(ModBlocks.DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
         this.dropOther(ModBlocks.WALL_DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
         this.dropOther(ModBlocks.HANGING_DEORUM_CANDELABRA.get(), ModItems.DEORUM_CANDELABRA.get());
-        this.dropSelf(ModBlocks.ASTERITE_BLOCK.get());
-        this.add(ModBlocks.ASTERITE_DEBRIS.get(), block -> this.createOreDrop(block, ModItems.ASTERITE_CHUNK.get()));
-        this.dropSelf(ModBlocks.STYGIAN_STEEL_BLOCK.get());
         this.dropSelf(ModBlocks.GILDED_DARKSTONE.get());
         this.dropSelf(ModBlocks.ARCANE_CHISELED_DARKSTONE.get());
         this.dropSelf(ModBlocks.RUNIC_CHISELED_POLISHED_DARKSTONE.get());

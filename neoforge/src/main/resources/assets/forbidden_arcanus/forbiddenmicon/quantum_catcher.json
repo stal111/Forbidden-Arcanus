@@ -1,7 +1,7 @@
 {
   "category": "equipment",
   "icon": "forbidden_arcanus:quantum_catcher",
-  "order": 50,
+  "order": 49,
   "items": [
     "forbidden_arcanus:quantum_core",
     "forbidden_arcanus:white_quantum_catcher",

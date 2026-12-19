@@ -1,7 +1,7 @@
 {
   "category": "equipment",
   "icon": "forbidden_arcanus:ecto_blaster",
-  "order": 49,
+  "order": 48,
   "pages": [
     {
       "type": "text",
