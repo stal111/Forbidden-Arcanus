@@ -47,6 +47,7 @@ public class ClientSetup {
         //modEventBus.addListener(this::onTextureStitch);
         modEventBus.addListener(this::onRegisterGuiOverlays);
         modEventBus.addListener(this::onRegisterTooltipComponents);
+        modEventBus.addListener(this::onAddClientReloadListeners);
 
         if (ModList.get().isLoaded("ponder")) {
 //            ForbiddenArcanusPonderPlugin.register();
