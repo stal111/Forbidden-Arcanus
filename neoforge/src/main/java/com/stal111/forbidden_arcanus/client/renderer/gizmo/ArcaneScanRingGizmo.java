@@ -5,6 +5,7 @@ import net.minecraft.gizmos.Gizmo;
 import net.minecraft.gizmos.GizmoPrimitives;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.EasingType;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.function.BooleanSupplier;
@@ -45,8 +46,7 @@ public record ArcaneScanRingGizmo(
         }
 
         float progress = 1.0F - alphaMultiplier;
-        float inv = 1.0F - progress;
-        float radiusEase = 1.0F - inv * inv * inv;
+        float radiusEase = EasingType.OUT_CUBIC.apply(progress);
 
         float fadeIn = Math.clamp(progress / 0.12F, 0.0F, 1.0F);
         float fadeOut = progress < 0.45F ? 1.0F : Math.clamp(1.0F - (progress - 0.45F) / 0.55F, 0.0F, 1.0F);

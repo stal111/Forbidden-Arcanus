@@ -6,12 +6,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHintStyle;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
@@ -20,11 +18,17 @@ import java.util.Optional;
 public final class MultiblockHintRenderer implements MultiblockHints.Renderer, MultiblockHintQuery {
 
     private final MultiblockScanEffect scanEffect;
+    private final MultiblockHintGizmo.CellDecorator cellDecorator;
     private @Nullable PinnedMultiblock pinned;
     private int scanRingGeneration;
 
-    public MultiblockHintRenderer(MultiblockScanEffect scanEffect) {
+    public MultiblockHintRenderer(MultiblockScanEffect scanEffect, MultiblockHintGizmo.CellDecorator cellDecorator) {
         this.scanEffect = scanEffect;
+        this.cellDecorator = cellDecorator;
+    }
+
+    public MultiblockHintRenderer(MultiblockScanEffect scanEffect) {
+        this(scanEffect, MultiblockHintGizmo.CellDecorator.NONE);
     }
 
     @Override
@@ -84,12 +88,15 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer, M
         BlockState focusedBlock = blueprint.resolveFocusedBlock(player);
 
         for (UpwardsBlockPattern.Mismatch mismatch : blueprint.mismatches()) {
-            float delaySeconds = blueprint.rippleDelayFor(mismatch.pos());
-            MultiblockHintStyle style = mismatch.style();
-            MultiblockHintGizmo.Focus focus = blueprint.focusFor(mismatch, focusedBlock);
-
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis(), delaySeconds, focus, MultiblockHintGizmo.Pass.FOREGROUND));
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis(), delaySeconds, focus, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
+            MultiblockHintGizmo.submit(
+                    mismatch.pos(),
+                    mismatch.style(),
+                    mismatch.occupied(),
+                    blueprint.pinnedAtMillis(),
+                    blueprint.rippleDelayFor(mismatch.pos()),
+                    blueprint.focusFor(mismatch, focusedBlock),
+                    this.cellDecorator
+            );
         }
     }
 

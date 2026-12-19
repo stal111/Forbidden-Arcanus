@@ -5,21 +5,18 @@ import net.minecraft.gizmos.CuboidGizmo;
 import net.minecraft.gizmos.Gizmo;
 import net.minecraft.gizmos.GizmoPrimitives;
 import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.EasingType;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHintStyle;
 
-public record MultiblockHintGizmo(
-        BlockPos pos,
-        MultiblockHintStyle style,
-        boolean occupied,
-        long pinnedAtMillis,
-        float rippleDelaySeconds,
-        Focus focus,
-        Pass pass
-) implements Gizmo {
+import java.util.EnumMap;
+import java.util.Map;
+
+public final class MultiblockHintGizmo implements Gizmo {
 
     private static final double EMPTY_INSET = 0.04;
     private static final double OCCUPIED_OUTSET = 0.004;
@@ -33,6 +30,52 @@ public record MultiblockHintGizmo(
     private static final double BRACKET_ARM_RATIO = 0.24;
     private static final int MOTE_COUNT = 2;
 
+    private static final Map<MultiblockHintStyle.Motif, MotifRenderer> MOTIF_RENDERERS = createMotifRenderers();
+
+    public static final CellDecorator RISING_MOTES = MultiblockHintGizmo::emitRisingMotes;
+
+    private final BlockPos pos;
+    private final MultiblockHintStyle style;
+    private final boolean occupied;
+    private final long pinnedAtMillis;
+    private final float rippleDelaySeconds;
+    private final Focus focus;
+    private final CellDecorator cellDecorator;
+    private final Pass pass;
+
+    private MultiblockHintGizmo(
+            BlockPos pos,
+            MultiblockHintStyle style,
+            boolean occupied,
+            long pinnedAtMillis,
+            float rippleDelaySeconds,
+            Focus focus,
+            CellDecorator cellDecorator,
+            Pass pass
+    ) {
+        this.pos = pos;
+        this.style = style;
+        this.occupied = occupied;
+        this.pinnedAtMillis = pinnedAtMillis;
+        this.rippleDelaySeconds = rippleDelaySeconds;
+        this.focus = focus;
+        this.cellDecorator = cellDecorator;
+        this.pass = pass;
+    }
+
+    public static void submit(
+            BlockPos pos,
+            MultiblockHintStyle style,
+            boolean occupied,
+            long pinnedAtMillis,
+            float rippleDelaySeconds,
+            Focus focus,
+            CellDecorator cellDecorator
+    ) {
+        Gizmos.addGizmo(new MultiblockHintGizmo(pos, style, occupied, pinnedAtMillis, rippleDelaySeconds, focus, cellDecorator, Pass.FOREGROUND));
+        Gizmos.addGizmo(new MultiblockHintGizmo(pos, style, occupied, pinnedAtMillis, rippleDelaySeconds, focus, cellDecorator, Pass.XRAY)).setAlwaysOnTop();
+    }
+
     @Override
     public void emit(GizmoPrimitives primitives, float alphaMultiplier) {
         float elapsedSeconds = (Util.getMillis() - this.pinnedAtMillis) / 1000.0F;
@@ -41,7 +84,7 @@ public record MultiblockHintGizmo(
         }
 
         float activeSeconds = elapsedSeconds - this.rippleDelaySeconds;
-        float appearEase = easeOutCubic(Math.clamp(activeSeconds / APPEAR_DURATION_SECONDS, 0.0F, 1.0F));
+        float appearEase = EasingType.OUT_CUBIC.apply(Math.clamp(activeSeconds / APPEAR_DURATION_SECONDS, 0.0F, 1.0F));
         float pulse = 0.88F + 0.12F * (float) Math.sin(activeSeconds * Math.PI * 1.2);
         float alpha = appearEase * pulse * alphaMultiplier;
 
@@ -76,22 +119,30 @@ public record MultiblockHintGizmo(
 
         int strokeColor = scaleAlpha(this.style.strokeColor(), alpha * this.focus.strokeAlphaScale);
         emitCornerBrackets(primitives, center, frameHalf, strokeColor, FOREGROUND_LINE_WIDTH * this.focus.lineWidthScale);
-        emitMotif(primitives, this.style.motif(), center, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH * this.focus.lineWidthScale);
+        motifRenderer(this.style.motif()).emit(primitives, center, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH * this.focus.lineWidthScale);
 
         if (!this.occupied && this.focus != Focus.DIMMED) {
-            this.emitRisingMotes(primitives, center, fillHalf, activeSeconds, alpha);
+            this.cellDecorator.emit(primitives, this.pos, this.style, center, fillHalf, activeSeconds, alpha);
         }
     }
 
     private void emitXray(GizmoPrimitives primitives, Vec3 center, double frameHalf, float alpha) {
         int xrayColor = scaleAlpha(this.style.strokeColor(), alpha * this.style.xrayAlphaScale() * this.focus.xrayAlphaScale);
         emitCornerBrackets(primitives, center, frameHalf, xrayColor, XRAY_LINE_WIDTH * this.focus.lineWidthScale);
-        emitMotif(primitives, this.style.motif(), center, frameHalf, xrayColor, XRAY_MOTIF_WIDTH * this.focus.lineWidthScale);
+        motifRenderer(this.style.motif()).emit(primitives, center, frameHalf, xrayColor, XRAY_MOTIF_WIDTH * this.focus.lineWidthScale);
     }
 
-    private void emitRisingMotes(GizmoPrimitives primitives, Vec3 center, double half, float activeSeconds, float alpha) {
-        long hash = this.pos.asLong() * 0x9E3779B97F4A7C15L;
-        int baseColor = this.style.strokeColor();
+    private static void emitRisingMotes(
+            GizmoPrimitives primitives,
+            BlockPos pos,
+            MultiblockHintStyle style,
+            Vec3 center,
+            double half,
+            float activeSeconds,
+            float alpha
+    ) {
+        long hash = pos.asLong() * 0x9E3779B97F4A7C15L;
+        int baseColor = style.strokeColor();
         double y0 = center.y - half;
         double height = half * 2.0;
 
@@ -141,42 +192,52 @@ public record MultiblockHintGizmo(
         }
     }
 
-    private static void emitMotif(GizmoPrimitives primitives, MultiblockHintStyle.Motif motif, Vec3 center, double half, int color, float lineWidth) {
+    private static Map<MultiblockHintStyle.Motif, MotifRenderer> createMotifRenderers() {
+        Map<MultiblockHintStyle.Motif, MotifRenderer> map = new EnumMap<>(MultiblockHintStyle.Motif.class);
+        map.put(MultiblockHintStyle.Motif.NONE, MotifRenderer.NONE);
+        map.put(MultiblockHintStyle.Motif.SQUARE, MultiblockHintGizmo::emitSquareMotif);
+        map.put(MultiblockHintStyle.Motif.DIAMOND, MultiblockHintGizmo::emitDiamondMotif);
+        map.put(MultiblockHintStyle.Motif.CROSS, MultiblockHintGizmo::emitCrossMotif);
+        return map;
+    }
+
+    private static MotifRenderer motifRenderer(MultiblockHintStyle.Motif motif) {
+        return MOTIF_RENDERERS.getOrDefault(motif, MotifRenderer.NONE);
+    }
+
+    private static void emitSquareMotif(GizmoPrimitives primitives, Vec3 center, double half, int color, float lineWidth) {
         double topY = center.y + half;
+        double m = half * 0.52;
+        Vec3 a = new Vec3(center.x - m, topY, center.z - m);
+        Vec3 b = new Vec3(center.x + m, topY, center.z - m);
+        Vec3 c = new Vec3(center.x + m, topY, center.z + m);
+        Vec3 d = new Vec3(center.x - m, topY, center.z + m);
 
-        switch (motif) {
-            case SQUARE -> {
-                double m = half * 0.52;
-                Vec3 a = new Vec3(center.x - m, topY, center.z - m);
-                Vec3 b = new Vec3(center.x + m, topY, center.z - m);
-                Vec3 c = new Vec3(center.x + m, topY, center.z + m);
-                Vec3 d = new Vec3(center.x - m, topY, center.z + m);
+        primitives.addLine(a, b, color, lineWidth);
+        primitives.addLine(b, c, color, lineWidth);
+        primitives.addLine(c, d, color, lineWidth);
+        primitives.addLine(d, a, color, lineWidth);
+    }
 
-                primitives.addLine(a, b, color, lineWidth);
-                primitives.addLine(b, c, color, lineWidth);
-                primitives.addLine(c, d, color, lineWidth);
-                primitives.addLine(d, a, color, lineWidth);
-            }
-            case DIAMOND -> {
-                double r = half * 0.60;
-                Vec3 n = new Vec3(center.x, topY, center.z - r);
-                Vec3 e = new Vec3(center.x + r, topY, center.z);
-                Vec3 s = new Vec3(center.x, topY, center.z + r);
-                Vec3 w = new Vec3(center.x - r, topY, center.z);
+    private static void emitDiamondMotif(GizmoPrimitives primitives, Vec3 center, double half, int color, float lineWidth) {
+        double topY = center.y + half;
+        double r = half * 0.60;
+        Vec3 n = new Vec3(center.x, topY, center.z - r);
+        Vec3 e = new Vec3(center.x + r, topY, center.z);
+        Vec3 s = new Vec3(center.x, topY, center.z + r);
+        Vec3 w = new Vec3(center.x - r, topY, center.z);
 
-                primitives.addLine(n, e, color, lineWidth);
-                primitives.addLine(e, s, color, lineWidth);
-                primitives.addLine(s, w, color, lineWidth);
-                primitives.addLine(w, n, color, lineWidth);
-            }
-            case CROSS -> {
-                double m = half * 0.50;
-                primitives.addLine(new Vec3(center.x - m, topY, center.z - m), new Vec3(center.x + m, topY, center.z + m), color, lineWidth);
-                primitives.addLine(new Vec3(center.x + m, topY, center.z - m), new Vec3(center.x - m, topY, center.z + m), color, lineWidth);
-            }
-            case NONE -> {
-            }
-        }
+        primitives.addLine(n, e, color, lineWidth);
+        primitives.addLine(e, s, color, lineWidth);
+        primitives.addLine(s, w, color, lineWidth);
+        primitives.addLine(w, n, color, lineWidth);
+    }
+
+    private static void emitCrossMotif(GizmoPrimitives primitives, Vec3 center, double half, int color, float lineWidth) {
+        double topY = center.y + half;
+        double m = half * 0.50;
+        primitives.addLine(new Vec3(center.x - m, topY, center.z - m), new Vec3(center.x + m, topY, center.z + m), color, lineWidth);
+        primitives.addLine(new Vec3(center.x + m, topY, center.z - m), new Vec3(center.x - m, topY, center.z + m), color, lineWidth);
     }
 
     private static int scaleAlpha(int color, float factor) {
@@ -184,9 +245,20 @@ public record MultiblockHintGizmo(
         return ARGB.color(alpha, color);
     }
 
-    private static float easeOutCubic(float t) {
-        float inv = 1.0F - t;
-        return 1.0F - inv * inv * inv;
+    @FunctionalInterface
+    public interface CellDecorator {
+
+        CellDecorator NONE = (_, _, _, _, _, _, _) -> {};
+
+        void emit(GizmoPrimitives primitives, BlockPos pos, MultiblockHintStyle style, Vec3 center, double half, float activeSeconds, float alpha);
+    }
+
+    @FunctionalInterface
+    public interface MotifRenderer {
+
+        MotifRenderer NONE = (_, _, _, _, _) -> {};
+
+        void emit(GizmoPrimitives primitives, Vec3 center, double half, int color, float lineWidth);
     }
 
     public enum Focus {
@@ -207,7 +279,7 @@ public record MultiblockHintGizmo(
         }
     }
 
-    public enum Pass {
+    private enum Pass {
         FOREGROUND,
         XRAY
     }

@@ -7,6 +7,7 @@ import com.stal111.forbidden_arcanus.client.gui.overlay.FlyingLabelOverlay;
 import com.stal111.forbidden_arcanus.client.gui.overlay.WandIndicatorLayer;
 import com.stal111.forbidden_arcanus.client.renderer.EssenceBox;
 import com.stal111.forbidden_arcanus.client.renderer.gizmo.ArcaneScanRingGizmo;
+import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintGizmo;
 import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintRenderer;
 import com.stal111.forbidden_arcanus.client.tooltip.CapacityBucketTooltip;
 import com.stal111.forbidden_arcanus.client.tooltip.ClientCapacityBucketTooltip;
@@ -75,7 +76,7 @@ public class ClientSetup {
         FLYING_LABELS.add(new PedestalFlyingLabel());
         FLYING_LABELS.add(new EssenceCauldronFlyingLabel());
 
-        MultiblockHintRenderer multiblockHintRenderer = new MultiblockHintRenderer(ArcaneScanRingGizmo::emit);
+        MultiblockHintRenderer multiblockHintRenderer = new MultiblockHintRenderer(ArcaneScanRingGizmo::emit, MultiblockHintGizmo.RISING_MOTES);
         MultiblockHints.setRenderer(multiblockHintRenderer);
         NeoForge.EVENT_BUS.addListener(multiblockHintRenderer::onClientTick);
 
