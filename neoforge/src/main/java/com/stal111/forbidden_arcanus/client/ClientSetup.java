@@ -1,7 +1,6 @@
 package com.stal111.forbidden_arcanus.client;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
-import com.stal111.forbidden_arcanus.client.gui.label.*;
 import com.stal111.forbidden_arcanus.client.gui.overlay.AurealMeterOverlay;
 import com.stal111.forbidden_arcanus.client.gui.overlay.FlyingLabelOverlay;
 import com.stal111.forbidden_arcanus.client.gui.overlay.WandIndicatorLayer;
@@ -23,13 +22,11 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.registries.NewClientRegistryEvent;
 import net.valhelsia.valhelsia_core.api.client.ClientSetupHelper;
 import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintEffects;
 import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintGizmo;
 import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintManager;
-
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 import static com.stal111.forbidden_arcanus.client.model.FAModelLayers.DETAILED_OBSIDIAN_SKULL;
 import static com.stal111.forbidden_arcanus.client.model.FAModelLayers.OBSIDIAN_SKULL;
@@ -40,13 +37,12 @@ import static com.stal111.forbidden_arcanus.client.model.FAModelLayers.OBSIDIAN_
  */
 public class ClientSetup {
 
-    public static final List<FlyingLabel<?>> FLYING_LABELS = new CopyOnWriteArrayList<>();
-
     public ClientSetup(ClientSetupHelper helper, IEventBus modEventBus) {
         for (ObsidianSkullType type : ObsidianSkullType.values()) {
             helper.registerSkullModel(type, (modelSet) -> new SkullModel(modelSet.bakeLayer(type.hasDetailedModel() ? DETAILED_OBSIDIAN_SKULL : OBSIDIAN_SKULL)), type.getTexture().texturePath());
         }
 
+        modEventBus.addListener(this::onNewClientRegistry);
         modEventBus.addListener(this::onClientSetup);
         //modEventBus.addListener(this::onTextureStitch);
         modEventBus.addListener(this::onRegisterGuiOverlays);
@@ -55,6 +51,11 @@ public class ClientSetup {
         if (ModList.get().isLoaded("ponder")) {
 //            ForbiddenArcanusPonderPlugin.register();
         }
+    }
+
+    @SubscribeEvent
+    public void onNewClientRegistry(NewClientRegistryEvent event) {
+        event.register(FAClientRegistries.FLYING_LABEL_REGISTRY);
     }
 
     @SubscribeEvent
@@ -75,12 +76,6 @@ public class ClientSetup {
                 ModBlockPatterns.ARCANE_HINT_EFFECTS,
                 new MultiblockHintEffects(ArcaneScanRingGizmo::emit, MultiblockHintGizmo.RISING_MOTES)
         );
-
-        FLYING_LABELS.add(new EssenceStorageFlyingLabel());
-        FLYING_LABELS.add(new QuantumCatcherFlyingLabel());
-        FLYING_LABELS.add(new PedestalFlyingLabel());
-        FLYING_LABELS.add(new EssenceCauldronFlyingLabel());
-        FLYING_LABELS.add(new MultiblockFlyingLabel(MultiblockHintManager.getInstance()));
     }
 
     private void registerCosmetics() {

@@ -20,5 +20,6 @@ public class ModClientRegistryCollector extends ClientRegistryCollector {
         this.addHelper(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, ModConditionalItemModelProperties.class);
         this.addHelper(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, ModRangeSelectItemModelProperties.class);
         this.addHelper(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, ModSpecialModelRenderers.class);
+        this.addHelper(FAClientRegistries.FLYING_LABEL, ModFlyingLabels.class);
     }
 }

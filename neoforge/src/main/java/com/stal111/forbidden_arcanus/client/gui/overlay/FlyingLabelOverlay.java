@@ -1,6 +1,5 @@
 package com.stal111.forbidden_arcanus.client.gui.overlay;
 
-import com.stal111.forbidden_arcanus.client.ClientSetup;
 import com.stal111.forbidden_arcanus.client.gui.label.BlockFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.EntityFlyingLabel;
 import com.stal111.forbidden_arcanus.client.gui.label.FlyingLabel;
@@ -8,6 +7,7 @@ import com.stal111.forbidden_arcanus.client.gui.label.WorldFlyingLabel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
@@ -33,8 +33,31 @@ public class FlyingLabelOverlay implements HudLayer {
 
     private static final float FADE_SPEED = 0.35F;
 
+    private static List<BlockFlyingLabel> blockLabels = List.of();
+    private static List<EntityFlyingLabel> entityLabels = List.of();
+    private static List<WorldFlyingLabel> worldLabels = List.of();
+
     private float currentAlpha = 0.0F;
     private List<Component> lastComponents = new ArrayList<>();
+
+    public static void bake(Registry<FlyingLabel<?>> registry) {
+        List<BlockFlyingLabel> block = new ArrayList<>();
+        List<EntityFlyingLabel> entity = new ArrayList<>();
+        List<WorldFlyingLabel> world = new ArrayList<>();
+
+        for (FlyingLabel<?> label : registry) {
+            switch (label) {
+                case BlockFlyingLabel blockLabel -> block.add(blockLabel);
+                case EntityFlyingLabel entityLabel -> entity.add(entityLabel);
+                case WorldFlyingLabel worldLabel -> world.add(worldLabel);
+                default -> {}
+            }
+        }
+
+        blockLabels = List.copyOf(block);
+        entityLabels = List.copyOf(entity);
+        worldLabels = List.copyOf(world);
+    }
 
     @Override
     public void render(@NotNull GuiGraphicsExtractor guiGraphics) {
@@ -56,14 +79,14 @@ public class FlyingLabelOverlay implements HudLayer {
 
         if (hitResult != null && hitResult.getType() != HitResult.Type.MISS) {
             if (hitResult instanceof BlockHitResult result) {
-                components = this.collectComponents(BlockFlyingLabel.class, stack, result);
+                components = this.collectComponents(blockLabels, stack, result);
             } else if (hitResult instanceof EntityHitResult result) {
-                components = this.collectComponents(EntityFlyingLabel.class, stack, result);
+                components = this.collectComponents(entityLabels, stack, result);
             }
         }
 
         if (components.isEmpty()) {
-            components = this.collectComponents(WorldFlyingLabel.class, stack, hitResult);
+            components = this.collectComponents(worldLabels, stack, hitResult);
         }
 
         float delta = Math.min(guiGraphics.deltaTracker().getRealtimeDeltaTicks(), 3.0F);
@@ -136,15 +159,13 @@ public class FlyingLabelOverlay implements HudLayer {
         guiGraphics.fill(left, top, right, bottom, bg);
     }
 
-    private <R extends HitResult> List<Component> collectComponents(Class<? extends FlyingLabel<R>> clazz, ItemStack stack, R result) {
+    private <R extends HitResult> List<Component> collectComponents(List<? extends FlyingLabel<R>> labels, ItemStack stack, R result) {
         Minecraft minecraft = Minecraft.getInstance();
-
         List<Component> components = new ArrayList<>();
 
-        ClientSetup.FLYING_LABELS.stream()
-                .filter(clazz::isInstance)
-                .map(clazz::cast)
-                .forEach(flyingLabel -> flyingLabel.getComponents(minecraft.level, minecraft.player, stack, result, components::add));
+        for (FlyingLabel<R> flyingLabel : labels) {
+            flyingLabel.getComponents(minecraft.level, minecraft.player, stack, result, components::add);
+        }
 
         return components;
     }
