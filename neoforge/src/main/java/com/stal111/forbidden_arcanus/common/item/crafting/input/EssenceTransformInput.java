@@ -4,9 +4,7 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceValue;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-import java.util.function.IntConsumer;
-
-public record EssenceTransformInput(ItemStack item, EssenceValue essenceValue, IntConsumer consumeEssence) implements RecipeInput {
+public record EssenceTransformInput(ItemStack item, EssenceValue essenceValue) implements RecipeInput {
 
     @Override
     public ItemStack getItem(int index) {

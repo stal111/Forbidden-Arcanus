@@ -49,11 +49,12 @@ public record EssenceTransformRecipe(
 
     @Override
     public ItemStack assemble(EssenceTransformInput input) {
-        input.consumeEssence().accept(this.essenceCost.value().amount());
-
-        input.item().shrink(1);
-
         return this.result.create();
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 
     @Override

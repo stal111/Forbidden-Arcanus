@@ -6,8 +6,6 @@ import com.stal111.forbidden_arcanus.core.init.ModBlocks
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.EssenceTransformRecipeBuilder
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.Advancement
-import net.minecraft.core.HolderLookup
-import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
