@@ -7,12 +7,10 @@ import com.stal111.forbidden_arcanus.client.gui.overlay.FlyingLabelOverlay;
 import com.stal111.forbidden_arcanus.client.gui.overlay.WandIndicatorLayer;
 import com.stal111.forbidden_arcanus.client.renderer.EssenceBox;
 import com.stal111.forbidden_arcanus.client.renderer.gizmo.ArcaneScanRingGizmo;
-import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintGizmo;
-import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintRenderer;
 import com.stal111.forbidden_arcanus.client.tooltip.CapacityBucketTooltip;
 import com.stal111.forbidden_arcanus.client.tooltip.ClientCapacityBucketTooltip;
 import com.stal111.forbidden_arcanus.client.tooltip.ClientWandStatsTooltip;
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
+import com.stal111.forbidden_arcanus.common.block.ModBlockPatterns;
 import com.stal111.forbidden_arcanus.common.block.skull.ObsidianSkullType;
 import com.stal111.forbidden_arcanus.common.item.wand.WandStats;
 import net.minecraft.client.model.object.skull.SkullModel;
@@ -25,8 +23,10 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
-import net.neoforged.neoforge.common.NeoForge;
 import net.valhelsia.valhelsia_core.api.client.ClientSetupHelper;
+import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintEffects;
+import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintGizmo;
+import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintManager;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -71,16 +71,16 @@ public class ClientSetup {
 //            });
         });
 
+        MultiblockHintManager.getInstance().registerEffects(
+                ModBlockPatterns.ARCANE_HINT_EFFECTS,
+                new MultiblockHintEffects(ArcaneScanRingGizmo::emit, MultiblockHintGizmo.RISING_MOTES)
+        );
+
         FLYING_LABELS.add(new EssenceStorageFlyingLabel());
         FLYING_LABELS.add(new QuantumCatcherFlyingLabel());
         FLYING_LABELS.add(new PedestalFlyingLabel());
         FLYING_LABELS.add(new EssenceCauldronFlyingLabel());
-
-        MultiblockHintRenderer multiblockHintRenderer = new MultiblockHintRenderer(ArcaneScanRingGizmo::emit, MultiblockHintGizmo.RISING_MOTES);
-        MultiblockHints.setRenderer(multiblockHintRenderer);
-        NeoForge.EVENT_BUS.addListener(multiblockHintRenderer::onClientTick);
-
-        FLYING_LABELS.add(new MultiblockFlyingLabel(multiblockHintRenderer));
+        FLYING_LABELS.add(new MultiblockFlyingLabel(MultiblockHintManager.getInstance()));
     }
 
     private void registerCosmetics() {

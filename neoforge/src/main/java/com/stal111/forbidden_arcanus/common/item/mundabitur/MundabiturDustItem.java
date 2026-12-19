@@ -1,7 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.google.common.base.Suppliers;
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHints;
 import com.stal111.forbidden_arcanus.core.init.ModSounds;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.sounds.SoundSource;

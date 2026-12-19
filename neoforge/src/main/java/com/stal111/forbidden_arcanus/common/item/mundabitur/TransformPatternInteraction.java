@@ -1,6 +1,6 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHints;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;

@@ -1,6 +1,6 @@
 package com.stal111.forbidden_arcanus.client.gui.label;
 
-import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintQuery;
+import net.valhelsia.valhelsia_core.api.client.block.pattern.MultiblockHintQuery;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
