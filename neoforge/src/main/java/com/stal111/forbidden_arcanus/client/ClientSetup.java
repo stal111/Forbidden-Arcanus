@@ -23,6 +23,7 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.common.NeoForge;
 import net.valhelsia.valhelsia_core.api.client.ClientSetupHelper;
 
 import java.util.List;
@@ -73,7 +74,9 @@ public class ClientSetup {
         FLYING_LABELS.add(new PedestalFlyingLabel());
         FLYING_LABELS.add(new EssenceCauldronFlyingLabel());
 
-        MultiblockHints.setRenderer(new MultiblockHintRenderer());
+        MultiblockHintRenderer multiblockHintRenderer = new MultiblockHintRenderer();
+        MultiblockHints.setRenderer(multiblockHintRenderer);
+        NeoForge.EVENT_BUS.addListener(multiblockHintRenderer::onClientTick);
     }
 
     private void registerCosmetics() {

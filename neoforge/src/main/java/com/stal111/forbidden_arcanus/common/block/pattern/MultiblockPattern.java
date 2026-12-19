@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public final class MultiblockPattern {
@@ -43,7 +44,7 @@ public final class MultiblockPattern {
         return this.pattern.matches(level, pos);
     }
 
-    public List<Mismatch> findMismatches(LevelReader level, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+    public Optional<Placement> findBestPlacement(LevelReader level, BlockPos anchorPos, @Nullable Direction preferredForwards) {
         List<Direction> directions = this.symmetric
                 ? List.of(Direction.NORTH)
                 : orderedHorizontalDirections(preferredForwards);
@@ -54,23 +55,78 @@ public final class MultiblockPattern {
         int height = this.pattern.getHeight();
         int depth = this.pattern.getDepth();
 
-        List<Mismatch> bestMismatches = null;
+        Placement bestPlacement = null;
+        int bestMismatchCount = Integer.MAX_VALUE;
 
         for (Vec3i anchor : this.anchors) {
             for (Direction forwards : directions) {
-                List<Mismatch> mismatches = this.collectMismatches(grid, width, height, depth, anchorPos, anchor, forwards, cache);
-
-                if (mismatches.isEmpty()) {
-                    return List.of();
+                int mismatchCount = this.countMismatches(grid, width, height, depth, anchorPos, anchor, forwards, cache);
+                if (mismatchCount == 0) {
+                    return Optional.empty();
                 }
 
-                if (bestMismatches == null || mismatches.size() < bestMismatches.size()) {
-                    bestMismatches = mismatches;
+                if (mismatchCount < bestMismatchCount) {
+                    bestMismatchCount = mismatchCount;
+                    bestPlacement = new Placement(anchor, forwards);
                 }
             }
         }
 
-        return bestMismatches != null ? bestMismatches : List.of();
+        return Optional.ofNullable(bestPlacement);
+    }
+
+    public List<Mismatch> findMismatches(LevelReader level, BlockPos anchorPos, Placement placement) {
+        LoadingCache<BlockPos, BlockInWorld> cache = BlockPattern.createLevelCache(level, false);
+        return this.collectMismatches(
+                this.pattern.getPattern(),
+                this.pattern.getWidth(),
+                this.pattern.getHeight(),
+                this.pattern.getDepth(),
+                anchorPos,
+                placement.anchor(),
+                placement.forwards(),
+                cache
+        );
+    }
+
+    public List<Mismatch> findMismatches(LevelReader level, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+        return this.findBestPlacement(level, anchorPos, preferredForwards)
+                .map(placement -> this.findMismatches(level, anchorPos, placement))
+                .orElse(List.of());
+    }
+
+    private int countMismatches(
+            Predicate<BlockInWorld>[][][] grid,
+            int width,
+            int height,
+            int depth,
+            BlockPos anchorWorldPos,
+            Vec3i anchor,
+            Direction forwards,
+            LoadingCache<BlockPos, BlockInWorld> cache
+    ) {
+        int count = 0;
+        int fx = forwards.getStepX();
+        int fz = forwards.getStepZ();
+
+        for (int z = 0; z < depth; z++) {
+            int dz = z - anchor.getZ();
+
+            for (int y = 0; y < height; y++) {
+                int dy = -(y - anchor.getY());
+
+                for (int x = 0; x < width; x++) {
+                    int dx = x - anchor.getX();
+                    BlockPos worldPos = anchorWorldPos.offset(-fz * dx + fx * dz, dy, fx * dx + fz * dz);
+
+                    if (!grid[z][y][x].test(cache.getUnchecked(worldPos))) {
+                        count++;
+                    }
+                }
+            }
+        }
+
+        return count;
     }
 
     private List<Mismatch> collectMismatches(
@@ -123,6 +179,9 @@ public final class MultiblockPattern {
         }
 
         return directions;
+    }
+
+    public record Placement(Vec3i anchor, Direction forwards) {
     }
 
     public record Mismatch(BlockPos pos, MultiblockHint hint, boolean occupied) {

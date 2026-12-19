@@ -6,25 +6,23 @@ import net.minecraft.gizmos.Gizmo;
 import net.minecraft.gizmos.GizmoPrimitives;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Util;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.function.BooleanSupplier;
 
 public record MultiblockHintGizmo(
         BlockPos pos,
         MultiblockHintStyle style,
         boolean occupied,
-        float rippleDelay,
-        Pass pass,
-        BooleanSupplier active
+        long pinnedAtMillis,
+        float rippleDelaySeconds,
+        Pass pass
 ) implements Gizmo {
 
     private static final double EMPTY_INSET = 0.04;
     private static final double OCCUPIED_OUTSET = 0.004;
     private static final double OCCUPIED_FRAME_OFFSET = 0.002;
-    private static final float APPEAR_DURATION = 0.06F;
-    private static final float FADE_START = 0.76F;
+    private static final float APPEAR_DURATION_SECONDS = 0.30F;
 
     private static final float FOREGROUND_LINE_WIDTH = 2.2F;
     private static final float FOREGROUND_MOTIF_WIDTH = 1.8F;
@@ -35,22 +33,15 @@ public record MultiblockHintGizmo(
 
     @Override
     public void emit(GizmoPrimitives primitives, float alphaMultiplier) {
-        if (!this.active.getAsBoolean()) {
+        float elapsedSeconds = (Util.getMillis() - this.pinnedAtMillis) / 1000.0F;
+        if (elapsedSeconds <= this.rippleDelaySeconds) {
             return;
         }
 
-        float progress = 1.0F - alphaMultiplier;
-        if (progress <= this.rippleDelay) {
-            return;
-        }
-
-        float elapsed = progress - this.rippleDelay;
-        float appearEase = easeOutCubic(Math.clamp(elapsed / APPEAR_DURATION, 0.0F, 1.0F));
-        float fadeOut = progress < FADE_START
-                ? 1.0F
-                : Math.clamp(1.0F - (progress - FADE_START) / (1.0F - FADE_START), 0.0F, 1.0F);
-        float pulse = 0.88F + 0.12F * (float) Math.sin(elapsed * Math.PI * 6.0);
-        float alpha = appearEase * fadeOut * fadeOut * pulse;
+        float activeSeconds = elapsedSeconds - this.rippleDelaySeconds;
+        float appearEase = easeOutCubic(Math.clamp(activeSeconds / APPEAR_DURATION_SECONDS, 0.0F, 1.0F));
+        float pulse = 0.88F + 0.12F * (float) Math.sin(activeSeconds * Math.PI * 1.2);
+        float alpha = appearEase * pulse * alphaMultiplier;
 
         if (alpha <= 0.01F) {
             return;
@@ -61,7 +52,7 @@ public record MultiblockHintGizmo(
         Vec3 center = Vec3.atCenterOf(this.pos);
 
         if (this.pass == Pass.FOREGROUND) {
-            this.emitForeground(primitives, center, fillHalf, frameHalf, elapsed, alpha);
+            this.emitForeground(primitives, center, fillHalf, frameHalf, activeSeconds, alpha);
         } else {
             this.emitXray(primitives, center, frameHalf, alpha);
         }
@@ -76,7 +67,7 @@ public record MultiblockHintGizmo(
         return (0.5 - EMPTY_INSET) * scale;
     }
 
-    private void emitForeground(GizmoPrimitives primitives, Vec3 center, double fillHalf, double frameHalf, float elapsed, float alpha) {
+    private void emitForeground(GizmoPrimitives primitives, Vec3 center, double fillHalf, double frameHalf, float activeSeconds, float alpha) {
         int fillColor = ARGB.multiplyAlpha(this.style.fillColor(), alpha);
         AABB fillBox = AABB.ofSize(center, fillHalf * 2.0, fillHalf * 2.0, fillHalf * 2.0);
         new CuboidGizmo(fillBox, GizmoStyle.fill(fillColor), false).emit(primitives, 1.0F);
@@ -86,7 +77,7 @@ public record MultiblockHintGizmo(
         emitMotif(primitives, this.style.motif(), center, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH);
 
         if (!this.occupied) {
-            this.emitRisingMotes(primitives, center, fillHalf, elapsed, alpha);
+            this.emitRisingMotes(primitives, center, fillHalf, activeSeconds, alpha);
         }
     }
 
@@ -96,7 +87,7 @@ public record MultiblockHintGizmo(
         emitMotif(primitives, this.style.motif(), center, frameHalf, xrayColor, XRAY_MOTIF_WIDTH);
     }
 
-    private void emitRisingMotes(GizmoPrimitives primitives, Vec3 center, double half, float elapsed, float alpha) {
+    private void emitRisingMotes(GizmoPrimitives primitives, Vec3 center, double half, float activeSeconds, float alpha) {
         long hash = this.pos.asLong() * 0x9E3779B97F4A7C15L;
         int baseColor = this.style.strokeColor();
         double y0 = center.y - half;
@@ -108,7 +99,7 @@ public record MultiblockHintGizmo(
             double ox = ((((h >>> 8) & 0xFFL) / 255.0) * 2.0 - 1.0) * (half * 0.45);
             double oz = ((((h >>> 16) & 0xFFL) / 255.0) * 2.0 - 1.0) * (half * 0.45);
 
-            float t = (elapsed * 2.2F + phaseOffset) % 1.0F;
+            float t = (activeSeconds * 0.44F + phaseOffset) % 1.0F;
             float moteFade = (float) Math.sin(t * Math.PI);
             if (moteFade <= 0.02F) {
                 continue;

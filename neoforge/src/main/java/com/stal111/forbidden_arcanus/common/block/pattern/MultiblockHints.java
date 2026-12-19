@@ -1,18 +1,19 @@
 package com.stal111.forbidden_arcanus.common.block.pattern;
 
 import net.minecraft.core.BlockPos;
-
-import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Common entry point for displaying client-side multiblock mismatch projections
+ * Common entry point for pinning and clearing client-side multiblock projections
  * without coupling common code to client renderer classes.
  */
 public final class MultiblockHints {
 
     private static final Renderer NOOP = new Renderer() {
         @Override
-        public void show(BlockPos origin, List<MultiblockPattern.Mismatch> mismatches) {
+        public void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
         }
 
         @Override
@@ -29,10 +30,8 @@ public final class MultiblockHints {
         MultiblockHints.renderer = renderer;
     }
 
-    public static void show(BlockPos origin, List<MultiblockPattern.Mismatch> mismatches) {
-        if (!mismatches.isEmpty()) {
-            renderer.show(origin, mismatches);
-        }
+    public static void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+        renderer.togglePin(level, pattern, originPos, anchorPos, preferredForwards);
     }
 
     public static void clear() {
@@ -41,7 +40,7 @@ public final class MultiblockHints {
 
     public interface Renderer {
 
-        void show(BlockPos origin, List<MultiblockPattern.Mismatch> mismatches);
+        void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards);
 
         void clear();
     }

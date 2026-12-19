@@ -2,60 +2,200 @@ package com.stal111.forbidden_arcanus.client.renderer.gizmo;
 
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
+import com.stal111.forbidden_arcanus.core.init.ModParticles;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gizmos.Gizmos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.jspecify.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
 
-    private static final int HIGHLIGHT_DURATION_MILLIS = 5_000;
     private static final int SCAN_RING_DURATION_MILLIS = 750;
-    private static final float RIPPLE_DELAY_PER_BLOCK = 0.016F;
-    private static final float MAX_RIPPLE_DELAY = 0.10F;
+    private static final float RIPPLE_DELAY_SECONDS_PER_BLOCK = 0.08F;
+    private static final float MAX_RIPPLE_DELAY_SECONDS = 0.50F;
     private static final float MIN_SCAN_RING_RADIUS = 2.2F;
     private static final float MAX_SCAN_RING_RADIUS = 5.5F;
+    private static final double MAX_PIN_DISTANCE_SQR = 32.0 * 32.0;
 
-    private AtomicBoolean activeToken = new AtomicBoolean(false);
+    private @Nullable PinnedBlueprint pinned;
+    private AtomicBoolean scanRingToken = new AtomicBoolean(false);
 
     @Override
-    public void show(BlockPos origin, List<MultiblockPattern.Mismatch> mismatches) {
-        this.activeToken.set(false);
-        AtomicBoolean token = new AtomicBoolean(true);
-        this.activeToken = token;
+    public void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+        if (this.pinned != null && this.pinned.isSameTarget(level.dimension(), pattern, originPos)) {
+            this.clear();
+            return;
+        }
+
+        Optional<MultiblockPattern.Placement> placement = pattern.findBestPlacement(level, anchorPos, preferredForwards);
+
+        if (placement.isEmpty()) {
+            this.clear();
+            return;
+        }
+
+        List<MultiblockPattern.Mismatch> mismatches = pattern.findMismatches(level, anchorPos, placement.get());
+
+        if (mismatches.isEmpty()) {
+            this.clear();
+            return;
+        }
 
         float maxHorizontalDist = 0.0F;
+        Set<BlockPos> mismatchPositions = new HashSet<>(mismatches.size());
 
         for (MultiblockPattern.Mismatch mismatch : mismatches) {
-            float distance = (float) Math.sqrt(origin.distSqr(mismatch.pos()));
-            float delay = Math.min(distance * RIPPLE_DELAY_PER_BLOCK, MAX_RIPPLE_DELAY);
-            float horizontalDist = (float) Math.hypot(mismatch.pos().getX() - origin.getX(), mismatch.pos().getZ() - origin.getZ());
+            mismatchPositions.add(mismatch.pos());
+            float horizontalDist = (float) Math.hypot(mismatch.pos().getX() - originPos.getX(), mismatch.pos().getZ() - originPos.getZ());
             maxHorizontalDist = Math.max(maxHorizontalDist, horizontalDist);
-
-            MultiblockHintStyle style = MultiblockHintStyle.of(mismatch.hint());
-
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), delay, MultiblockHintGizmo.Pass.FOREGROUND, token::get))
-                    .persistForMillis(HIGHLIGHT_DURATION_MILLIS)
-                    .fadeOut();
-
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), delay, MultiblockHintGizmo.Pass.XRAY, token::get))
-                    .setAlwaysOnTop()
-                    .persistForMillis(HIGHLIGHT_DURATION_MILLIS)
-                    .fadeOut();
         }
 
         float scanRadius = Math.clamp(maxHorizontalDist + 0.85F, MIN_SCAN_RING_RADIUS, MAX_SCAN_RING_RADIUS);
-        Vec3 ringCenter = new Vec3(origin.getX() + 0.5, origin.getY() + 0.03, origin.getZ() + 0.5);
+        Block anchorBlock = level.getBlockState(originPos).getBlock();
 
-        Gizmos.addGizmo(new ArcaneScanRingGizmo(ringCenter, scanRadius, token::get))
-                .persistForMillis(SCAN_RING_DURATION_MILLIS)
-                .fadeOut();
+        this.pinned = new PinnedBlueprint(
+                level.dimension(),
+                pattern,
+                originPos.immutable(),
+                anchorPos.immutable(),
+                anchorBlock,
+                placement.get(),
+                Util.getMillis(),
+                scanRadius,
+                mismatchPositions
+        );
+
+        this.emitScanRing(originPos, scanRadius);
     }
 
     @Override
     public void clear() {
-        this.activeToken.set(false);
+        this.pinned = null;
+        this.scanRingToken.set(false);
+    }
+
+    public void onClientTick(ClientTickEvent.Post event) {
+        PinnedBlueprint blueprint = this.pinned;
+        if (blueprint == null) {
+            return;
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+        ClientLevel level = minecraft.level;
+        LocalPlayer player = minecraft.player;
+
+        if (level == null || player == null
+                || !level.dimension().equals(blueprint.dimension)
+                || player.distanceToSqr(Vec3.atCenterOf(blueprint.originPos)) > MAX_PIN_DISTANCE_SQR
+                || !level.getBlockState(blueprint.originPos).is(blueprint.anchorBlock)) {
+            this.clear();
+            return;
+        }
+
+        List<MultiblockPattern.Mismatch> mismatches = blueprint.pattern.findMismatches(level, blueprint.anchorPos, blueprint.placement);
+        Set<BlockPos> currentPositions = new HashSet<>(mismatches.size());
+
+        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+            currentPositions.add(mismatch.pos());
+        }
+
+        for (BlockPos previousPos : blueprint.lastMismatchPositions) {
+            if (!currentPositions.contains(previousPos)) {
+                spawnFixedParticles(level, previousPos);
+            }
+        }
+        blueprint.lastMismatchPositions = currentPositions;
+
+        if (mismatches.isEmpty()) {
+            this.emitScanRing(blueprint.originPos, blueprint.scanRadius);
+            this.pinned = null;
+            return;
+        }
+
+        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+            float distance = (float) Math.sqrt(blueprint.originPos.distSqr(mismatch.pos()));
+            float delaySeconds = Math.min(distance * RIPPLE_DELAY_SECONDS_PER_BLOCK, MAX_RIPPLE_DELAY_SECONDS);
+            MultiblockHintStyle style = MultiblockHintStyle.of(mismatch.hint());
+
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, MultiblockHintGizmo.Pass.FOREGROUND));
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
+        }
+    }
+
+    private void emitScanRing(BlockPos originPos, float radius) {
+        this.scanRingToken.set(false);
+        AtomicBoolean token = new AtomicBoolean(true);
+        this.scanRingToken = token;
+
+        Vec3 ringCenter = new Vec3(originPos.getX() + 0.5, originPos.getY() + 0.03, originPos.getZ() + 0.5);
+        Gizmos.addGizmo(new ArcaneScanRingGizmo(ringCenter, radius, token::get))
+                .persistForMillis(SCAN_RING_DURATION_MILLIS)
+                .fadeOut();
+    }
+
+    private static void spawnFixedParticles(ClientLevel level, BlockPos pos) {
+        RandomSource random = level.getRandom();
+
+        for (int i = 0; i < 4; i++) {
+            double x = pos.getX() + 0.2 + random.nextDouble() * 0.6;
+            double y = pos.getY() + 0.2 + random.nextDouble() * 0.8;
+            double z = pos.getZ() + 0.2 + random.nextDouble() * 0.6;
+            level.addParticle(ModParticles.MAGIC_GLINT.get(), x, y, z, 0.0, 0.04, 0.0);
+        }
+    }
+
+    private static final class PinnedBlueprint {
+
+        private final ResourceKey<Level> dimension;
+        private final MultiblockPattern pattern;
+        private final BlockPos originPos;
+        private final BlockPos anchorPos;
+        private final Block anchorBlock;
+        private final MultiblockPattern.Placement placement;
+        private final long pinnedAtMillis;
+        private final float scanRadius;
+        private Set<BlockPos> lastMismatchPositions;
+
+        private PinnedBlueprint(
+                ResourceKey<Level> dimension,
+                MultiblockPattern pattern,
+                BlockPos originPos,
+                BlockPos anchorPos,
+                Block anchorBlock,
+                MultiblockPattern.Placement placement,
+                long pinnedAtMillis,
+                float scanRadius,
+                Set<BlockPos> lastMismatchPositions
+        ) {
+            this.dimension = dimension;
+            this.pattern = pattern;
+            this.originPos = originPos;
+            this.anchorPos = anchorPos;
+            this.anchorBlock = anchorBlock;
+            this.placement = placement;
+            this.pinnedAtMillis = pinnedAtMillis;
+            this.scanRadius = scanRadius;
+            this.lastMismatchPositions = lastMismatchPositions;
+        }
+
+        private boolean isSameTarget(ResourceKey<Level> dimension, MultiblockPattern pattern, BlockPos originPos) {
+            return this.dimension.equals(dimension) && this.pattern == pattern && this.originPos.equals(originPos);
+        }
     }
 }

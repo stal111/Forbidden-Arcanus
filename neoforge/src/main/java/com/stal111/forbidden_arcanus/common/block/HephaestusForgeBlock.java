@@ -148,7 +148,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         }
 
         if (level.isClientSide()) {
-            MultiblockHints.show(pos, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN.findMismatches(level, pos.below(), result.getDirection()));
+            MultiblockHints.togglePin(level, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, pos, pos.below(), result.getDirection());
         }
 
         return InteractionResult.SUCCESS;
