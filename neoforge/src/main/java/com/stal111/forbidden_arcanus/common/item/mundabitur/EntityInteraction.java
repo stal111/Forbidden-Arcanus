@@ -7,8 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
-
 /**
  * @author stal111
  * @since 05.11.2023
@@ -16,12 +14,12 @@ import java.util.Optional;
 public abstract class EntityInteraction implements MundabiturInteraction<EntityInteraction.EntityInteractionContext> {
 
     @Override
-    public Optional<Runnable> prepare(EntityInteractionContext context) {
+    public Result prepare(EntityInteractionContext context) {
         if (!this.canInteract(context)) {
-            return Optional.empty();
+            return Result.PASS;
         }
 
-        return Optional.of(() -> this.interact(context));
+        return Result.success(() -> this.interact(context));
     }
 
     protected abstract boolean canInteract(EntityInteractionContext context);

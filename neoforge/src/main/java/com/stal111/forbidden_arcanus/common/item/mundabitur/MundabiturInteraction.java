@@ -5,8 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
-
 /**
  * An interaction that can be done with {@link MundabiturDustItem}.
  *
@@ -17,7 +15,29 @@ import java.util.Optional;
  */
 public interface MundabiturInteraction<T extends MundabiturInteraction.Context> {
 
-    Optional<Runnable> prepare(T context);
+    Result prepare(T context);
+
+    sealed interface Result {
+
+        Pass PASS = new Pass();
+
+        static Success success(Runnable action) {
+            return new Success(action);
+        }
+
+        static Fail fail(Runnable onFail) {
+            return new Fail(onFail);
+        }
+
+        record Success(Runnable action) implements Result {
+        }
+
+        record Fail(Runnable onFail) implements Result {
+        }
+
+        record Pass() implements Result {
+        }
+    }
 
     interface Context {
         Level getLevel();

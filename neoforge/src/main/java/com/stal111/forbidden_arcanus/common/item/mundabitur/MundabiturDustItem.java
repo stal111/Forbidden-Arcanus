@@ -1,6 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.google.common.base.Suppliers;
+import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
 import com.stal111.forbidden_arcanus.core.init.ModSounds;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.sounds.SoundSource;
@@ -60,25 +61,41 @@ public class MundabiturDustItem extends Item {
     private <T extends MundabiturInteraction.Context> InteractionResult tryInteract(ItemStack stack, List<? extends MundabiturInteraction<T>> interactions, T context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
+        Runnable onFail = null;
 
         for (MundabiturInteraction<T> interaction : interactions) {
-            var prepared = interaction.prepare(context);
+            switch (interaction.prepare(context)) {
+                case MundabiturInteraction.Result.Success(var action) -> {
+                    if (level.isClientSide()) {
+                        BlockHighlights.clearMultiblockHints();
+                    } else {
+                        action.run();
 
-            if (prepared.isPresent()) {
-                if (!level.isClientSide()) {
-                    prepared.get().run();
+                        stack.consume(1, player);
 
-                    stack.consume(1, player);
+                        if (player != null) {
+                            player.awardStat(Stats.ITEM_USED.get(this));
+                        }
+                    }
 
-                    if (player != null) {
-                        player.awardStat(Stats.ITEM_USED.get(this));
+                    level.playSound(player, context.getPos(), ModSounds.MUNDABITUR_DUST_USE.get(), SoundSource.PLAYERS, 1.0F, level.getRandom().nextFloat() * 0.15F + 0.9F);
+
+                    return InteractionResult.SUCCESS;
+                }
+                case MundabiturInteraction.Result.Fail(var failure) -> {
+                    if (onFail == null) {
+                        onFail = failure;
                     }
                 }
-
-                level.playSound(player, context.getPos(), ModSounds.MUNDABITUR_DUST_USE.get(), SoundSource.PLAYERS, 1.0F, level.getRandom().nextFloat() * 0.15F + 0.9F);
-
-                return InteractionResult.SUCCESS;
+                case MundabiturInteraction.Result.Pass() -> {
+                }
             }
+        }
+
+        if (onFail != null) {
+            onFail.run();
+
+            return InteractionResult.FAIL;
         }
 
         return InteractionResult.PASS;

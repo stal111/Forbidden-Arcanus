@@ -1,6 +1,7 @@
 package com.stal111.forbidden_arcanus.common.block;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
+import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeTier;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
@@ -137,14 +138,24 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         state = this.updateState(state, level, pos);
 
         if (state.getValue(ACTIVATED)) {
-            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
+            if (level.isClientSide()) {
+                BlockHighlights.clearMultiblockHints();
+            } else if (level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
                 player.openMenu(blockEntity);
             }
 
             return InteractionResult.SUCCESS;
         }
 
-        return super.useWithoutItem(state, level, pos, player, result);
+        if (level.isClientSide()) {
+            var mismatches = ModBlockPatterns.findMismatches(ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, level, pos.below(), result.getDirection());
+
+            if (!mismatches.isEmpty()) {
+                BlockHighlights.highlightMismatches(pos.below(), mismatches);
+            }
+        }
+
+        return InteractionResult.CONSUME;
     }
 
     @Override

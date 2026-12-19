@@ -1,5 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
+import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
+import com.stal111.forbidden_arcanus.common.block.ModBlockPatterns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -10,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.function.Predicate;
 
 /**
@@ -28,17 +30,28 @@ public abstract class TransformPatternInteraction implements MundabiturInteracti
     }
 
     @Override
-    public Optional<Runnable> prepare(TransformPatternContext context) {
+    public Result prepare(TransformPatternContext context) {
         if (!this.predicate.test(context.level().getBlockState(context.pos()))) {
-            return Optional.empty();
+            return Result.PASS;
         }
 
         BlockPattern.BlockPatternMatch match = this.pattern.find(context.level(), context.pos());
+
         if (match == null) {
-            return Optional.empty();
+            return Result.fail(() -> this.highlightMismatches(context));
         }
 
-        return Optional.of(() -> this.transform(context, match));
+        return Result.success(() -> this.transform(context, match));
+    }
+
+    private void highlightMismatches(TransformPatternContext context) {
+        if (context.level().isClientSide()) {
+            List<ModBlockPatterns.PatternMismatch> mismatches = ModBlockPatterns.findMismatches(this.pattern, context.level(), context.pos(), context.clickedFace());
+
+            if (!mismatches.isEmpty()) {
+                BlockHighlights.highlightMismatches(context.pos(), mismatches);
+            }
+        }
     }
 
     protected abstract void transform(TransformPatternContext context, BlockPattern.BlockPatternMatch match);
