@@ -43,11 +43,11 @@ public final class BlockHighlights {
             float horizontalDist = (float) Math.hypot(mismatch.pos().getX() - origin.getX(), mismatch.pos().getZ() - origin.getZ());
             maxHorizontalDist = Math.max(maxHorizontalDist, horizontalDist);
 
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), mismatch.kind(), mismatch.occupied(), delay, MultiblockHintGizmo.Pass.FILL, generation))
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), mismatch.kind(), mismatch.occupied(), delay, MultiblockHintGizmo.Pass.FOREGROUND, generation))
                     .persistForMillis(HIGHLIGHT_DURATION_MILLIS)
                     .fadeOut();
 
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), mismatch.kind(), mismatch.occupied(), delay, MultiblockHintGizmo.Pass.FRAME, generation))
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), mismatch.kind(), mismatch.occupied(), delay, MultiblockHintGizmo.Pass.XRAY, generation))
                     .setAlwaysOnTop()
                     .persistForMillis(HIGHLIGHT_DURATION_MILLIS)
                     .fadeOut();

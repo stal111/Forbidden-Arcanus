@@ -95,7 +95,7 @@ public class MundabiturDustItem extends Item {
         if (onFail != null) {
             onFail.run();
 
-            return InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.PASS;

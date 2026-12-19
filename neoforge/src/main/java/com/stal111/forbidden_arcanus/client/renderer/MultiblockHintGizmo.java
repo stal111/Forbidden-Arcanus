@@ -21,8 +21,15 @@ public record MultiblockHintGizmo(
     private static final double OCCUPIED_FRAME_OFFSET = 0.002;
     private static final float APPEAR_DURATION = 0.06F;
     private static final float FADE_START = 0.76F;
-    private static final float LINE_WIDTH = 2.2F;
-    private static final float MOTIF_LINE_WIDTH = 1.8F;
+
+    private static final float FOREGROUND_LINE_WIDTH = 2.2F;
+    private static final float FOREGROUND_MOTIF_WIDTH = 1.8F;
+    private static final float XRAY_LINE_WIDTH = 1.4F;
+    private static final float XRAY_MOTIF_WIDTH = 1.2F;
+    private static final float XRAY_ALPHA_SCALE = 0.26F;
+    private static final float XRAY_AIR_ALPHA_SCALE = 0.50F;
+
+    private static final int MOTE_COUNT = 2;
 
     @Override
     public void emit(GizmoPrimitives primitives, float alphaMultiplier) {
@@ -35,7 +42,8 @@ public record MultiblockHintGizmo(
             return;
         }
 
-        float appearT = Math.clamp((progress - this.rippleDelay) / APPEAR_DURATION, 0.0F, 1.0F);
+        float elapsed = progress - this.rippleDelay;
+        float appearT = Math.clamp(elapsed / APPEAR_DURATION, 0.0F, 1.0F);
         float invAppear = 1.0F - appearT;
         float appearEase = 1.0F - invAppear * invAppear * invAppear;
 
@@ -44,43 +52,82 @@ public record MultiblockHintGizmo(
                 : Math.clamp(1.0F - (progress - FADE_START) / (1.0F - FADE_START), 0.0F, 1.0F);
         fadeOut *= fadeOut;
 
-        float pulse = 0.88F + 0.12F * (float) Math.sin((progress - this.rippleDelay) * Math.PI * 6.0);
+        float pulse = 0.88F + 0.12F * (float) Math.sin(elapsed * Math.PI * 6.0);
         float alpha = appearEase * fadeOut * pulse;
-
         if (alpha <= 0.01F) {
             return;
         }
 
-        double half;
+        double fillHalf;
+        double frameHalf;
         if (this.occupied) {
-            double outset = OCCUPIED_OUTSET + (this.pass == Pass.FRAME ? OCCUPIED_FRAME_OFFSET : 0.0);
-            half = 0.5 + outset + (1.0 - appearEase) * 0.04;
+            fillHalf = 0.5 + OCCUPIED_OUTSET + (1.0 - appearEase) * 0.04;
+            frameHalf = fillHalf + OCCUPIED_FRAME_OFFSET;
         } else {
             double scale = 0.78 + 0.22 * appearEase;
-            half = (0.5 - EMPTY_INSET) * scale;
+            fillHalf = (0.5 - EMPTY_INSET) * scale;
+            frameHalf = fillHalf;
         }
 
         double cx = this.pos.getX() + 0.5;
         double cy = this.pos.getY() + 0.5;
         double cz = this.pos.getZ() + 0.5;
 
-        double x0 = cx - half;
-        double y0 = cy - half;
-        double z0 = cz - half;
-        double x1 = cx + half;
-        double y1 = cy + half;
-        double z1 = cz + half;
-
-        if (this.pass == Pass.FILL) {
+        if (this.pass == Pass.FOREGROUND) {
             int fillColor = ARGB.multiplyAlpha(fillColor(this.kind), alpha);
-            emitFilledBox(primitives, x0, y0, z0, x1, y1, z1, fillColor);
+            emitFilledBox(primitives, cx - fillHalf, cy - fillHalf, cz - fillHalf, cx + fillHalf, cy + fillHalf, cz + fillHalf, fillColor);
+
+            int strokeColor = ARGB.multiplyAlpha(strokeColor(this.kind), alpha);
+            double arm = (frameHalf * 2.0) * 0.24;
+            emitCornerBrackets(primitives, cx - frameHalf, cy - frameHalf, cz - frameHalf, cx + frameHalf, cy + frameHalf, cz + frameHalf, arm, strokeColor, FOREGROUND_LINE_WIDTH);
+            emitMotif(primitives, this.kind, cx, cz, cy + frameHalf, frameHalf, strokeColor, FOREGROUND_MOTIF_WIDTH);
+
+            if (!this.occupied) {
+                emitRisingMotes(primitives, cx, cy, cz, fillHalf, elapsed, alpha);
+            }
             return;
         }
 
-        int strokeColor = ARGB.multiplyAlpha(strokeColor(this.kind), alpha);
-        double arm = (x1 - x0) * 0.24;
-        emitCornerBrackets(primitives, x0, y0, z0, x1, y1, z1, arm, strokeColor);
-        emitMotif(primitives, this.kind, cx, cz, y1, half, strokeColor);
+        float xrayScale = this.kind == ModBlockPatterns.HintKind.AIR ? XRAY_AIR_ALPHA_SCALE : XRAY_ALPHA_SCALE;
+        int xrayColor = ARGB.multiplyAlpha(strokeColor(this.kind), alpha * xrayScale);
+        double arm = (frameHalf * 2.0) * 0.24;
+        emitCornerBrackets(primitives, cx - frameHalf, cy - frameHalf, cz - frameHalf, cx + frameHalf, cy + frameHalf, cz + frameHalf, arm, xrayColor, XRAY_LINE_WIDTH);
+        emitMotif(primitives, this.kind, cx, cz, cy + frameHalf, frameHalf, xrayColor, XRAY_MOTIF_WIDTH);
+    }
+
+    private void emitRisingMotes(
+            GizmoPrimitives primitives,
+            double cx, double cy, double cz,
+            double half,
+            float elapsed,
+            float alpha
+    ) {
+        long hash = this.pos.asLong() * 0x9E3779B97F4A7C15L;
+        int baseColor = strokeColor(this.kind);
+        double y0 = cy - half;
+        double height = half * 2.0;
+
+        for (int i = 0; i < MOTE_COUNT; i++) {
+            long h = Long.rotateLeft(hash, i * 21) ^ (i * 0x517CC1B727220A95L);
+            float phaseOffset = ((h & 0xFFL) / 255.0F);
+            double ox = ((((h >>> 8) & 0xFFL) / 255.0) * 2.0 - 1.0) * (half * 0.45);
+            double oz = ((((h >>> 16) & 0xFFL) / 255.0) * 2.0 - 1.0) * (half * 0.45);
+
+            float t = (elapsed * 2.2F + phaseOffset) % 1.0F;
+            float moteFade = (float) Math.sin(t * Math.PI);
+            if (moteFade <= 0.02F) {
+                continue;
+            }
+
+            double swirl = t * Math.PI * 2.0 + i * 2.1;
+            double x = cx + ox + Math.cos(swirl) * 0.04;
+            double y = y0 + height * (0.12 + 0.78 * t);
+            double z = cz + oz + Math.sin(swirl) * 0.04;
+
+            int color = ARGB.multiplyAlpha(baseColor, alpha * moteFade * 0.9F);
+            float size = 3.2F + 1.4F * moteFade;
+            primitives.addPoint(new Vec3(x, y, z), color, size);
+        }
     }
 
     private static void emitFilledBox(
@@ -102,7 +149,8 @@ public record MultiblockHintGizmo(
             double x0, double y0, double z0,
             double x1, double y1, double z1,
             double arm,
-            int color
+            int color,
+            float lineWidth
     ) {
         double[] xs = {x0, x1};
         double[] ys = {y0, y1};
@@ -121,9 +169,9 @@ public record MultiblockHintGizmo(
                     double dz = iz == 0 ? arm : -arm;
 
                     Vec3 corner = new Vec3(x, y, z);
-                    primitives.addLine(corner, new Vec3(x + dx, y, z), color, LINE_WIDTH);
-                    primitives.addLine(corner, new Vec3(x, y + dy, z), color, LINE_WIDTH);
-                    primitives.addLine(corner, new Vec3(x, y, z + dz), color, LINE_WIDTH);
+                    primitives.addLine(corner, new Vec3(x + dx, y, z), color, lineWidth);
+                    primitives.addLine(corner, new Vec3(x, y + dy, z), color, lineWidth);
+                    primitives.addLine(corner, new Vec3(x, y, z + dz), color, lineWidth);
                 }
             }
         }
@@ -135,7 +183,8 @@ public record MultiblockHintGizmo(
             double cx, double cz,
             double topY,
             double half,
-            int color
+            int color,
+            float lineWidth
     ) {
         switch (kind) {
             case GILDED -> {
@@ -145,10 +194,10 @@ public record MultiblockHintGizmo(
                 Vec3 c = new Vec3(cx + m, topY, cz + m);
                 Vec3 d = new Vec3(cx - m, topY, cz + m);
 
-                primitives.addLine(a, b, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(b, c, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(c, d, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(d, a, color, MOTIF_LINE_WIDTH);
+                primitives.addLine(a, b, color, lineWidth);
+                primitives.addLine(b, c, color, lineWidth);
+                primitives.addLine(c, d, color, lineWidth);
+                primitives.addLine(d, a, color, lineWidth);
             }
             case ARCANE -> {
                 double r = half * 0.60;
@@ -157,15 +206,15 @@ public record MultiblockHintGizmo(
                 Vec3 s = new Vec3(cx, topY, cz + r);
                 Vec3 w = new Vec3(cx - r, topY, cz);
 
-                primitives.addLine(n, e, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(e, s, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(s, w, color, MOTIF_LINE_WIDTH);
-                primitives.addLine(w, n, color, MOTIF_LINE_WIDTH);
+                primitives.addLine(n, e, color, lineWidth);
+                primitives.addLine(e, s, color, lineWidth);
+                primitives.addLine(s, w, color, lineWidth);
+                primitives.addLine(w, n, color, lineWidth);
             }
             case AIR -> {
                 double m = half * 0.50;
-                primitives.addLine(new Vec3(cx - m, topY, cz - m), new Vec3(cx + m, topY, cz + m), color, MOTIF_LINE_WIDTH);
-                primitives.addLine(new Vec3(cx + m, topY, cz - m), new Vec3(cx - m, topY, cz + m), color, MOTIF_LINE_WIDTH);
+                primitives.addLine(new Vec3(cx - m, topY, cz - m), new Vec3(cx + m, topY, cz + m), color, lineWidth);
+                primitives.addLine(new Vec3(cx + m, topY, cz - m), new Vec3(cx - m, topY, cz + m), color, lineWidth);
             }
             case DARKSTONE, DARKSTONE_BRICKS -> {
             }
@@ -193,7 +242,7 @@ public record MultiblockHintGizmo(
     }
 
     public enum Pass {
-        FILL,
-        FRAME
+        FOREGROUND,
+        XRAY
     }
 }

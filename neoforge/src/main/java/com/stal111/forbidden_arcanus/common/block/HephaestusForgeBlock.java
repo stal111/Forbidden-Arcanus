@@ -155,7 +155,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
             }
         }
 
-        return InteractionResult.CONSUME;
+        return InteractionResult.SUCCESS;
     }
 
     @Override
