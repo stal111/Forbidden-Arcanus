@@ -1,7 +1,9 @@
 package com.stal111.forbidden_arcanus.client.renderer.gizmo;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.gizmos.Gizmo;
 import net.minecraft.gizmos.GizmoPrimitives;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
@@ -13,6 +15,7 @@ public record ArcaneScanRingGizmo(
         BooleanSupplier active
 ) implements Gizmo {
 
+    private static final int DURATION_MILLIS = 750;
     private static final int RING_SEGMENTS = 48;
     private static final int RUNE_TICK_COUNT = 8;
     private static final float START_RADIUS = 0.45F;
@@ -26,6 +29,14 @@ public record ArcaneScanRingGizmo(
     private static final int RIBBON_FILL_COLOR = 0x2AB882FF;
     private static final int STAR_COLOR = 0x99F5C242;
     private static final int TICK_COLOR = 0xB85CE1E6;
+
+    public static void emit(BlockPos originPos, float radius, BooleanSupplier active) {
+        Vec3 ringCenter = new Vec3(originPos.getX() + 0.5, originPos.getY() + 0.03, originPos.getZ() + 0.5);
+
+        Gizmos.addGizmo(new ArcaneScanRingGizmo(ringCenter, radius, active))
+                .persistForMillis(DURATION_MILLIS)
+                .fadeOut();
+    }
 
     @Override
     public void emit(GizmoPrimitives primitives, float alphaMultiplier) {

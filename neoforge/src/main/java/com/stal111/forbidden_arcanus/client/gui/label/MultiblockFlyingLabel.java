@@ -1,6 +1,6 @@
 package com.stal111.forbidden_arcanus.client.gui.label;
 
-import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintRenderer;
+import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintQuery;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -14,15 +14,15 @@ public class MultiblockFlyingLabel implements WorldFlyingLabel {
 
     private static final String MUST_BE_EMPTY_KEY = "tooltip.forbidden_arcanus.multiblock.must_be_empty";
 
-    private final MultiblockHintRenderer renderer;
+    private final MultiblockHintQuery hintQuery;
 
-    public MultiblockFlyingLabel(MultiblockHintRenderer renderer) {
-        this.renderer = renderer;
+    public MultiblockFlyingLabel(MultiblockHintQuery hintQuery) {
+        this.hintQuery = hintQuery;
     }
 
     @Override
     public void getComponents(ClientLevel level, LocalPlayer player, ItemStack stack, @Nullable HitResult result, Consumer<Component> adder) {
-        this.renderer.findAimedMismatch(player, result).ifPresent(mismatch -> {
+        this.hintQuery.findAimedMismatch(player, result).ifPresent(mismatch -> {
             int color = mismatch.style().strokeColor() & 0x00FFFFFF;
             Component expectedLabel = mismatch.expectedLabel();
 

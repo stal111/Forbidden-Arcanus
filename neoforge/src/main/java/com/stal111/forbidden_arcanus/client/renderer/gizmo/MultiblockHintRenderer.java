@@ -7,37 +7,25 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gizmos.Gizmos;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Util;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHintStyle;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
+public final class MultiblockHintRenderer implements MultiblockHints.Renderer, MultiblockHintQuery {
 
-    private static final int SCAN_RING_DURATION_MILLIS = 750;
-    private static final float RIPPLE_DELAY_SECONDS_PER_BLOCK = 0.08F;
-    private static final float MAX_RIPPLE_DELAY_SECONDS = 0.50F;
-    private static final float MIN_SCAN_RING_RADIUS = 2.2F;
-    private static final float MAX_SCAN_RING_RADIUS = 5.5F;
-    private static final double MAX_PIN_DISTANCE_SQR = 32.0 * 32.0;
+    private final MultiblockScanEffect scanEffect;
+    private @Nullable PinnedMultiblock pinned;
+    private int scanRingGeneration;
 
-    private @Nullable PinnedBlueprint pinned;
-    private AtomicBoolean scanRingToken = new AtomicBoolean(false);
+    public MultiblockHintRenderer(MultiblockScanEffect scanEffect) {
+        this.scanEffect = scanEffect;
+    }
 
     @Override
     public void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
@@ -46,48 +34,25 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
             return;
         }
 
-        Optional<UpwardsBlockPattern.Evaluation> evaluation = pattern.evaluate(level, anchorPos, preferredForwards);
+        Optional<PinnedMultiblock> next = PinnedMultiblock.create(level, pattern, originPos, anchorPos, preferredForwards);
 
-        if (evaluation.isEmpty()) {
+        if (next.isEmpty()) {
             this.clear();
             return;
         }
 
-        List<UpwardsBlockPattern.Mismatch> mismatches = evaluation.get().mismatches();
-
-        float maxHorizontalDist = 0.0F;
-
-        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
-            float horizontalDist = (float) Math.hypot(mismatch.pos().getX() - originPos.getX(), mismatch.pos().getZ() - originPos.getZ());
-            maxHorizontalDist = Math.max(maxHorizontalDist, horizontalDist);
-        }
-
-        float scanRadius = Math.clamp(maxHorizontalDist + 0.85F, MIN_SCAN_RING_RADIUS, MAX_SCAN_RING_RADIUS);
-        Block anchorBlock = level.getBlockState(originPos).getBlock();
-
-        this.pinned = new PinnedBlueprint(
-                level.dimension(),
-                pattern,
-                originPos.immutable(),
-                anchorPos.immutable(),
-                anchorBlock,
-                evaluation.get().placement(),
-                Util.getMillis(),
-                scanRadius,
-                mismatches
-        );
-
-        this.emitScanRing(originPos, scanRadius);
+        this.pinned = next.get();
+        this.emitScanEffect(this.pinned);
     }
 
     @Override
     public void clear() {
         this.pinned = null;
-        this.scanRingToken.set(false);
+        this.scanRingGeneration++;
     }
 
     public void onClientTick(ClientTickEvent.Post event) {
-        PinnedBlueprint blueprint = this.pinned;
+        PinnedMultiblock blueprint = this.pinned;
         if (blueprint == null) {
             return;
         }
@@ -96,187 +61,40 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         ClientLevel level = minecraft.level;
         LocalPlayer player = minecraft.player;
 
-        if (level == null || player == null
-                || !level.dimension().equals(blueprint.dimension)
-                || player.distanceToSqr(Vec3.atCenterOf(blueprint.originPos)) > MAX_PIN_DISTANCE_SQR
-                || !level.getBlockState(blueprint.originPos).is(blueprint.anchorBlock)) {
+        if (level == null || player == null || !blueprint.isValid(level, player)) {
             this.clear();
             return;
         }
 
-        List<UpwardsBlockPattern.Mismatch> mismatches = blueprint.pattern.findMismatches(level, blueprint.anchorPos, blueprint.placement);
-        blueprint.currentMismatches = mismatches;
-
-        if (mismatches.isEmpty()) {
-            this.emitScanRing(blueprint.originPos, blueprint.scanRadius);
+        if (!blueprint.refresh(level)) {
+            this.emitScanEffect(blueprint);
             this.pinned = null;
             return;
         }
 
-        BlockState focusedBlock = resolveFocusedBlock(player, mismatches);
-
-        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
-            float distance = (float) Math.sqrt(blueprint.originPos.distSqr(mismatch.pos()));
-            float delaySeconds = Math.min(distance * RIPPLE_DELAY_SECONDS_PER_BLOCK, MAX_RIPPLE_DELAY_SECONDS);
-            MultiblockHintStyle style = mismatch.style();
-            MultiblockHintGizmo.Focus focus = resolveFocus(mismatch, focusedBlock);
-
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, focus, MultiblockHintGizmo.Pass.FOREGROUND));
-            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, focus, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
-        }
+        this.renderMismatches(blueprint, player);
     }
 
+    @Override
     public Optional<UpwardsBlockPattern.Mismatch> findAimedMismatch(LocalPlayer player, @Nullable HitResult hitResult) {
-        PinnedBlueprint blueprint = this.pinned;
-        if (blueprint == null || blueprint.currentMismatches.isEmpty()) {
-            return Optional.empty();
-        }
-
-        List<UpwardsBlockPattern.Mismatch> mismatches = blueprint.currentMismatches;
-        Vec3 eyePos = player.getEyePosition();
-
-        if (hitResult instanceof BlockHitResult blockHit && blockHit.getType() == HitResult.Type.BLOCK) {
-            UpwardsBlockPattern.Mismatch direct = findAtPos(mismatches, blockHit.getBlockPos());
-            if (direct != null) {
-                return Optional.of(direct);
-            }
-
-            UpwardsBlockPattern.Mismatch emptyHit = findClosestAlongRay(mismatches, eyePos, blockHit.getLocation(), true);
-            if (emptyHit != null) {
-                return Optional.of(emptyHit);
-            }
-
-            UpwardsBlockPattern.Mismatch adjacent = findAtPos(mismatches, blockHit.getBlockPos().relative(blockHit.getDirection()));
-            return Optional.ofNullable(adjacent);
-        }
-
-        Vec3 lookEnd = eyePos.add(player.getLookAngle().scale(player.blockInteractionRange()));
-        return Optional.ofNullable(findClosestAlongRay(mismatches, eyePos, lookEnd, false));
+        return this.pinned != null ? this.pinned.findAimedMismatch(player, hitResult) : Optional.empty();
     }
 
-    private static UpwardsBlockPattern.@Nullable Mismatch findAtPos(List<UpwardsBlockPattern.Mismatch> mismatches, BlockPos pos) {
-        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
-            if (mismatch.pos().equals(pos)) {
-                return mismatch;
-            }
+    private void renderMismatches(PinnedMultiblock blueprint, LocalPlayer player) {
+        BlockState focusedBlock = blueprint.resolveFocusedBlock(player);
+
+        for (UpwardsBlockPattern.Mismatch mismatch : blueprint.mismatches()) {
+            float delaySeconds = blueprint.rippleDelayFor(mismatch.pos());
+            MultiblockHintStyle style = mismatch.style();
+            MultiblockHintGizmo.Focus focus = blueprint.focusFor(mismatch, focusedBlock);
+
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis(), delaySeconds, focus, MultiblockHintGizmo.Pass.FOREGROUND));
+            Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis(), delaySeconds, focus, MultiblockHintGizmo.Pass.XRAY)).setAlwaysOnTop();
         }
-        return null;
     }
 
-    private static UpwardsBlockPattern.@Nullable Mismatch findClosestAlongRay(
-            List<UpwardsBlockPattern.Mismatch> mismatches,
-            Vec3 start,
-            Vec3 end,
-            boolean emptyOnly
-    ) {
-        UpwardsBlockPattern.Mismatch closest = null;
-        double closestDistSqr = Double.MAX_VALUE;
-
-        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
-            if (emptyOnly && mismatch.occupied()) {
-                continue;
-            }
-
-            Optional<Vec3> hit = new AABB(mismatch.pos()).clip(start, end);
-            if (hit.isPresent()) {
-                double distSqr = start.distanceToSqr(hit.get());
-                if (distSqr < closestDistSqr) {
-                    closestDistSqr = distSqr;
-                    closest = mismatch;
-                }
-            }
-        }
-
-        return closest;
-    }
-
-    private static @Nullable BlockState resolveFocusedBlock(LocalPlayer player, List<UpwardsBlockPattern.Mismatch> mismatches) {
-        BlockState mainHand = blockStateOf(player.getMainHandItem());
-        if (mainHand != null && anyMatches(mismatches, mainHand)) {
-            return mainHand;
-        }
-
-        BlockState offHand = blockStateOf(player.getOffhandItem());
-        if (offHand != null && anyMatches(mismatches, offHand)) {
-            return offHand;
-        }
-
-        return null;
-    }
-
-    private static @Nullable BlockState blockStateOf(ItemStack stack) {
-        if (stack.getItem() instanceof BlockItem blockItem) {
-            return blockItem.getBlock().defaultBlockState();
-        }
-        return null;
-    }
-
-    private static boolean anyMatches(List<UpwardsBlockPattern.Mismatch> mismatches, BlockState state) {
-        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
-            if (mismatch.matchesBlock(state)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static MultiblockHintGizmo.Focus resolveFocus(UpwardsBlockPattern.Mismatch mismatch, @Nullable BlockState focusedBlock) {
-        if (focusedBlock == null || mismatch.expectsEmpty()) {
-            return MultiblockHintGizmo.Focus.NORMAL;
-        }
-
-        return mismatch.matchesBlock(focusedBlock)
-                ? MultiblockHintGizmo.Focus.EMPHASIZED
-                : MultiblockHintGizmo.Focus.DIMMED;
-    }
-
-    private void emitScanRing(BlockPos originPos, float radius) {
-        this.scanRingToken.set(false);
-        AtomicBoolean token = new AtomicBoolean(true);
-        this.scanRingToken = token;
-
-        Vec3 ringCenter = new Vec3(originPos.getX() + 0.5, originPos.getY() + 0.03, originPos.getZ() + 0.5);
-        Gizmos.addGizmo(new ArcaneScanRingGizmo(ringCenter, radius, token::get))
-                .persistForMillis(SCAN_RING_DURATION_MILLIS)
-                .fadeOut();
-    }
-
-    private static final class PinnedBlueprint {
-
-        private final ResourceKey<Level> dimension;
-        private final UpwardsBlockPattern pattern;
-        private final BlockPos originPos;
-        private final BlockPos anchorPos;
-        private final Block anchorBlock;
-        private final UpwardsBlockPattern.Placement placement;
-        private final long pinnedAtMillis;
-        private final float scanRadius;
-        private List<UpwardsBlockPattern.Mismatch> currentMismatches;
-
-        private PinnedBlueprint(
-                ResourceKey<Level> dimension,
-                UpwardsBlockPattern pattern,
-                BlockPos originPos,
-                BlockPos anchorPos,
-                Block anchorBlock,
-                UpwardsBlockPattern.Placement placement,
-                long pinnedAtMillis,
-                float scanRadius,
-                List<UpwardsBlockPattern.Mismatch> currentMismatches
-        ) {
-            this.dimension = dimension;
-            this.pattern = pattern;
-            this.originPos = originPos;
-            this.anchorPos = anchorPos;
-            this.anchorBlock = anchorBlock;
-            this.placement = placement;
-            this.pinnedAtMillis = pinnedAtMillis;
-            this.scanRadius = scanRadius;
-            this.currentMismatches = currentMismatches;
-        }
-
-        private boolean isSameTarget(ResourceKey<Level> dimension, UpwardsBlockPattern pattern, BlockPos originPos) {
-            return this.dimension.equals(dimension) && this.pattern == pattern && this.originPos.equals(originPos);
-        }
+    private void emitScanEffect(PinnedMultiblock blueprint) {
+        int generation = ++this.scanRingGeneration;
+        this.scanEffect.emit(blueprint.originPos(), blueprint.scanRadius(), () -> this.scanRingGeneration == generation);
     }
 }
