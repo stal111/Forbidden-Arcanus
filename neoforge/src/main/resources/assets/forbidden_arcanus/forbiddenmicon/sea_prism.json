@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:sea_prism",
+  "order": 66,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.sea_prism.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:sea_prism"
+    }
+  ]
+}

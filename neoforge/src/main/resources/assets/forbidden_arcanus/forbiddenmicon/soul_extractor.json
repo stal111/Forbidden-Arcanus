@@ -1,0 +1,15 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:ecto_blaster",
+  "order": 48,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.soul_extractor.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:ecto_blaster"
+    }
+  ]
+}

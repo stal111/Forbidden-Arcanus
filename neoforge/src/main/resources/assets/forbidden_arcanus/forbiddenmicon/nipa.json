@@ -1,0 +1,14 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:nipa",
+  "order": 10,
+  "items": [
+    "forbidden_arcanus:arcane_crystal_dust_speck"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.nipa.text.1"
+    }
+  ]
+}

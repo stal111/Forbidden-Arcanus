@@ -1,0 +1,11 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:cherry",
+  "order": 11,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.cherry.text.1"
+    }
+  ]
+}

@@ -120,7 +120,7 @@ public abstract class HephaestusForgeCategory<T extends RitualResult> implements
     @Override
     public void draw(@NotNull Ritual recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics guiGraphics, double mouseX, double mouseY) {
         this.background.draw(guiGraphics);
-        this.essences.forEach(essenceInfo -> essenceInfo.drawable().draw(guiGraphics, essenceInfo.posX(), essenceInfo.posY()));
+        this.essences.forEach(essenceInfo -> essenceInfo.draw(guiGraphics));
     }
 
     @Override

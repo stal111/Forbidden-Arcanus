@@ -39,8 +39,11 @@ public class ClibanoRecipeProvider extends RecipeSubProvider {
     public static final double CHANCE_10 = 0.1D;
     public static final double CHANCE_05 = 0.05D;
 
+    private final ValhelsiaRecipeProvider provider;
+
     public ClibanoRecipeProvider(ValhelsiaRecipeProvider provider) {
         super(provider);
+        this.provider = provider;
     }
 
     @Override
@@ -68,6 +71,15 @@ public class ClibanoRecipeProvider extends RecipeSubProvider {
         Holder<EnhancerDefinition> artisanRelic = enhancerLookup.getOrThrow(ModEnhancerDefinitions.ARTISAN_RELIC);
 
         this.add(this.clibanoRecipe(ModItems.OBSIDIANSTEEL_INGOT.get(), Ingredient.of(Tags.Items.RAW_MATERIALS_IRON), Ingredient.of(Blocks.OBSIDIAN), 0.5F, 100).residue(new ResidueChance(residueLookup.getOrThrow(ModResidueTypes.COPPER), CHANCE_33)).enhancer(artisanRelic).unlockedBy("has_raw_iron", has(Tags.Items.RAW_MATERIALS_IRON)).unlockedBy("has_obsidian", has(Blocks.OBSIDIAN)));
+        this.transform("yellow_orchid", Ingredient.of(Items.BLUE_ORCHID), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 65, com.stal111.forbidden_arcanus.core.init.ModBlocks.YELLOW_ORCHID.get());
+        this.transform("aurum_sapling", Ingredient.of(ModTags.Items.AURUM_SAPLING_INGREDIENT), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 58, com.stal111.forbidden_arcanus.core.init.ModBlocks.AURUM_SAPLING.get());
+        this.transform("fungyss", Ingredient.of(ModTags.Items.FUNGYSS_INGREDIENT), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.AUREAL, 84, com.stal111.forbidden_arcanus.core.init.ModBlocks.FUNGYSS.get());
+        this.transform("growing_edelwood", Ingredient.of(ModTags.Items.GROWING_EDELWOOD_INGREDIENT), com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType.ECTOPLASM, 76, com.stal111.forbidden_arcanus.core.init.ModBlocks.GROWING_EDELWOOD.get());
+    }
+
+    private void transform(String name, Ingredient input, com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType type, int amount, ItemLike result) {
+        com.stal111.forbidden_arcanus.common.item.crafting.EssenceTransformRecipe recipe = new com.stal111.forbidden_arcanus.common.item.crafting.EssenceTransformRecipe(input, com.stal111.forbidden_arcanus.common.essence.EssenceValue.of(type, amount), new net.minecraft.world.item.ItemStack(result));
+        this.provider.getRecipeOutput().accept(com.stal111.forbidden_arcanus.ForbiddenArcanus.location("essence_transform/" + name), recipe, null);
     }
 
     @Override

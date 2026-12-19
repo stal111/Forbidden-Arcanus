@@ -1,0 +1,18 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:tentacle",
+  "order": 13,
+  "items": [
+    "forbidden_arcanus:cooked_tentacle"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.tentacle.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:cooked_tentacle"
+    }
+  ]
+}

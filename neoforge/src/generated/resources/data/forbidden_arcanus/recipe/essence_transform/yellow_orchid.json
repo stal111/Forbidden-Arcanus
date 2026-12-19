@@ -1,0 +1,14 @@
+{
+  "type": "forbidden_arcanus:essence_transform",
+  "essence": {
+    "type": "aureal",
+    "amount": 65
+  },
+  "input": {
+    "item": "minecraft:blue_orchid"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:yellow_orchid"
+  }
+}

@@ -17,6 +17,7 @@ public class ModRecipeTypes implements RegistryClass {
 
     public static final MappedRegistryHelper<RecipeType<?>> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(Registries.RECIPE_TYPE);
 
+    public static final RegistryEntry<RecipeType<?>, RecipeType<com.stal111.forbidden_arcanus.common.item.crafting.EssenceTransformRecipe>> ESSENCE_TRANSFORM = registerRecipeType("essence_transform");
     public static final RegistryEntry<RecipeType<?>, RecipeType<ClibanoRecipe>> CLIBANO_COMBUSTION = registerRecipeType("clibano_combustion");
 
     static <T extends Recipe<?>> RegistryEntry<RecipeType<?>, RecipeType<T>> registerRecipeType(String name) {

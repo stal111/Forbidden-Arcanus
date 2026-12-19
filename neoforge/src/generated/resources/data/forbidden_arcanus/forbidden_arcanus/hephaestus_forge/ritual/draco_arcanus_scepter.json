@@ -1,0 +1,46 @@
+{
+  "essences": {
+    "aureal": 1300,
+    "blood": 625,
+    "ectoplasm": 9,
+    "experience": 760
+  },
+  "forge_tier": 2,
+  "inputs": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:draco_arcanus_staff"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:obsidiansteel_ingot"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:dragon_scale"
+      }
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": {
+    "item": "forbidden_arcanus:dark_nether_star"
+  },
+  "result": {
+    "type": "forbidden_arcanus:create_item",
+    "result_item": {
+      "count": 1,
+      "id": "forbidden_arcanus:draco_arcanus_scepter"
+    }
+  }
+}

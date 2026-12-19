@@ -20,7 +20,6 @@ package com.stal111.forbidden_arcanus.data.client;
 //                ModBlocks.OBSIDIAN_WALL_SKULL,
 //                ModBlocks.ETERNAL_OBSIDIAN_SKULL,
 //                ModBlocks.ETERNAL_OBSIDIAN_WALL_SKULL,
-//                ModBlocks.THIN_CHERRY_LOG,
 //                ModBlocks.CLIBANO_MAIN_PART
 //        ).forEach(getRemainingBlocks()::remove);
 //
@@ -33,25 +32,17 @@ package com.stal111.forbidden_arcanus.data.client;
 //
 //        take(this::withExistingModel,
 //                ModBlocks.UTREM_JAR,
-//                ModBlocks.NIPA,
-//                ModBlocks.PETRIFIED_ROOT,
 //                ModBlocks.ARCANE_DRAGON_EGG,
 //                ModBlocks.WHIRLWIND
 //        );
 //        take(this::randomRotation, ModBlocks.DARKSTONE);
 //        take(block -> simpleBlock(block, models().cross(getName(block), modLoc("block/" + getName(block)))), ModBlocks.YELLOW_ORCHID);
-//        take(block -> pixieUtremJarBlock(block, false), ModBlocks.PIXIE_UTREM_JAR);
-//        take(block -> pixieUtremJarBlock(block, true), ModBlocks.CORRUPTED_PIXIE_UTREM_JAR);
 //        take(this::mushroomBlock, ModBlocks.FUNGYSS_BLOCK);
-//        take(block -> logBlock((RotatedPillarBlock) block), ModBlocks.FUNGYSS_STEM, ModBlocks.CHERRY_LOG, ModBlocks.AURUM_LOG, ModBlocks.STRIPPED_AURUM_LOG, ModBlocks.STRIPPED_CHERRY_LOG);
 //        take(block -> axisBlock((RotatedPillarBlock) block, modLoc("block/fungyss_stem"), modLoc("block/fungyss_stem")), ModBlocks.FUNGYSS_HYPHAE);
 //        take(block -> {
 //            String name = getName(block).substring(0, getName(block).length() - 5);
 //            axisBlock((RotatedPillarBlock) block, modLoc("block/" + name + "_log"), modLoc("block/" + name + "_log"));
-//        }, ModBlocks.CHERRY_WOOD, ModBlocks.AURUM_WOOD, ModBlocks.STRIPPED_CHERRY_WOOD, ModBlocks.STRIPPED_AURUM_WOOD);
-//        take(block -> crossCropBlock((CropBlock) block), ModBlocks.GOLDEN_ORCHID, ModBlocks.STRANGE_ROOT);
 //        take(this::magicalFarmlandBlock, ModBlocks.MAGICAL_FARMLAND);
-//        take(this::leafCarpetBlock, ModBlocks.CHERRY_LEAF_CARPET);
 //
 //        ResourceLocation polishedDarkstone = modLoc("block/polished_darkstone");
 //        take(block -> pressurePlateBlock(block, polishedDarkstone), ModBlocks.POLISHED_DARKSTONE_PRESSURE_PLATE);
@@ -78,8 +69,6 @@ package com.stal111.forbidden_arcanus.data.client;
 //        take(block -> signBlock(ModBlocks.AURUM_SIGN.getFirst().get(), ModBlocks.AURUM_SIGN.getSecond().get()), ModBlocks.AURUM_SIGN.getFirst());
 //        take(block -> signBlock(ModBlocks.EDELWOOD_SIGN.getFirst().get(), ModBlocks.EDELWOOD_SIGN.getSecond().get()), ModBlocks.EDELWOOD_SIGN.getFirst());
 //
-//        take(this::cherryFlowerVinesBlock, ModBlocks.CHERRY_FLOWER_VINES);
-//        take(this::cherryFlowerVinesPlantBlock, ModBlocks.CHERRY_FLOWER_VINES_PLANT);
 //
 //        take(this::lanternBlock, ModBlocks.DEORUM_LANTERN, ModBlocks.DEORUM_SOUL_LANTERN);
 //

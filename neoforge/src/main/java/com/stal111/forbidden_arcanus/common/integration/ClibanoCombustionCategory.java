@@ -57,7 +57,6 @@ public class ClibanoCombustionCategory implements IRecipeCategory<ClibanoRecipe>
 
     private final LoadingCache<Integer, IDrawableAnimated> cachedArrows;
 
-
     public ClibanoCombustionCategory(IGuiHelper guiHelper) {
         this.background = guiHelper.createDrawable(TEXTURE, 0, 0, WIDTH, HEIGHT);
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.CLIBANO_CORE.get()));
@@ -87,6 +86,18 @@ public class ClibanoCombustionCategory implements IRecipeCategory<ClibanoRecipe>
     @Override
     public RecipeType<ClibanoRecipe> getRecipeType() {
         return ForbiddenArcanusJEIPlugin.CLIBANO_COMBUSTION;
+    }
+
+    @Override
+    public @org.jetbrains.annotations.Nullable ResourceLocation getRegistryName(@NotNull ClibanoRecipe recipe) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) {
+            return null;
+        }
+        return level.getRecipeManager().getAllRecipesFor(com.stal111.forbidden_arcanus.core.init.ModRecipeTypes.CLIBANO_COMBUSTION.get()).stream()
+                .filter(holder -> holder.value() == recipe)
+                .map(net.minecraft.world.item.crafting.RecipeHolder::id)
+                .findFirst().orElse(null);
     }
 
     @NotNull
@@ -171,11 +182,8 @@ public class ClibanoCombustionCategory implements IRecipeCategory<ClibanoRecipe>
     public void getTooltip(@NotNull ITooltipBuilder tooltip, @NotNull ClibanoRecipe recipe, @NotNull IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX >= 92 && mouseY >= 59 && mouseX <= 117 && mouseY <= 65) {
             recipe.residueChance().ifPresent(chance -> {
-                tooltip.add(chance.type().value().name().copy()
-                        .append(" ")
-                        .append(Component.translatable("jei.forbidden_arcanus.clibanoCombustion.residue"))
-                        .append(" (" + chance.chance() * 100 +"%)")
-                );
+                tooltip.add(Component.translatable("jei.forbidden_arcanus.clibanoCombustion.residue_chance", chance.type().value().name(),
+                        Math.round(chance.chance() * 1000) / 10.0F));
             });
         }
     }

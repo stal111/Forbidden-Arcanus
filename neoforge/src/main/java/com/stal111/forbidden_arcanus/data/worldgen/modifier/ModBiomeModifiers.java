@@ -30,6 +30,9 @@ public class ModBiomeModifiers extends ValhelsiaBiomeModifierProvider {
 
     public static final ResourceKey<BiomeModifier> ADD_AURUM_TREES = HELPER.createKey("add_aurum_trees");
     public static final ResourceKey<BiomeModifier> ADD_YELLOW_ORCHIDS = HELPER.createKey("add_yellow_orchids");
+    public static final ResourceKey<BiomeModifier> ADD_EDELWOOD_TREES = HELPER.createKey("add_edelwood_trees");
+    public static final ResourceKey<BiomeModifier> ADD_FUNGYSS_PATCHES = HELPER.createKey("add_fungyss_patches");
+    public static final ResourceKey<BiomeModifier> ADD_CAVE_BIG_FUNGYSS = HELPER.createKey("add_cave_big_fungyss");
 
     public static final ResourceKey<BiomeModifier> ADD_LOST_SOUL_OVERWORLD = HELPER.createKey("add_lost_soul_overworld");
 
@@ -46,6 +49,10 @@ public class ModBiomeModifiers extends ValhelsiaBiomeModifierProvider {
 
         this.addFeature(ADD_AURUM_TREES, this.directBiome(Biomes.FLOWER_FOREST), this.directFeature(ModTreePlacements.AURUM_TREES), GenerationStep.Decoration.VEGETAL_DECORATION);
         this.addFeature(ADD_YELLOW_ORCHIDS, this.directBiome(Biomes.FLOWER_FOREST), this.directFeature(ModVegetationPlacements.YELLOW_ORCHID), GenerationStep.Decoration.VEGETAL_DECORATION);
+
+        this.addFeature(ADD_EDELWOOD_TREES, this.directBiome(Biomes.DARK_FOREST), this.directFeature(ModTreePlacements.EDELWOOD_TREES), GenerationStep.Decoration.VEGETAL_DECORATION);
+        this.addFeature(ADD_FUNGYSS_PATCHES, this.isOverworld, this.directFeature(ModVegetationPlacements.FUNGYSS_PATCH), GenerationStep.Decoration.UNDERGROUND_DECORATION);
+        this.addFeature(ADD_CAVE_BIG_FUNGYSS, this.isOverworld, this.directFeature(ModVegetationPlacements.CAVE_BIG_FUNGYSS), GenerationStep.Decoration.UNDERGROUND_DECORATION);
 
         this.addSpawn(ADD_LOST_SOUL_OVERWORLD, this.isOverworld, new MobSpawnSettings.SpawnerData(ModEntities.LOST_SOUL.get(), 35, 1, 3));
     }

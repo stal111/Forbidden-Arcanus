@@ -34,6 +34,7 @@ public final class ForbiddenArcanus {
 				.create();
 
 		modEventBus.addListener(CommonSetup::setup);
+		modEventBus.addListener(com.stal111.forbidden_arcanus.core.init.PortAliases::onRegister);
 
 		modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_CONFIG);
 		modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_CONFIG);

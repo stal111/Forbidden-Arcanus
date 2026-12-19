@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "forbidden_arcanus:edelwood_log"
+    },
+    "P": {
+      "item": "forbidden_arcanus:edelwood_planks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "L L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:desk"
+  }
+}

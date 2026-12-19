@@ -25,6 +25,10 @@ public class ModBlockTagsProvider extends ValhelsiaBlockTagsProvider {
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_DARK_STONE.get(), ModBlocks.CANDLE_LAMP.get(), ModBlocks.STONE_CANDELABRA.get(), ModBlocks.WALL_STONE_CANDELABRA.get(), ModBlocks.HANGING_STONE_CANDELABRA.get(), ModBlocks.IRON_CANDELABRA.get(), ModBlocks.WALL_IRON_CANDELABRA.get(), ModBlocks.HANGING_IRON_CANDELABRA.get(), ModBlocks.DEORUM_CANDELABRA.get(), ModBlocks.WALL_DEORUM_CANDELABRA.get(), ModBlocks.HANGING_DEORUM_CANDELABRA.get());
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GILDED_DARKSTONE.get(), ModBlocks.ARCANE_CHISELED_DARKSTONE.get(), ModBlocks.RUNIC_CHISELED_POLISHED_DARKSTONE.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE_ROD.get(), ModBlocks.DEORUM_PRESSURE_PLATE.get(), ModBlocks.ESSENCE_CAULDRON.get());
+        this.tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.GILDED_DARKSTONE.get(), ModBlocks.ARCANE_CHISELED_DARKSTONE.get(), ModBlocks.RUNIC_CHISELED_POLISHED_DARKSTONE.get(), ModBlocks.ARCANE_POLISHED_DARKSTONE_ROD.get());
+        this.tag(BlockTags.PRESSURE_PLATES).add(ModBlocks.DEORUM_PRESSURE_PLATE.get());
         this.tag(ModTags.Blocks.FUNGYSS_STEMS).add(ModBlocks.FUNGYSS_STEM.get(), ModBlocks.FUNGYSS_HYPHAE.get());
         this.tag(ModTags.Blocks.MYSTERYWOOD_LOGS).add(ModBlocks.AURUM_LOG.get(), ModBlocks.AURUM_WOOD.get(), ModBlocks.STRIPPED_AURUM_LOG.get(), ModBlocks.STRIPPED_AURUM_WOOD.get());
         this.tag(ModTags.Blocks.EDELWOOD_LOGS).add(ModBlocks.EDELWOOD_LOG.get(), ModBlocks.CARVED_EDELWOOD_LOG.get());
@@ -69,6 +73,7 @@ public class ModBlockTagsProvider extends ValhelsiaBlockTagsProvider {
 
         this.tag(Tags.Blocks.STORAGE_BLOCKS).addTags(ModTags.Blocks.STORAGE_BLOCKS_DEORUM, ModTags.Blocks.STORAGE_BLOCKS_ARCANE_CRYSTAL, ModTags.Blocks.STORAGE_BLOCKS_CORRUPTED_ARCANE_CRYSTAL, ModTags.Blocks.STORAGE_BLOCKS_STELLARITE, ModTags.Blocks.STORAGE_BLOCKS_OBSIDIANSTEEL);
 
+
         this.tag(ModTags.Blocks.ORES_ARCANE_CRYSTAL).add(ModBlocks.ARCANE_CRYSTAL_ORE.get(), ModBlocks.DEEPSLATE_ARCANE_CRYSTAL_ORE.get());
         this.tag(ModTags.Blocks.ORES_RUNIC).add(ModBlocks.RUNIC_STONE.get(), ModBlocks.RUNIC_DEEPSLATE.get(), ModBlocks.RUNIC_DARKSTONE.get());
         this.tag(ModTags.Blocks.ORES_STELLARITE).add(ModBlocks.STELLA_ARCANUM.get());
@@ -90,7 +95,9 @@ public class ModBlockTagsProvider extends ValhelsiaBlockTagsProvider {
                 .addTag(ModTags.Blocks.RUNIC_STONES).addTag(ModTags.Blocks.RUNE_BLOCKS).addTag(ModTags.Blocks.ARCANE_CRYSTAL_ORES).addTag(ModTags.Blocks.HEPHAESTUS_FORGES).addTag(ModTags.Blocks.PEDESTALS);
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.SOULLESS_SAND.get());
         this.tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.AURUM_LEAVES.get(), ModBlocks.NUGGETY_AURUM_LEAVES.get());
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.EDELWOOD_LADDER.get(), ModBlocks.EDELWOOD_BRANCH.get());
+        this.tag(Tags.Blocks.STONES).add(ModBlocks.DARKSTONE.get());
+        this.tag(BlockTags.GUARDED_BY_PIGLINS).add(ModBlocks.DEORUM_BLOCK.get());
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.EDELWOOD_LADDER.get(), ModBlocks.EDELWOOD_BRANCH.get(), ModBlocks.FUNGYSS_BLOCK.get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(ModBlocks.OBSIDIANSTEEL_BLOCK.get(), ModBlocks.STELLA_ARCANUM.get(), ModBlocks.STELLARITE_BLOCK.get()).addTag(ModTags.Blocks.HEPHAESTUS_FORGES).addTag(ModTags.Blocks.RUNIC_STONES).addTag(ModTags.Blocks.RUNE_BLOCKS);
         this.tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.DEORUM_BLOCK.get()).addTag(ModTags.Blocks.ARCANE_CRYSTAL_ORES);

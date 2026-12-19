@@ -1,0 +1,33 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:tyr_chestplate",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.tyr_chestplate.title",
+  "order": 45,
+  "items": [
+    "forbidden_arcanus:tyr_helmet",
+    "forbidden_arcanus:tyr_leggings",
+    "forbidden_arcanus:tyr_boots"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.tyr_chestplate.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:tyr_helmet"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:tyr_chestplate"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:tyr_leggings"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:tyr_boots"
+    }
+  ]
+}

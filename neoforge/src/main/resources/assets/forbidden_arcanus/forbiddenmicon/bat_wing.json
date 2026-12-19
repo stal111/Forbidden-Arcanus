@@ -1,0 +1,14 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:bat_wing",
+  "order": 12,
+  "items": [
+    "forbidden_arcanus:bat_soup"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.bat_wing.text.1"
+    }
+  ]
+}

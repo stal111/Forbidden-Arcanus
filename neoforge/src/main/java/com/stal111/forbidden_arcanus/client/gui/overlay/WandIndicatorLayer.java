@@ -23,14 +23,22 @@ public class WandIndicatorLayer implements LayeredDraw.Layer {
     public void render(@NotNull GuiGraphics guiGraphics, @NotNull DeltaTracker deltaTracker) {
         LocalPlayer player = Minecraft.getInstance().player;
 
-        if (player == null || !player.getMainHandItem().is(ModItems.MAGIC_WAND)) {
+        if (player == null) {
+            return;
+        }
+        net.minecraft.world.item.ItemStack held = player.getMainHandItem();
+        float progressRatio;
+        if (held.getItem() instanceof MagicWandItem) {
+            progressRatio = MagicWandItem.getUseProgress(held, player);
+        } else if (held.getItem() instanceof com.stal111.forbidden_arcanus.common.item.DracoArcanusScepterItem) {
+            progressRatio = com.stal111.forbidden_arcanus.common.item.DracoArcanusScepterItem.getUseProgress(held, player);
+        } else {
             return;
         }
 
         int indicatorXPosition = guiGraphics.guiWidth() / 2 - 8;
         int indicatorYPosition = guiGraphics.guiHeight() / 2 - 7 + 16;
 
-        float progressRatio = MagicWandItem.getUseProgress(player.getMainHandItem(), player);
 
         if (progressRatio >= 1.0F) {
             guiGraphics.blitSprite(CROSSHAIR_WAND_INDICATOR_FULL_SPRITE, indicatorXPosition, indicatorYPosition, 16, 16);

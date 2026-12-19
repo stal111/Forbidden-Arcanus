@@ -32,7 +32,9 @@ public class ServerPlayerGameModeMixin {
 
     @Inject(at = @At(value = "HEAD"), method = "incrementDestroyProgress")
     public void forbiddenArcanus_incrementDestroyProgress(BlockState state, BlockPos pos, int destroyProgressStart, CallbackInfoReturnable<Float> cir) {
-        if (ModifierHelper.hasModifier(this.player.getMainHandItem(), this.level.holderOrThrow(ModItemModifiers.DEMOLISHING))) {
+        if (this.player.isShiftKeyDown()) {
+            DemolishingModifierBlockBreaker.get(this.level, this.player).ifPresent(DemolishingModifierBlockBreaker::stop);
+        } else if (ModifierHelper.hasModifier(this.player.getMainHandItem(), this.level.holderOrThrow(ModItemModifiers.DEMOLISHING))) {
             int i = this.gameTicks - destroyProgressStart;
             float f = state.getDestroyProgress(this.player, this.player.level(), pos) * (float) (i + 1);
             int progress = (int) (f * 10.0F);
@@ -48,7 +50,11 @@ public class ServerPlayerGameModeMixin {
     @Inject(at = @At(value = "HEAD"), method = "destroyBlock")
     public void forbiddenArcanus_destroyBlock(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         DemolishingModifierBlockBreaker.get(this.level, this.player).ifPresent(breaker -> {
-            breaker.breakBlocks(this.player);
+            if (this.player.isShiftKeyDown()) {
+                breaker.stop();
+            } else {
+                breaker.breakBlocks(this.player);
+            }
         });
     }
 }

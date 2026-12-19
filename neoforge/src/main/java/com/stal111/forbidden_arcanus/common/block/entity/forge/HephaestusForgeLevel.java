@@ -42,8 +42,8 @@ public enum HephaestusForgeLevel implements IntSupplier {
         return this.maxEssences.get(EssenceType.AUREAL);
     }
 
-    public int getMaxSouls() {
-        return this.maxEssences.get(EssenceType.SOULS);
+    public int getMaxEctoplasm() {
+        return this.maxEssences.get(EssenceType.ECTOPLASM);
     }
 
     public int getMaxBlood() {

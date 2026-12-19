@@ -1,0 +1,31 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:obsidian_skull_shield",
+  "order": 52,
+  "items": [
+    "forbidden_arcanus:cracked_obsidian_skull",
+    "forbidden_arcanus:fragmented_obsidian_skull",
+    "forbidden_arcanus:fading_obsidian_skull",
+    "forbidden_arcanus:aurealic_obsidian_skull",
+    "forbidden_arcanus:eternal_obsidian_skull",
+    "forbidden_arcanus:obsidian_skull"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.obsidian_skull_shield.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:obsidian_skull_shield"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:aurealic_obsidian_skull"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:eternal_obsidian_skull"
+    }
+  ]
+}

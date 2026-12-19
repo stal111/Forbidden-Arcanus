@@ -68,7 +68,7 @@ public class HephaestusForgeMenu extends AbstractContainerMenu {
 
         // Input Slots
         this.addSlot(new InputSlot(handler, 5, 8 - 26, 25, EssenceType.AUREAL));
-        this.addSlot(new InputSlot(handler, 6, 8 - 26, 43, EssenceType.SOULS));
+        this.addSlot(new InputSlot(handler, 6, 8 - 26, 43, EssenceType.ECTOPLASM));
         this.addSlot(new InputSlot(handler, 7, 176 + 2, 25, EssenceType.BLOOD));
         this.addSlot(new InputSlot(handler, 8, 176 + 2, 43, EssenceType.EXPERIENCE));
 
@@ -118,7 +118,7 @@ public class HephaestusForgeMenu extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(stack, 5, 6, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (this.canInput(level, EssenceType.SOULS, stack)) {
+            } else if (this.canInput(level, EssenceType.ECTOPLASM, stack)) {
                 if (!this.moveItemStackTo(stack, 6, 7, false)) {
                     return ItemStack.EMPTY;
                 }

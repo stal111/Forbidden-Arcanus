@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "forbidden_arcanus:arcane_crystal"
+    },
+    "D": {
+      "item": "forbidden_arcanus:deorum_ingot"
+    },
+    "P": {
+      "item": "minecraft:jungle_planks"
+    }
+  },
+  "pattern": [
+    "  P",
+    " D ",
+    "A  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:jungle_wand"
+  }
+}

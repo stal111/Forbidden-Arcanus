@@ -19,6 +19,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
 /**
@@ -46,6 +47,27 @@ public class BlackHoleBlock extends Block implements EntityBlock {
     @Override
     public VoxelShape getShape(@Nonnull BlockState state, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
         return SHAPE;
+    }
+
+    @Override
+    protected net.minecraft.world.@NotNull ItemInteractionResult useItemOn(@NotNull net.minecraft.world.item.ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull net.minecraft.world.entity.player.Player player, @NotNull net.minecraft.world.InteractionHand hand, @NotNull net.minecraft.world.phys.BlockHitResult hitResult) {
+        if (stack.is(com.stal111.forbidden_arcanus.core.init.ModItems.CONTAINMENT_CAPSULE.get())) {
+            if (!level.isClientSide()) {
+                level.removeBlock(pos, false);
+                level.gameEvent(player, net.minecraft.world.level.gameevent.GameEvent.BLOCK_DESTROY, pos);
+                net.minecraft.world.item.ItemStack encapsulated = new net.minecraft.world.item.ItemStack(com.stal111.forbidden_arcanus.core.init.ModItems.ENCAPSULATED_BLACK_HOLE.get());
+                if (stack.getCount() == 1) {
+                    player.setItemInHand(hand, encapsulated);
+                } else {
+                    stack.shrink(1);
+                    if (!player.getInventory().add(encapsulated)) {
+                        player.drop(encapsulated, false);
+                    }
+                }
+            }
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Nonnull

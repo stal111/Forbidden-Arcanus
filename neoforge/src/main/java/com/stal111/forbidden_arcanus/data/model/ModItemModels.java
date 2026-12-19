@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.core.init.ModItems;
+import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.ItemModelGenerators;
@@ -31,11 +32,30 @@ public class ModItemModels extends ItemModelGenerator {
 
     @Override
     public void generate() {
+        PortedBlockModels.itemModels(this.output);
         this.generateFlatItem(ModItems.EDELWOOD_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_WATER_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_LAVA_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_MILK_BUCKET);
         this.generateFlatItem(ModItems.EDELWOOD_POWDER_SNOW_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_PUFFERFISH_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_SALMON_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_COD_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_TROPICAL_FISH_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_BAT_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_SQUID_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_GLOW_SQUID_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_BEE_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_MAGMA_CUBE_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_STRIDER_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_SLIME_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_CHICKEN_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_AXOLOTL_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_ALLAY_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_MUSHROOM_STEW_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_BEETROOT_SOUP_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_BAT_SOUP_BUCKET);
+        this.generateFlatItem(ModItems.EDELWOOD_SUSPICIOUS_STEW_BUCKET);
         this.generateFlatItem(ModItems.OBSIDIANSTEEL_INGOT);
         this.generateFlatItem(ModItems.MUNDABITUR_DUST);
         this.generateFlatItem(ModItems.CORRUPTI_DUST);
@@ -49,12 +69,29 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ModItems.CORRUPTED_ARCANE_CRYSTAL);
         this.generateFlatItem(ModItems.RUNE);
         this.generateFlatItem(ModItems.STELLARITE_PIECE);
-        this.generateFlatItem(ModItems.XPETRIFIED_ORB);
+        this.generateFlatItem(ModItems.CONDENSED_EXPERIENCE);
+        this.generateFlatItem(ModItems.ARCANE_CRYSTAL_DUST_SPECK);
+        this.generateFlatItem(ModItems.ECTOPLASM_BOTTLE);
+        this.generateFlatItem(ModItems.CONTAINMENT_CAPSULE);
+        this.generateFlatItem(ModItems.ENCAPSULATED_BLACK_HOLE);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ModBlocks.NIPA.get().asItem()), TextureMapping.layer0(ForbiddenArcanus.location("item/nipa")), this.output);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ModBlocks.BLACK_HOLE.get().asItem()), TextureMapping.layer0(ForbiddenArcanus.location("item/dark_matter")), this.output, (modelLocation, map) -> {
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("parent", "minecraft:builtin/entity");
+            JsonObject display = new JsonObject();
+            display.add("gui", transform(30, 225, 0, 0, 0, 0, 0.625F));
+            display.add("ground", transform(0, 0, 0, 0, 3, 0, 0.25F));
+            display.add("fixed", transform(0, 0, 0, 0, 0, 0, 0.5F));
+            display.add("thirdperson_righthand", transform(75, 45, 0, 0, 2.5F, 0, 0.375F));
+            display.add("firstperson_righthand", transform(0, 45, 0, 0, 0, 0, 0.4F));
+            display.add("firstperson_lefthand", transform(0, 225, 0, 0, 0, 0, 0.4F));
+            jsonObject.add("display", display);
+            return jsonObject;
+        });
         this.generateFlatItem(ModItems.DARK_NETHER_STAR);
         this.generateFlatItem(ModItems.DEORUM_NUGGET);
         this.generateFlatItem(ModItems.DEORUM_INGOT);
         this.generateFlatItem(ModItems.ARCANE_CRYSTAL_DUST);
-        this.generateFlatItem(ModItems.ARCANE_CRYSTAL_DUST_SPECK);
         this.generateFlatItem(ModItems.ARCANE_BONE_MEAL);
         this.generateFlatItem(ModItems.DARK_MATTER);
         this.generateFlatItem(ModItems.ENDER_PEARL_FRAGMENT);
@@ -84,6 +121,12 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(TOOL, ModItems.DRACO_ARCANUS_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem(TOOL, ModItems.DRACO_ARCANUS_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem(TOOL, ModItems.DRACO_ARCANUS_SCEPTER, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(TOOL, ModItems.DEORUM_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(TOOL, ModItems.DEORUM_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(TOOL, ModItems.DEORUM_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(TOOL, ModItems.DEORUM_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(TOOL, ModItems.DEORUM_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(ModItems.OMEGA_ARCOIN);
         this.generateFlatItem(ARMOR, ModItems.DRACO_ARCANUS_HELMET, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.DRACO_ARCANUS_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.DRACO_ARCANUS_LEGGINGS, ModelTemplates.FLAT_ITEM);
@@ -92,10 +135,16 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ARMOR, ModItems.TYR_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.TYR_LEGGINGS, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem(ARMOR, ModItems.TYR_BOOTS, ModelTemplates.FLAT_ITEM);
-        this.generateFlatItem(ARMOR, ModItems.MORTEM_HELMET, ModelTemplates.FLAT_ITEM);
-        this.generateFlatItem(ARMOR, ModItems.MORTEM_CHESTPLATE, ModelTemplates.FLAT_ITEM);
-        this.generateFlatItem(ARMOR, ModItems.MORTEM_LEGGINGS, ModelTemplates.FLAT_ITEM);
-        this.generateFlatItem(ARMOR, ModItems.MORTEM_BOOTS, ModelTemplates.FLAT_ITEM);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_HELMET.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_helmet"), ForbiddenArcanus.location("item/armor/mortem_helmet_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_CHESTPLATE.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_chestplate"), ForbiddenArcanus.location("item/armor/mortem_chestplate_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_LEGGINGS.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_leggings"), ForbiddenArcanus.location("item/armor/mortem_leggings_overlay")), this.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ModItems.MORTEM_BOOTS.get()), TextureMapping.layered(ForbiddenArcanus.location("item/armor/mortem_boots"), ForbiddenArcanus.location("item/armor/mortem_boots_overlay")), this.output);
+        this.generateFlatItem(ModItems.PURIFYING_SOAP);
+        this.generateFlatItem(ModItems.WET_PURIFYING_SOAP);
+        this.generateFlatItem(TOOL, ModItems.SLIMEC_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem(ModItems.CHERRY);
+        this.generateFlatItem(ModItems.CLOTH);
+        this.generateFlatItem(ModItems.ROTTEN_LEATHER);
 
         this.generateFlatItem("enhancer", ModItems.ARTISAN_RELIC, ModelTemplates.FLAT_ITEM);
         this.generateFlatItem("enhancer", ModItems.CRESCENT_MOON, ModelTemplates.FLAT_ITEM);
@@ -111,7 +160,7 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem("tool", ModItems.IRON_BLACKSMITH_GAVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem("tool", ModItems.DIAMOND_BLACKSMITH_GAVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem("tool", ModItems.NETHERITE_BLACKSMITH_GAVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
-        this.generateFlatItem("tool", ModItems.REINFORCED_DEORUM_BLACKSMITH_GAVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+        this.generateFlatItem("tool", ModItems.DEORUM_BLACKSMITH_GAVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         this.generateFlatItem(ModItems.ETERNAL_STELLA);
         this.generateFlatItem(ModItems.TERRASTOMP_PRISM);
         this.generateFlatItem(ModItems.SEA_PRISM);
@@ -120,6 +169,7 @@ public class ModItemModels extends ItemModelGenerator {
         this.generateFlatItem(ModItems.SOUL_BINDING_CRYSTAL);
         this.generateFlatItem(ModItems.AUREAL_WARDSTONE);
         this.generateWandItem(ModItems.MAGIC_WAND, "wooden_magic_wand", "arcane_crystal");
+        ModItems.WANDS.forEach(wand -> ModelTemplates.FLAT_HANDHELD_ROD_ITEM.create(ModelLocationUtils.getModelLocation(wand.get()), TextureMapping.layer0(ForbiddenArcanus.location("item/wand/" + wand.getKey().location().getPath())), this.output));
 
         ModModelTemplates.QUANTUM_CATCHER.create(ModelLocationUtils.getModelLocation(ModItems.QUANTUM_CATCHER.get()), ModTextureMapping.quantumCatcher(""), this.output);
         ModItems.DYED_QUANTUM_CATCHERS.forEach((color, registryEntry) -> {
@@ -241,5 +291,25 @@ public class ModItemModels extends ItemModelGenerator {
         public void serialize(JsonObject jsonObject) {
             jsonObject.addProperty(this.name.toString(), this.value);
         }
+    }
+
+    private static JsonObject transform(float rx, float ry, float rz, float tx, float ty, float tz, float scale) {
+        JsonObject object = new JsonObject();
+        JsonArray rotation = new JsonArray();
+        rotation.add(rx);
+        rotation.add(ry);
+        rotation.add(rz);
+        JsonArray translation = new JsonArray();
+        translation.add(tx);
+        translation.add(ty);
+        translation.add(tz);
+        JsonArray scaleArray = new JsonArray();
+        scaleArray.add(scale);
+        scaleArray.add(scale);
+        scaleArray.add(scale);
+        object.add("rotation", rotation);
+        object.add("translation", translation);
+        object.add("scale", scaleArray);
+        return object;
     }
 }

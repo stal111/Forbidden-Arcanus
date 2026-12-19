@@ -1,0 +1,14 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:rune",
+  "order": 20,
+  "items": [
+    "forbidden_arcanus:rune_block"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.rune.text.1"
+    }
+  ]
+}

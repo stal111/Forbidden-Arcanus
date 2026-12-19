@@ -54,6 +54,8 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addMappedHelper(Registries.MENU, ModMenuTypes.class);
         this.addMappedHelper(Registries.POINT_OF_INTEREST_TYPE, ModPOITypes.class);
         this.addMappedHelper(Registries.FEATURE, ModFeatures.class);
+        this.addMappedHelper(Registries.STRUCTURE_TYPE, com.stal111.forbidden_arcanus.core.init.world.ModStructureTypes.class);
+        this.addMappedHelper(Registries.STRUCTURE_PIECE, com.stal111.forbidden_arcanus.core.init.world.ModStructureTypes.class);
         this.addMappedHelper(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities.class);
         this.addMappedHelper(Registries.MOB_EFFECT, ModMobEffects.class);
         this.addMappedHelper(Registries.RECIPE_TYPE, ModRecipeTypes.class);

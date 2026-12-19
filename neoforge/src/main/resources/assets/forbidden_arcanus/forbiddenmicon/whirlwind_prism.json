@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:whirlwind_prism",
+  "order": 67,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.whirlwind_prism.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:whirlwind_prism"
+    }
+  ]
+}

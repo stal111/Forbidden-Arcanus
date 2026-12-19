@@ -1,0 +1,38 @@
+{
+  "essences": {
+    "aureal": 150,
+    "blood": 600,
+    "ectoplasm": 6
+  },
+  "inputs": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:corrupt_soul"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:dark_matter"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:corrupti_dust"
+      }
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": {
+    "item": "forbidden_arcanus:arcane_crystal_block"
+  },
+  "result": {
+    "type": "forbidden_arcanus:create_item",
+    "result_item": {
+      "count": 1,
+      "id": "forbidden_arcanus:corrupted_arcane_crystal_block"
+    }
+  }
+}

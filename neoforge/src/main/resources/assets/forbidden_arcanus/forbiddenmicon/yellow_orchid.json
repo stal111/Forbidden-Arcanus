@@ -1,0 +1,11 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:yellow_orchid",
+  "order": 9,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.yellow_orchid.text.1"
+    }
+  ]
+}

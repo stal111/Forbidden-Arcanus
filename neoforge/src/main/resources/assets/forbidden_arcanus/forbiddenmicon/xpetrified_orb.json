@@ -1,0 +1,11 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:condensed_experience",
+  "order": 24,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.xpetrified_orb.text.1"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "category": "nature",
+  "icon": "forbidden_arcanus:dragon_scale",
+  "order": 8,
+  "items": [
+    "forbidden_arcanus:silver_dragon_scale",
+    "forbidden_arcanus:golden_dragon_scale",
+    "forbidden_arcanus:aquatic_dragon_scale"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.dragon_scale.text.1"
+    }
+  ]
+}

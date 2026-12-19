@@ -1,0 +1,39 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:edelwood_bucket",
+  "order": 50,
+  "items": [
+    "forbidden_arcanus:edelwood_powder_snow_bucket",
+    "forbidden_arcanus:edelwood_pufferfish_bucket",
+    "forbidden_arcanus:edelwood_salmon_bucket",
+    "forbidden_arcanus:edelwood_cod_bucket",
+    "forbidden_arcanus:edelwood_tropical_fish_bucket",
+    "forbidden_arcanus:edelwood_axolotl_bucket",
+    "forbidden_arcanus:edelwood_squid_bucket",
+    "forbidden_arcanus:edelwood_glow_squid_bucket",
+    "forbidden_arcanus:edelwood_bat_bucket",
+    "forbidden_arcanus:edelwood_bee_bucket",
+    "forbidden_arcanus:edelwood_chicken_bucket",
+    "forbidden_arcanus:edelwood_allay_bucket",
+    "forbidden_arcanus:edelwood_magma_cube_bucket",
+    "forbidden_arcanus:edelwood_strider_bucket",
+    "forbidden_arcanus:edelwood_slime_bucket",
+    "forbidden_arcanus:edelwood_mushroom_stew_bucket",
+    "forbidden_arcanus:edelwood_beetroot_soup_bucket",
+    "forbidden_arcanus:edelwood_bat_soup_bucket",
+    "forbidden_arcanus:edelwood_suspicious_stew_bucket",
+    "forbidden_arcanus:edelwood_water_bucket",
+    "forbidden_arcanus:edelwood_lava_bucket",
+    "forbidden_arcanus:edelwood_milk_bucket"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.edelwood_bucket.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:edelwood_bucket"
+    }
+  ]
+}

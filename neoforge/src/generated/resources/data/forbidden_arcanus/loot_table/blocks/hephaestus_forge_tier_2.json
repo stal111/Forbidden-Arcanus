@@ -11,6 +11,15 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "forbidden_arcanus:forge_essences"
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "forbidden_arcanus:hephaestus_forge_tier_2"
         }
       ],

@@ -1,5 +1,6 @@
 package com.stal111.forbidden_arcanus.data.model;
 
+import net.minecraft.data.models.model.ModelLocationUtils;
 import com.google.common.collect.ImmutableMap;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.DeskBlock;
@@ -76,6 +77,7 @@ public class ModBlockModels extends BlockModelGenerator {
         this.createForbiddenomicon(ModBlocks.FORBIDDENOMICON.get());
         this.createDesk(ModBlocks.DESK.get(), false);
         this.createDesk(ModBlocks.RESEARCH_DESK.get(), true);
+        this.createDesk(ModBlocks.WAND_DESK.get(), true);
         this.createPedestal(ModBlocks.DARKSTONE_PEDESTAL.get());
         this.createPedestal(ModBlocks.MAGNETIZED_DARKSTONE_PEDESTAL.get());
         this.createClibanoCore(ModBlocks.CLIBANO_CORE.get());

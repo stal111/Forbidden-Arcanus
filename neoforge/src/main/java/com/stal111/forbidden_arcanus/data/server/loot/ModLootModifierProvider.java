@@ -1,5 +1,7 @@
 package com.stal111.forbidden_arcanus.data.server.loot;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.advancements.critereon.FAItemSubPredicates;
 import com.stal111.forbidden_arcanus.common.advancements.critereon.ItemModifierPredicate;
@@ -33,6 +35,15 @@ public class ModLootModifierProvider extends GlobalLootModifierProvider {
 
     @Override
     protected void start() {
+        this.add("cherry_additions",
+                new AddTableLootModifier(new LootItemCondition[] {
+                        InvertedLootItemCondition.invert(AnyOfCondition.anyOf(
+                                MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS)),
+                                MatchTool.toolMatches(ItemPredicate.Builder.item().withSubPredicate(ItemSubPredicates.ENCHANTMENTS, ItemEnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))))).build(),
+                        LootTableIdCondition.builder(Blocks.CHERRY_LEAVES.getLootTable().location()).build()
+                }, ModBlockLootAdditions.CHERRY_ADDITION)
+        );
+
         // Entities
         this.add("spawner_additions",
                 new AddTableLootModifier(new LootItemCondition[] {
@@ -101,6 +112,22 @@ public class ModLootModifierProvider extends GlobalLootModifierProvider {
                 new AddTableLootModifier(new LootItemCondition[] {
                         LootTableIdCondition.builder(BuiltInLootTables.BASTION_TREASURE.location()).build()
                 }, ModChestLootAdditions.MALEDICTUS_PACT_ADDITION)
+        );
+
+        this.add("crescent_moon_addition",
+                new AddTableLootModifier(new LootItemCondition[] {
+                        LootTableIdCondition.builder(BuiltInLootTables.ANCIENT_CITY.location()).build()
+                }, ModChestLootAdditions.CRESCENT_MOON_ADDITION)
+        );
+        this.add("soul_crimson_stone_addition",
+                new AddTableLootModifier(new LootItemCondition[] {
+                        LootTableIdCondition.builder(BuiltInLootTables.NETHER_BRIDGE.location()).build()
+                }, ModChestLootAdditions.SOUL_CRIMSON_STONE_ADDITION)
+        );
+        this.add("divine_pact_addition",
+                new AddTableLootModifier(new LootItemCondition[] {
+                        LootTableIdCondition.builder(BuiltInLootTables.END_CITY_TREASURE.location()).build()
+                }, ModChestLootAdditions.DIVINE_PACT_ADDITION)
         );
 
         // Items

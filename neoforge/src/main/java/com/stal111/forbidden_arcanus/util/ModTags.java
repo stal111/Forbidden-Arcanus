@@ -45,6 +45,9 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> BLACK_HOLE_UNAFFECTED = modTag("black_hole_unaffected");
+        public static final TagKey<Item> AURUM_SAPLING_INGREDIENT = modTag("essence_transform/aurum_sapling_ingredient");
+        public static final TagKey<Item> FUNGYSS_INGREDIENT = modTag("essence_transform/fungyss_ingredient");
+        public static final TagKey<Item> GROWING_EDELWOOD_INGREDIENT = modTag("essence_transform/growing_edelwood_ingredient");
         public static final TagKey<Item> EXPLOSION_RESISTANT = commonTag("explosion_resistant");
         public static final TagKey<Item> OBSIDIAN_SKULLS = modTag("obsidian_skulls");
         public static final TagKey<Item> FUNGYSS_STEMS = modTag("fungyss_stems");

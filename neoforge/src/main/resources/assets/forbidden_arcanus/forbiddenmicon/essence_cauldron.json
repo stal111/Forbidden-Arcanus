@@ -1,0 +1,12 @@
+{
+  "category": "blocks",
+  "icon": "minecraft:cauldron",
+  "title": "forbiddenmicon.forbidden_arcanus.entry.essence_cauldron.title",
+  "order": 38,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.essence_cauldron.text.1"
+    }
+  ]
+}

@@ -1,13 +1,16 @@
 package com.stal111.forbidden_arcanus.common.block;
 
+import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.flag.FeatureFlagSet;
 import com.mojang.serialization.MapCodec;
+import com.stal111.forbidden_arcanus.common.block.entity.desk.WandDeskBlockEntity;
+import com.stal111.forbidden_arcanus.common.item.MagicWandItem;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -71,7 +74,7 @@ public class DeskBlock extends HorizontalDirectionalBlock implements SimpleWater
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult result) {
-        if (stack.is(ModBlocks.FORBIDDENOMICON.get().asItem())) {
+        if (stack.is(ModBlocks.FORBIDDENOMICON.get().asItem()) && ModBlocks.RESEARCH_DESK.get().isEnabled(level.enabledFeatures())) {
             BlockState newState = ModBlocks.RESEARCH_DESK.get().defaultBlockState()
                     .setValue(FACING, state.getValue(FACING))
                     .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
@@ -80,6 +83,15 @@ public class DeskBlock extends HorizontalDirectionalBlock implements SimpleWater
 
             stack.consume(1, player);
 
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        } else if (stack.getItem() instanceof MagicWandItem && this == ModBlocks.DESK.get()) {
+            if (!level.isClientSide()) {
+                level.setBlockAndUpdate(pos, ModBlocks.WAND_DESK.get().defaultBlockState().setValue(FACING, state.getValue(FACING)).setValue(WATERLOGGED, state.getValue(WATERLOGGED)));
+                if (level.getBlockEntity(pos) instanceof WandDeskBlockEntity blockEntity) {
+                    blockEntity.setItem(stack.copyWithCount(1));
+                }
+                stack.consume(1, player);
+            }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
@@ -113,8 +125,4 @@ public class DeskBlock extends HorizontalDirectionalBlock implements SimpleWater
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    @Override
-    public boolean isEnabled(FeatureFlagSet enabledFeatures) {
-        return false;
-    }
 }

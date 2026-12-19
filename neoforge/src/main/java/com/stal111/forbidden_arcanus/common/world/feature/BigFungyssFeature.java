@@ -40,7 +40,7 @@ public class BigFungyssFeature extends Feature<BigFungyssFeatureConfig> {
     }
 
     private boolean canGenerate(LevelAccessor world, ChunkGenerator generator, BlockPos pos, int height, BlockPos.MutableBlockPos mutable) {
-        if (pos.getY() < 1 || pos.getY() + height + 1 >= generator.getGenDepth()) {
+        if (pos.getY() <= world.getMinBuildHeight() || pos.getY() + height + 1 >= world.getMaxBuildHeight()) {
             return false;
         }
 

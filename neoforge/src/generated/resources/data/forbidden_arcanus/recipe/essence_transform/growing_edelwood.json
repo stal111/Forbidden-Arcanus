@@ -1,0 +1,14 @@
+{
+  "type": "forbidden_arcanus:essence_transform",
+  "essence": {
+    "type": "ectoplasm",
+    "amount": 76
+  },
+  "input": {
+    "tag": "forbidden_arcanus:essence_transform/growing_edelwood_ingredient"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbidden_arcanus:growing_edelwood"
+  }
+}

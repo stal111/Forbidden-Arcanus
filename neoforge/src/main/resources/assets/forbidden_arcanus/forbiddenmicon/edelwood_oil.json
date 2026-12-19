@@ -1,0 +1,14 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:edelwood_oil",
+  "order": 28,
+  "items": [
+    "forbidden_arcanus:wax"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.edelwood_oil.text.1"
+    }
+  ]
+}

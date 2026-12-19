@@ -1,0 +1,15 @@
+{
+  "category": "equipment",
+  "icon": "forbidden_arcanus:spectral_eye_amulet",
+  "order": 47,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.spectral_eye_amulet.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:spectral_eye_amulet"
+    }
+  ]
+}

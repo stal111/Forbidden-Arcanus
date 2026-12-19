@@ -1,0 +1,34 @@
+{
+  "essences": {
+    "aureal": 800,
+    "blood": 3000,
+    "ectoplasm": 20,
+    "experience": 600
+  },
+  "forge_tier": 3,
+  "inputs": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:eternal_stella"
+      }
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "item": "forbidden_arcanus:obsidiansteel_ingot"
+      }
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": {
+    "item": "forbidden_arcanus:aurealic_obsidian_skull"
+  },
+  "result": {
+    "type": "forbidden_arcanus:create_item",
+    "result_item": {
+      "count": 1,
+      "id": "forbidden_arcanus:eternal_obsidian_skull"
+    }
+  }
+}

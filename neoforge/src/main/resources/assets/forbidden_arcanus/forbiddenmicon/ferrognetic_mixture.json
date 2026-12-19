@@ -1,0 +1,15 @@
+{
+  "category": "rituals",
+  "icon": "forbidden_arcanus:ferrognetic_mixture",
+  "order": 68,
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.ferrognetic_mixture.text.1"
+    },
+    {
+      "type": "ritual",
+      "ritual": "forbidden_arcanus:ferrognetic_mixture"
+    }
+  ]
+}

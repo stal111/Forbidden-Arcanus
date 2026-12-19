@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SAA",
+    " EA",
+    "E F"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "A": {
+      "item": "forbidden_arcanus:deorum_ingot"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "E": {
+      "item": "forbidden_arcanus:edelwood_stick"
+    }
+  },
+  "result": {
+    "id": "forbidden_arcanus:slimec_pickaxe",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    }
+  }
+}

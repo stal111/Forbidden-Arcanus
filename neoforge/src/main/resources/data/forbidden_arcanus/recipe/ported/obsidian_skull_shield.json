@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "forbidden_arcanus:apply_modifier_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:shield"
+  },
+  "addition": {
+    "item": "forbidden_arcanus:obsidian_skull"
+  },
+  "result": {
+    "id": "forbidden_arcanus:obsidian_skull_shield"
+  }
+}

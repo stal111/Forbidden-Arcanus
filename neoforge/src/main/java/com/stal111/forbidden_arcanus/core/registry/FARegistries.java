@@ -37,6 +37,7 @@ public class FARegistries {
     public static final ResourceKey<Registry<MundabiturInteraction<?>>> MUNDABITUR_INTERACTION = FARegistries.createRegistryKey("mundabitur_interaction");
     public static final ResourceKey<Registry<Knowledge>> KNOWLEDGE = FARegistries.createRegistryKey("research/knowledge");
     public static final ResourceKey<Registry<Constellation>> CONSTELLATION = FARegistries.createRegistryKey("research/constellation");
+    public static final ResourceKey<Registry<com.stal111.forbidden_arcanus.common.item.wand.WandMaterial>> WAND_MATERIAL = FARegistries.createRegistryKey("wand/material");
     public static final ResourceKey<Registry<ResidueType>> RESIDUE_TYPE = FARegistries.createRegistryKey("residue_type");
     public static final ResourceKey<Registry<PedestalEffect>> PEDESTAL_EFFECT = FARegistries.createRegistryKey("pedestal_effect");
     public static final ResourceKey<Registry<MagicCircleType>> MAGIC_CIRCLE = FARegistries.createRegistryKey("magic_circle");

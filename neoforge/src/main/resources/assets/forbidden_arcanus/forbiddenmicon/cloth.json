@@ -1,0 +1,14 @@
+{
+  "category": "items",
+  "icon": "forbidden_arcanus:cloth",
+  "pages": [
+    {
+      "type": "text",
+      "text": "forbiddenmicon.forbidden_arcanus.entry.cloth.text.1"
+    },
+    {
+      "type": "crafting",
+      "item": "forbidden_arcanus:cloth"
+    }
+  ]
+}
