@@ -1,9 +1,9 @@
 package com.stal111.forbidden_arcanus.common.block;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
-import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.HephaestusForgeTier;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.common.item.component.RitualStarter;
 import com.stal111.forbidden_arcanus.core.init.ModBlockEntities;
@@ -139,7 +139,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
 
         if (state.getValue(ACTIVATED)) {
             if (level.isClientSide()) {
-                BlockHighlights.clearMultiblockHints();
+                MultiblockHints.clear();
             } else if (level.getBlockEntity(pos) instanceof HephaestusForgeBlockEntity blockEntity) {
                 player.openMenu(blockEntity);
             }
@@ -148,11 +148,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
         }
 
         if (level.isClientSide()) {
-            var mismatches = ModBlockPatterns.findMismatches(ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, level, pos.below(), result.getDirection());
-
-            if (!mismatches.isEmpty()) {
-                BlockHighlights.highlightMismatches(pos, mismatches);
-            }
+            MultiblockHints.show(pos, ModBlockPatterns.BASE_HEPHAESTUS_PATTERN.findMismatches(level, pos.below(), result.getDirection()));
         }
 
         return InteractionResult.SUCCESS;

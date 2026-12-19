@@ -1,7 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.google.common.base.Suppliers;
-import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
 import com.stal111.forbidden_arcanus.core.init.ModSounds;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.sounds.SoundSource;
@@ -67,7 +67,7 @@ public class MundabiturDustItem extends Item {
             switch (interaction.prepare(context)) {
                 case MundabiturInteraction.Result.Success(var action) -> {
                     if (level.isClientSide()) {
-                        BlockHighlights.clearMultiblockHints();
+                        MultiblockHints.clear();
                     } else {
                         action.run();
 

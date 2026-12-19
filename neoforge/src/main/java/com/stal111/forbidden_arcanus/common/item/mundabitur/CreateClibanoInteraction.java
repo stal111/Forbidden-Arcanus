@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFrameBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.common.block.properties.clibano.ClibanoCenterType;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
@@ -21,7 +22,7 @@ import java.util.function.Predicate;
  */
 public class CreateClibanoInteraction extends TransformPatternInteraction {
 
-    public CreateClibanoInteraction(Predicate<BlockState> predicate, BlockPattern pattern) {
+    public CreateClibanoInteraction(Predicate<BlockState> predicate, MultiblockPattern pattern) {
         super(predicate, pattern);
     }
 

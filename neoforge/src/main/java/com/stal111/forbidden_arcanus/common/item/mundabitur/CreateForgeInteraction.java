@@ -1,5 +1,6 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModEntities;
@@ -18,7 +19,7 @@ import java.util.function.Predicate;
  */
 public class CreateForgeInteraction extends TransformPatternInteraction {
 
-    public CreateForgeInteraction(Predicate<BlockState> predicate, BlockPattern pattern) {
+    public CreateForgeInteraction(Predicate<BlockState> predicate, MultiblockPattern pattern) {
         super(predicate, pattern);
     }
 

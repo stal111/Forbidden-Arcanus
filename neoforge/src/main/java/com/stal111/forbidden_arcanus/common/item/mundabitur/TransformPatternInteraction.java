@@ -1,7 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
-import com.stal111.forbidden_arcanus.client.renderer.BlockHighlights;
-import com.stal111.forbidden_arcanus.common.block.ModBlockPatterns;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.function.Predicate;
 
 /**
@@ -22,9 +21,9 @@ import java.util.function.Predicate;
 public abstract class TransformPatternInteraction implements MundabiturInteraction<TransformPatternInteraction.TransformPatternContext> {
 
     private final Predicate<BlockState> predicate;
-    private final BlockPattern pattern;
+    private final MultiblockPattern pattern;
 
-    public TransformPatternInteraction(Predicate<BlockState> predicate, BlockPattern pattern) {
+    public TransformPatternInteraction(Predicate<BlockState> predicate, MultiblockPattern pattern) {
         this.predicate = predicate;
         this.pattern = pattern;
     }
@@ -46,11 +45,7 @@ public abstract class TransformPatternInteraction implements MundabiturInteracti
 
     private void highlightMismatches(TransformPatternContext context) {
         if (context.level().isClientSide()) {
-            List<ModBlockPatterns.PatternMismatch> mismatches = ModBlockPatterns.findMismatches(this.pattern, context.level(), context.pos(), context.clickedFace());
-
-            if (!mismatches.isEmpty()) {
-                BlockHighlights.highlightMismatches(context.pos(), mismatches);
-            }
+            MultiblockHints.show(context.pos(), this.pattern.findMismatches(context.level(), context.pos(), context.clickedFace()));
         }
     }
 

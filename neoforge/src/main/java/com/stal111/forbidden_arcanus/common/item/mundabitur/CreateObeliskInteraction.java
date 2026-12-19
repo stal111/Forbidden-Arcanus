@@ -1,6 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.stal111.forbidden_arcanus.common.block.ArcaneCrystalObeliskBlock;
+import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.common.block.properties.ObeliskPart;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
@@ -17,7 +18,7 @@ import java.util.function.Predicate;
  */
 public class CreateObeliskInteraction extends TransformPatternInteraction {
 
-    public CreateObeliskInteraction(Predicate<BlockState> predicate, BlockPattern pattern) {
+    public CreateObeliskInteraction(Predicate<BlockState> predicate, MultiblockPattern pattern) {
         super(predicate, pattern);
     }
 
