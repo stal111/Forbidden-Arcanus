@@ -1,7 +1,6 @@
 package com.stal111.forbidden_arcanus.common.item.mundabitur;
 
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -10,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
@@ -21,9 +21,9 @@ import java.util.function.Predicate;
 public abstract class TransformPatternInteraction implements MundabiturInteraction<TransformPatternInteraction.TransformPatternContext> {
 
     private final Predicate<BlockState> predicate;
-    private final MultiblockPattern pattern;
+    private final UpwardsBlockPattern pattern;
 
-    public TransformPatternInteraction(Predicate<BlockState> predicate, MultiblockPattern pattern) {
+    public TransformPatternInteraction(Predicate<BlockState> predicate, UpwardsBlockPattern pattern) {
         this.predicate = predicate;
         this.pattern = pattern;
     }

@@ -9,6 +9,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHintStyle;
 
 public record MultiblockHintGizmo(
         BlockPos pos,

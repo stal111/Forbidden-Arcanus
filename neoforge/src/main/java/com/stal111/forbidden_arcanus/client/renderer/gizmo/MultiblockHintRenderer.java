@@ -1,8 +1,6 @@
 package com.stal111.forbidden_arcanus.client.renderer.gizmo;
 
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHint;
 import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockHints;
-import com.stal111.forbidden_arcanus.common.block.pattern.MultiblockPattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,6 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.MultiblockHintStyle;
 import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
@@ -41,24 +40,24 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
     private AtomicBoolean scanRingToken = new AtomicBoolean(false);
 
     @Override
-    public void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+    public void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
         if (this.pinned != null && this.pinned.isSameTarget(level.dimension(), pattern, originPos)) {
             this.clear();
             return;
         }
 
-        Optional<MultiblockPattern.Evaluation> evaluation = pattern.evaluate(level, anchorPos, preferredForwards);
+        Optional<UpwardsBlockPattern.Evaluation> evaluation = pattern.evaluate(level, anchorPos, preferredForwards);
 
         if (evaluation.isEmpty()) {
             this.clear();
             return;
         }
 
-        List<MultiblockPattern.Mismatch> mismatches = evaluation.get().mismatches();
+        List<UpwardsBlockPattern.Mismatch> mismatches = evaluation.get().mismatches();
 
         float maxHorizontalDist = 0.0F;
 
-        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
             float horizontalDist = (float) Math.hypot(mismatch.pos().getX() - originPos.getX(), mismatch.pos().getZ() - originPos.getZ());
             maxHorizontalDist = Math.max(maxHorizontalDist, horizontalDist);
         }
@@ -105,7 +104,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
             return;
         }
 
-        List<MultiblockPattern.Mismatch> mismatches = blueprint.pattern.findMismatches(level, blueprint.anchorPos, blueprint.placement);
+        List<UpwardsBlockPattern.Mismatch> mismatches = blueprint.pattern.findMismatches(level, blueprint.anchorPos, blueprint.placement);
         blueprint.currentMismatches = mismatches;
 
         if (mismatches.isEmpty()) {
@@ -116,10 +115,10 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
 
         BlockState focusedBlock = resolveFocusedBlock(player, mismatches);
 
-        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
             float distance = (float) Math.sqrt(blueprint.originPos.distSqr(mismatch.pos()));
             float delaySeconds = Math.min(distance * RIPPLE_DELAY_SECONDS_PER_BLOCK, MAX_RIPPLE_DELAY_SECONDS);
-            MultiblockHintStyle style = MultiblockHintStyle.of(mismatch.hint());
+            MultiblockHintStyle style = mismatch.style();
             MultiblockHintGizmo.Focus focus = resolveFocus(mismatch, focusedBlock);
 
             Gizmos.addGizmo(new MultiblockHintGizmo(mismatch.pos(), style, mismatch.occupied(), blueprint.pinnedAtMillis, delaySeconds, focus, MultiblockHintGizmo.Pass.FOREGROUND));
@@ -127,27 +126,27 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         }
     }
 
-    public Optional<MultiblockPattern.Mismatch> findAimedMismatch(LocalPlayer player, @Nullable HitResult hitResult) {
+    public Optional<UpwardsBlockPattern.Mismatch> findAimedMismatch(LocalPlayer player, @Nullable HitResult hitResult) {
         PinnedBlueprint blueprint = this.pinned;
         if (blueprint == null || blueprint.currentMismatches.isEmpty()) {
             return Optional.empty();
         }
 
-        List<MultiblockPattern.Mismatch> mismatches = blueprint.currentMismatches;
+        List<UpwardsBlockPattern.Mismatch> mismatches = blueprint.currentMismatches;
         Vec3 eyePos = player.getEyePosition();
 
         if (hitResult instanceof BlockHitResult blockHit && blockHit.getType() == HitResult.Type.BLOCK) {
-            MultiblockPattern.Mismatch direct = findAtPos(mismatches, blockHit.getBlockPos());
+            UpwardsBlockPattern.Mismatch direct = findAtPos(mismatches, blockHit.getBlockPos());
             if (direct != null) {
                 return Optional.of(direct);
             }
 
-            MultiblockPattern.Mismatch emptyHit = findClosestAlongRay(mismatches, eyePos, blockHit.getLocation(), true);
+            UpwardsBlockPattern.Mismatch emptyHit = findClosestAlongRay(mismatches, eyePos, blockHit.getLocation(), true);
             if (emptyHit != null) {
                 return Optional.of(emptyHit);
             }
 
-            MultiblockPattern.Mismatch adjacent = findAtPos(mismatches, blockHit.getBlockPos().relative(blockHit.getDirection()));
+            UpwardsBlockPattern.Mismatch adjacent = findAtPos(mismatches, blockHit.getBlockPos().relative(blockHit.getDirection()));
             return Optional.ofNullable(adjacent);
         }
 
@@ -155,8 +154,8 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         return Optional.ofNullable(findClosestAlongRay(mismatches, eyePos, lookEnd, false));
     }
 
-    private static MultiblockPattern.@Nullable Mismatch findAtPos(List<MultiblockPattern.Mismatch> mismatches, BlockPos pos) {
-        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+    private static UpwardsBlockPattern.@Nullable Mismatch findAtPos(List<UpwardsBlockPattern.Mismatch> mismatches, BlockPos pos) {
+        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
             if (mismatch.pos().equals(pos)) {
                 return mismatch;
             }
@@ -164,16 +163,16 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         return null;
     }
 
-    private static MultiblockPattern.@Nullable Mismatch findClosestAlongRay(
-            List<MultiblockPattern.Mismatch> mismatches,
+    private static UpwardsBlockPattern.@Nullable Mismatch findClosestAlongRay(
+            List<UpwardsBlockPattern.Mismatch> mismatches,
             Vec3 start,
             Vec3 end,
             boolean emptyOnly
     ) {
-        MultiblockPattern.Mismatch closest = null;
+        UpwardsBlockPattern.Mismatch closest = null;
         double closestDistSqr = Double.MAX_VALUE;
 
-        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
             if (emptyOnly && mismatch.occupied()) {
                 continue;
             }
@@ -191,7 +190,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         return closest;
     }
 
-    private static @Nullable BlockState resolveFocusedBlock(LocalPlayer player, List<MultiblockPattern.Mismatch> mismatches) {
+    private static @Nullable BlockState resolveFocusedBlock(LocalPlayer player, List<UpwardsBlockPattern.Mismatch> mismatches) {
         BlockState mainHand = blockStateOf(player.getMainHandItem());
         if (mainHand != null && anyMatches(mismatches, mainHand)) {
             return mainHand;
@@ -212,8 +211,8 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         return null;
     }
 
-    private static boolean anyMatches(List<MultiblockPattern.Mismatch> mismatches, BlockState state) {
-        for (MultiblockPattern.Mismatch mismatch : mismatches) {
+    private static boolean anyMatches(List<UpwardsBlockPattern.Mismatch> mismatches, BlockState state) {
+        for (UpwardsBlockPattern.Mismatch mismatch : mismatches) {
             if (mismatch.matchesBlock(state)) {
                 return true;
             }
@@ -221,8 +220,8 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
         return false;
     }
 
-    private static MultiblockHintGizmo.Focus resolveFocus(MultiblockPattern.Mismatch mismatch, @Nullable BlockState focusedBlock) {
-        if (focusedBlock == null || mismatch.hint() == MultiblockHint.AIR) {
+    private static MultiblockHintGizmo.Focus resolveFocus(UpwardsBlockPattern.Mismatch mismatch, @Nullable BlockState focusedBlock) {
+        if (focusedBlock == null || mismatch.expectsEmpty()) {
             return MultiblockHintGizmo.Focus.NORMAL;
         }
 
@@ -245,25 +244,25 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
     private static final class PinnedBlueprint {
 
         private final ResourceKey<Level> dimension;
-        private final MultiblockPattern pattern;
+        private final UpwardsBlockPattern pattern;
         private final BlockPos originPos;
         private final BlockPos anchorPos;
         private final Block anchorBlock;
         private final UpwardsBlockPattern.Placement placement;
         private final long pinnedAtMillis;
         private final float scanRadius;
-        private List<MultiblockPattern.Mismatch> currentMismatches;
+        private List<UpwardsBlockPattern.Mismatch> currentMismatches;
 
         private PinnedBlueprint(
                 ResourceKey<Level> dimension,
-                MultiblockPattern pattern,
+                UpwardsBlockPattern pattern,
                 BlockPos originPos,
                 BlockPos anchorPos,
                 Block anchorBlock,
                 UpwardsBlockPattern.Placement placement,
                 long pinnedAtMillis,
                 float scanRadius,
-                List<MultiblockPattern.Mismatch> currentMismatches
+                List<UpwardsBlockPattern.Mismatch> currentMismatches
         ) {
             this.dimension = dimension;
             this.pattern = pattern;
@@ -276,7 +275,7 @@ public final class MultiblockHintRenderer implements MultiblockHints.Renderer {
             this.currentMismatches = currentMismatches;
         }
 
-        private boolean isSameTarget(ResourceKey<Level> dimension, MultiblockPattern pattern, BlockPos originPos) {
+        private boolean isSameTarget(ResourceKey<Level> dimension, UpwardsBlockPattern pattern, BlockPos originPos) {
             return this.dimension.equals(dimension) && this.pattern == pattern && this.originPos.equals(originPos);
         }
     }

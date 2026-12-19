@@ -1,12 +1,10 @@
 package com.stal111.forbidden_arcanus.client.gui.label;
 
 import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintRenderer;
-import com.stal111.forbidden_arcanus.client.renderer.gizmo.MultiblockHintStyle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.Nullable;
 
@@ -25,12 +23,12 @@ public class MultiblockFlyingLabel implements WorldFlyingLabel {
     @Override
     public void getComponents(ClientLevel level, LocalPlayer player, ItemStack stack, @Nullable HitResult result, Consumer<Component> adder) {
         this.renderer.findAimedMismatch(player, result).ifPresent(mismatch -> {
-            int color = MultiblockHintStyle.of(mismatch.hint()).strokeColor() & 0x00FFFFFF;
-            Block expectedBlock = mismatch.expectedBlock();
+            int color = mismatch.style().strokeColor() & 0x00FFFFFF;
+            Component expectedLabel = mismatch.expectedLabel();
 
-            if (expectedBlock != null) {
-                adder.accept(expectedBlock.getName().withColor(color));
-            } else {
+            if (expectedLabel != null) {
+                adder.accept(expectedLabel.copy().withColor(color));
+            } else if (mismatch.expectsEmpty()) {
                 adder.accept(Component.translatable(MUST_BE_EMPTY_KEY).withColor(color));
             }
         });

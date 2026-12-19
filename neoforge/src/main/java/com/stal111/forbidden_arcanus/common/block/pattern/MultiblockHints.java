@@ -3,6 +3,7 @@ package com.stal111.forbidden_arcanus.common.block.pattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.valhelsia.valhelsia_core.api.common.block.pattern.UpwardsBlockPattern;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -13,7 +14,7 @@ public final class MultiblockHints {
 
     private static final Renderer NOOP = new Renderer() {
         @Override
-        public void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+        public void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
         }
 
         @Override
@@ -30,7 +31,7 @@ public final class MultiblockHints {
         MultiblockHints.renderer = renderer;
     }
 
-    public static void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
+    public static void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards) {
         renderer.togglePin(level, pattern, originPos, anchorPos, preferredForwards);
     }
 
@@ -40,7 +41,7 @@ public final class MultiblockHints {
 
     public interface Renderer {
 
-        void togglePin(Level level, MultiblockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards);
+        void togglePin(Level level, UpwardsBlockPattern pattern, BlockPos originPos, BlockPos anchorPos, @Nullable Direction preferredForwards);
 
         void clear();
     }
