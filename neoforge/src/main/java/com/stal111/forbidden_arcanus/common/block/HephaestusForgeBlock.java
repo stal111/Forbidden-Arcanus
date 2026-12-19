@@ -151,7 +151,7 @@ public class HephaestusForgeBlock extends Block implements SimpleWaterloggedBloc
             var mismatches = ModBlockPatterns.findMismatches(ModBlockPatterns.BASE_HEPHAESTUS_PATTERN, level, pos.below(), result.getDirection());
 
             if (!mismatches.isEmpty()) {
-                BlockHighlights.highlightMismatches(pos.below(), mismatches);
+                BlockHighlights.highlightMismatches(pos, mismatches);
             }
         }
 
