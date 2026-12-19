@@ -72,7 +72,7 @@ public class ModBlockPatterns {
             .where('B', ModBlocks.POLISHED_DARKSTONE_BRICKS.get(), DARKSTONE_BRICKS_HINT)
             .where('C', ModBlocks.CLIBANO_CORE.get(), DARKSTONE_HINT)
             .whereEmpty('A')
-            .anchor(1, 1, 2).hintEffects(ARCANE_HINT_EFFECTS).build();
+            .anchor(1, 1, 2).hintEffects(ARCANE_HINT_EFFECTS).scanOriginOffset(0, -1, 0).build();
 
     public static final BlockPattern CLIBANO_COMBUSTION = UpwardsBlockPattern.builder()
             .aisle("CVC", "HXH", "CVC")
