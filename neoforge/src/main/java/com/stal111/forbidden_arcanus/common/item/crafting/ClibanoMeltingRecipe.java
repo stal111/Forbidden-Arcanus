@@ -10,7 +10,7 @@ import com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoMeltingRe
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
-import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -23,7 +23,6 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.Optional;
 
 public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
 
@@ -31,8 +30,8 @@ public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
             Ingredient.CODEC.fieldOf("ingredient").forGetter(recipe -> recipe.ingredient),
             MoltenMaterial.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
             ClibanoCookingTimes.CODEC.optionalFieldOf("cooking_time", ClibanoMeltingRecipe.DEFAULT_COOKING_TIMES).forGetter(recipe -> recipe.cookingTimes),
-            EnhancerDefinition.CODEC.optionalFieldOf("enhancer").forGetter(recipe -> Optional.ofNullable(recipe.requiredEnhancer))
-    ).apply(instance, (ingredient, moltenMaterial, cookingTimes, enhancer) -> new ClibanoMeltingRecipe(ingredient, moltenMaterial, cookingTimes, enhancer.orElse(null))));
+            EnhancerDefinition.LIST_CODEC.optionalFieldOf("enhancers", HolderSet.empty()).forGetter(recipe -> recipe.enhancers)
+    ).apply(instance, ClibanoMeltingRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ClibanoMeltingRecipe> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
@@ -41,7 +40,7 @@ public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
     private final Ingredient ingredient;
     private final MoltenMaterial result;
     private final ClibanoCookingTimes cookingTimes;
-    private final @Nullable Holder<EnhancerDefinition> requiredEnhancer;
+    private final HolderSet<EnhancerDefinition> enhancers;
 
     private @Nullable PlacementInfo placementInfo;
 
@@ -49,11 +48,11 @@ public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
             Ingredient ingredient,
             MoltenMaterial result,
             ClibanoCookingTimes cookingTimes,
-            @Nullable Holder<EnhancerDefinition> requiredEnhancer) {
+            HolderSet<EnhancerDefinition> enhancers) {
         this.ingredient = ingredient;
         this.result = result;
         this.cookingTimes = cookingTimes;
-        this.requiredEnhancer = requiredEnhancer;
+        this.enhancers = enhancers;
     }
 
     public static final ClibanoCookingTimes DEFAULT_COOKING_TIMES = ClibanoCookingTimes.of(100);
@@ -62,12 +61,16 @@ public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
         return this.ingredient;
     }
 
+    public HolderSet<EnhancerDefinition> enhancers() {
+        return this.enhancers;
+    }
+
     @Override
-    public boolean matches(@NotNull ClibanoMeltingRecipeInput recipeInput, @NotNull Level level) {
-        if (recipeInput.enhancers().stream().noneMatch(e -> e == this.requiredEnhancer)) {
+    public boolean matches(@NotNull ClibanoMeltingRecipeInput input, @NotNull Level level) {
+        if (!this.enhancers.stream().allMatch(input.enhancers()::contains)) {
             return false;
         }
-        return this.ingredient.test(recipeInput.item());
+        return this.ingredient.test(input.item());
     }
 
     @Override

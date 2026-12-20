@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.client.gui.components.clibano.MaterialSlot;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -18,6 +19,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -96,6 +98,11 @@ public class ClibanoAlloyingCategory implements IRecipeCategory<ClibanoAlloyingR
 
                 tooltip.add(MaterialSlot.getAmountComponent(material));
             });
+        }
+
+        for (int i = 0; i < recipe.enhancers().size(); i++) {
+            Holder<EnhancerDefinition> enhancer = recipe.enhancers().get(i);
+            builder.addInputSlot(36 + (62 * i), 92).add(enhancer.value().displayItem().value());
         }
 
         builder.addOutputSlot(121, 51).add(recipe.result());
