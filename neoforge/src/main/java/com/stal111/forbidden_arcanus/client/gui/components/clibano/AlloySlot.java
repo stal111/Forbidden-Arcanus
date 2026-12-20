@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -24,6 +25,8 @@ public class AlloySlot extends AbstractClibanoSlot {
     private static final Identifier ALLOY_SLOT_SPRITE = ForbiddenArcanus.identifier("container/clibano/alloy_slot");
     private static final Identifier ALLOY_SLOT_SELECTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/alloy_slot_selected");
     private static final Identifier ALLOY_SLOT_HIGHLIGHTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/alloy_slot_highlighted");
+
+    private static final MutableComponent ALLOY_REQUIREMENTS_TEXT = Component.translatable("container.forbidden_arcanus.clibano.alloy_requirements");
 
     private final RecipeHolder<ClibanoAlloyingRecipe> recipeHolder;
     private final ItemStack result;
@@ -48,7 +51,7 @@ public class AlloySlot extends AbstractClibanoSlot {
             List<Component> components = new ArrayList<>();
 
             components.add(this.result.getItemName());
-            components.add(Component.literal("Requires:").withStyle(ChatFormatting.GRAY));
+            components.add(ALLOY_REQUIREMENTS_TEXT.withStyle(ChatFormatting.GRAY));
 
             this.recipeHolder.value().requiredMaterials().stream()
                     .map(material -> CommonComponents.space().append(MaterialSlot.getAmountComponent(material).copy().withStyle(ChatFormatting.GRAY)))

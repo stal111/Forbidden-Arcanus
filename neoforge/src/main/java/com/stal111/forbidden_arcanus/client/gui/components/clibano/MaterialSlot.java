@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 public class MaterialSlot extends AbstractClibanoSlot {
 
@@ -24,6 +25,9 @@ public class MaterialSlot extends AbstractClibanoSlot {
     private static final Identifier MATERIAL_SLOT_SELECTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/material_slot_selected");
     private static final Identifier MATERIAL_SLOT_HIGHLIGHTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/material_slot_highlighted");
     private static final Identifier MATERIAL_FULLNESS_SPRITE = ForbiddenArcanus.identifier("container/clibano/material_fullness");
+
+    private static final Function<Integer, MutableComponent> MATERIAL_CAPACITY_TEXT = amount -> Component.translatable("container.forbidden_arcanus.clibano.material_capacity", amount);
+    private static final Function<Integer, MutableComponent> MATERIAL_RESIDUE_TEXT = amount -> Component.translatable("container.forbidden_arcanus.clibano.material_residue", amount);
 
     private final MoltenMaterial material;
     private final ItemStack result;
@@ -44,7 +48,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
 
         if (this.isHovered()) {
             Component amount = getAmountComponent(this.material);
-            MutableComponent capacity = Component.literal("Capacity: " + this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT).withStyle(ChatFormatting.GRAY);
+            MutableComponent capacity = MATERIAL_CAPACITY_TEXT.apply(this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT).withStyle(ChatFormatting.GRAY);
 
             guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, List.of(amount, capacity), Optional.empty(), guiGraphics.mouseX(), guiGraphics.mouseY());
         }
@@ -58,7 +62,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
         MutableComponent component = Component.literal(ingots + " ").append(material.type().value().result().create().getItemName());
 
         if (residue > 0) {
-            component.append(", " + residue + " Residue");
+            component.append(MATERIAL_RESIDUE_TEXT.apply(residue));
         }
 
         return component;
