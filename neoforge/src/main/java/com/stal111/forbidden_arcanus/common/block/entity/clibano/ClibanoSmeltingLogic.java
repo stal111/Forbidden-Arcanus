@@ -6,6 +6,8 @@ import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResour
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.FuelItemHandler;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.SingleEssenceAccess;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -91,7 +93,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
         if (this.isLit()) {
             if (this.ectoplasmTimeRemaining == 0 && !essenceAccess.getEssenceStorage().isEmpty() && canSmelt) {
-                this.ectoplasmTimeRemaining = ECTOPLASM_DURATION;
+                this.ectoplasmTimeRemaining = (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.get().getEnhancers(), EnhancerTarget.CLIBANO));
                 nextFireType = ClibanoFireType.SOUL_FIRE;
                 essenceAccess.addEssence(EssenceType.ECTOPLASM, -1);
                 changed = true;

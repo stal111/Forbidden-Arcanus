@@ -310,7 +310,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
             "Reduces the required Aureal depending on the time of the day."
         )
         add("item", "enhancer.crimson_stone.hephaestus_forge", "Heavily decreases the amount of required ectoplasm.")
-        add("item", "enhancer.crimson_stone.clibano", "Used ectoplasm will last longer. (Soon)")
+        add("item", "enhancer.crimson_stone.clibano", "Used ectoplasm will last longer.")
         add(
             "item",
             "enhancer.soul_crimson_stone.hephaestus_forge",
