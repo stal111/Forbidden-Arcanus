@@ -3,6 +3,8 @@ package com.stal111.forbidden_arcanus.datagen.recipes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.BuiltinMoltenMaterialTypes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType
+import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.core.init.ModItems
 import com.stal111.forbidden_arcanus.core.registry.FARegistries
@@ -10,8 +12,10 @@ import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoAlloyingReci
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoMeltingRecipeBuilder
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.Advancement
+import net.minecraft.core.Holder
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderSet
 import net.minecraft.data.recipes.RecipeBuilder
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.worldgen.BootstrapContext
@@ -32,6 +36,8 @@ class ClibanoRecipeProvider(
     advancementOutput: BootstrapContext<Advancement>,
     val moltenMaterials: HolderGetter<MoltenMaterialType> = recipeOutput.lookup(FARegistries.MOLTEN_MATERIAL_TYPE)
 ) : RecipeSubProvider(recipeOutput, advancementOutput) {
+
+    private val enhancerLookup = recipeOutput.lookup(FARegistries.ENHANCER_DEFINITION)
 
     override fun buildRecipes() {
         add(melting(BuiltinMoltenMaterialTypes.ARCANE_CRYSTAL, ModItems.ARCANE_CRYSTAL))
@@ -86,6 +92,7 @@ class ClibanoRecipeProvider(
                     material(BuiltinMoltenMaterialTypes.GOLD, 2 * 9),
                     material(BuiltinMoltenMaterialTypes.ASTERITE, 4 * 9),
                 ),
+                listOf(enhancerLookup.getOrThrow(BuiltInEnhancers.ARTISAN_RELIC)),
                 ModItems.STYGIAN_STEEL_INGOT,
             )
         )
@@ -121,7 +128,14 @@ class ClibanoRecipeProvider(
 
     private fun alloying(
         requiredMaterials: List<MoltenMaterial>,
+        enhancers: List<Holder<EnhancerDefinition>>,
         result: ItemLike,
         duration: Int = 100,
-    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, result, duration)
+    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, enhancers, result, duration)
+
+    private fun alloying(
+        requiredMaterials: List<MoltenMaterial>,
+        result: ItemLike,
+        duration: Int = 100,
+    ) = alloying(requiredMaterials, listOf(), result, duration)
 }

@@ -6,6 +6,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoCookingT
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
 import com.stal111.forbidden_arcanus.common.item.crafting.display.ClibanoRecipeDisplay;
+import com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoMeltingRecipeInput;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
@@ -24,7 +25,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-public class ClibanoMeltingRecipe implements Recipe<SingleRecipeInput> {
+public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
 
     private static final MapCodec<ClibanoMeltingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC.fieldOf("ingredient").forGetter(recipe -> recipe.ingredient),
@@ -62,12 +63,15 @@ public class ClibanoMeltingRecipe implements Recipe<SingleRecipeInput> {
     }
 
     @Override
-    public boolean matches(@NotNull SingleRecipeInput recipeInput, @NotNull Level level) {
+    public boolean matches(@NotNull ClibanoMeltingRecipeInput recipeInput, @NotNull Level level) {
+        if (recipeInput.enhancers().stream().noneMatch(e -> e == this.requiredEnhancer)) {
+            return false;
+        }
         return this.ingredient.test(recipeInput.item());
     }
 
     @Override
-    public ItemStack assemble(SingleRecipeInput input) {
+    public ItemStack assemble(ClibanoMeltingRecipeInput input) {
         return ItemStack.EMPTY;
     }
 
@@ -90,12 +94,12 @@ public class ClibanoMeltingRecipe implements Recipe<SingleRecipeInput> {
     }
 
     @Override
-    public @NotNull RecipeSerializer<? extends Recipe<SingleRecipeInput>> getSerializer() {
+    public @NotNull RecipeSerializer<? extends Recipe<ClibanoMeltingRecipeInput>> getSerializer() {
         return SERIALIZER;
     }
 
     @Override
-    public @NotNull RecipeType<? extends Recipe<SingleRecipeInput>> getType() {
+    public @NotNull RecipeType<? extends Recipe<ClibanoMeltingRecipeInput>> getType() {
         return ModRecipeTypes.CLIBANO_MELTING.get();
     }
 

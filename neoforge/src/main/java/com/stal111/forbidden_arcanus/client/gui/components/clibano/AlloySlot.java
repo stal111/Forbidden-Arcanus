@@ -54,6 +54,10 @@ public class AlloySlot extends AbstractClibanoSlot {
                     .map(material -> CommonComponents.space().append(MaterialSlot.getAmountComponent(material).copy().withStyle(ChatFormatting.GRAY)))
                     .forEach(components::add);
 
+            this.recipeHolder.value().enhancers().stream()
+                    .map(enhancer -> CommonComponents.space().append(enhancer.value().displayItem().value().getDefaultInstance().getHoverName().copy().withStyle(ChatFormatting.GRAY)))
+                    .forEach(components::add);
+
             graphics.setTooltipForNextFrame(Minecraft.getInstance().font, components, Optional.empty(), graphics.mouseX(), graphics.mouseY());
         }
     }

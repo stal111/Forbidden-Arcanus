@@ -5,7 +5,9 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.Molten
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedOutput;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
+import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.ResultSlotItemHandler;
+import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoAlloyingRecipeInput;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
@@ -21,8 +23,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
 
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class ClibanoCastingLogic implements ValueIOSerializable {
 
@@ -31,15 +35,18 @@ public class ClibanoCastingLogic implements ValueIOSerializable {
     private final ResultSlotItemHandler resultInventory;
     private final SelectedSlotState selectedSlotState;
 
+    private final Supplier<EnhancerResourceHandler> enhancerSupplier;
+
     private int progress;
     private int duration;
 
-    public ClibanoCastingLogic(Runnable onChanged) {
+    public ClibanoCastingLogic(Runnable onChanged, Supplier<EnhancerResourceHandler> enhancerSupplier) {
         this.resultInventory = new ResultSlotItemHandler(_ -> onChanged.run());
         this.selectedSlotState = new SelectedSlotState(() -> {
             this.progress = 0;
             onChanged.run();
         });
+        this.enhancerSupplier = enhancerSupplier;
     }
 
     public boolean tick(ServerLevel level, MaterialStorage storage, Consumer<MoltenMaterial> onMaterialConsumed) {
@@ -69,7 +76,7 @@ public class ClibanoCastingLogic implements ValueIOSerializable {
     }
 
     private void tryCastAlloy(ServerLevel level, MaterialStorage storage, ResourceKey<Recipe<?>> recipeKey, Consumer<MoltenMaterial> onMaterialConsumed) {
-        level.recipeAccess().getRecipeFor(ModRecipeTypes.CLIBANO_ALLOYING.get(), new ClibanoAlloyingRecipeInput(storage), level, recipeKey)
+        level.recipeAccess().getRecipeFor(ModRecipeTypes.CLIBANO_ALLOYING.get(), new ClibanoAlloyingRecipeInput(storage, enhancerSupplier.get().getEnhancers()), level, recipeKey)
                 .map(RecipeHolder::value)
                 .ifPresentOrElse(
                         recipe -> this.advanceCasting(recipe.result(), recipe.duration(), () -> {
