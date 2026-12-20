@@ -1,7 +1,6 @@
 {
   "type": "forbidden_arcanus:clibano_alloying",
   "duration": 100,
-  "enhancers": "forbidden_arcanus:artisan_relic",
   "required_materials": [
     {
       "type": "forbidden_arcanus:copper",

@@ -88,7 +88,6 @@ class ClibanoRecipeProvider(
                     material(BuiltinMoltenMaterialTypes.GOLD, 2 * 9),
                     material(BuiltinMoltenMaterialTypes.ASTERITE, 4 * 9),
                 ),
-                listOf(enhancerLookup.getOrThrow(BuiltInEnhancers.ARTISAN_RELIC)),
                 ModItems.STYGIAN_STEEL_INGOT,
             )
         )
