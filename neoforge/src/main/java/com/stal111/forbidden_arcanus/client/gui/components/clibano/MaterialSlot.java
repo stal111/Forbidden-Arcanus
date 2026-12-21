@@ -26,7 +26,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
     private static final Identifier MATERIAL_SLOT_HIGHLIGHTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/material_slot_highlighted");
     private static final Identifier MATERIAL_FULLNESS_SPRITE = ForbiddenArcanus.identifier("container/clibano/material_fullness");
 
-    private static final Function<Integer, MutableComponent> MATERIAL_CAPACITY_TEXT = amount -> Component.translatable("container.forbidden_arcanus.clibano.material_capacity", amount);
+    private static final Function<Integer, MutableComponent> MATERIAL_CAPACITY_TEXT = amount -> Component.translatable("container.forbidden_arcanus.clibano.material_capacity", amount).withStyle(ChatFormatting.GRAY);
     private static final Function<Integer, MutableComponent> MATERIAL_RESIDUE_TEXT = amount -> Component.translatable("container.forbidden_arcanus.clibano.material_residue", amount);
 
     private final MoltenMaterial material;
@@ -48,7 +48,7 @@ public class MaterialSlot extends AbstractClibanoSlot {
 
         if (this.isHovered()) {
             Component amount = getAmountComponent(this.material);
-            MutableComponent capacity = MATERIAL_CAPACITY_TEXT.apply(this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT).withStyle(ChatFormatting.GRAY);
+            MutableComponent capacity = MATERIAL_CAPACITY_TEXT.apply(this.material.type().value().maxAmount() / MoltenMaterial.INGOT_AMOUNT);
 
             guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, List.of(amount, capacity), Optional.empty(), guiGraphics.mouseX(), guiGraphics.mouseY());
         }

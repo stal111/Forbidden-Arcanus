@@ -26,7 +26,7 @@ public class AlloySlot extends AbstractClibanoSlot {
     private static final Identifier ALLOY_SLOT_SELECTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/alloy_slot_selected");
     private static final Identifier ALLOY_SLOT_HIGHLIGHTED_SPRITE = ForbiddenArcanus.identifier("container/clibano/alloy_slot_highlighted");
 
-    private static final MutableComponent ALLOY_REQUIREMENTS_TEXT = Component.translatable("container.forbidden_arcanus.clibano.alloy_requirements");
+    private static final MutableComponent ALLOY_REQUIREMENTS_TEXT = Component.translatable("container.forbidden_arcanus.clibano.alloy_requirements").withStyle(ChatFormatting.GRAY);
 
     private final RecipeHolder<ClibanoAlloyingRecipe> recipeHolder;
     private final ItemStack result;
@@ -51,7 +51,7 @@ public class AlloySlot extends AbstractClibanoSlot {
             List<Component> components = new ArrayList<>();
 
             components.add(this.result.getItemName());
-            components.add(ALLOY_REQUIREMENTS_TEXT.withStyle(ChatFormatting.GRAY));
+            components.add(ALLOY_REQUIREMENTS_TEXT);
 
             this.recipeHolder.value().requiredMaterials().stream()
                     .map(material -> CommonComponents.space().append(MaterialSlot.getAmountComponent(material).copy().withStyle(ChatFormatting.GRAY)))
