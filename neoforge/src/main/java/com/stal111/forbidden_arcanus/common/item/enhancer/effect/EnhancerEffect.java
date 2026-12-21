@@ -1,7 +1,10 @@
 package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
+
+import java.util.function.Function;
 
 /**
  * @author stal111
@@ -9,8 +12,9 @@ import com.stal111.forbidden_arcanus.core.registry.FARegistries;
  */
 public interface EnhancerEffect {
 
-    Codec<ConditionalEnhancerEffect<? extends EnhancerEffect>> DIRECT_CODEC = Codec.lazyInitialized(FARegistries.ENHANCER_EFFECT_REGISTRY::byNameCodec)
-            .dispatch(effect -> effect.effect().getType(), EnhancerEffectType::codec);
+    MapCodec<EnhancerEffect> MAP_CODEC = FARegistries.ENHANCER_EFFECT_REGISTRY.byNameCodec().dispatchMap(EnhancerEffect::codec, Function.identity());
 
-    EnhancerEffectType<? extends EnhancerEffect> getType();
+    MapCodec<? extends EnhancerEffect> codec();
+
+    EnhancerTarget target();
 }

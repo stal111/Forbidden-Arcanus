@@ -3,7 +3,7 @@ package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.forbidden_arcanus.core.init.other.ModEnhancerEffects;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 
 /**
  * @author stal111
@@ -21,7 +21,12 @@ public record MultiplySoulDurationEffect(double multiplier) implements ValueModi
     }
 
     @Override
-    public EnhancerEffectType<? extends EnhancerEffect> getType() {
-        return ModEnhancerEffects.MULTIPLY_SOUL_DURATION.get();
+    public MapCodec<? extends EnhancerEffect> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public EnhancerTarget target() {
+        return EnhancerTarget.CLIBANO;
     }
 }

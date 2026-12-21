@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
-import com.stal111.forbidden_arcanus.core.init.other.ModEnhancerEffects;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 
 /**
  * @author stal111
@@ -29,7 +29,12 @@ public record MultiplyRequiredEssenceEffect(EssenceType essenceType, double mult
     }
 
     @Override
-    public EnhancerEffectType<? extends EnhancerEffect> getType() {
-        return ModEnhancerEffects.MULTIPLY_REQUIRED_ESSENCE.get();
+    public MapCodec<? extends EnhancerEffect> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public EnhancerTarget target() {
+        return EnhancerTarget.HEPHAESTUS_FORGE;
     }
 }
