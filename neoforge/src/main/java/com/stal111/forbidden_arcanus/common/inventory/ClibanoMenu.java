@@ -46,7 +46,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private static final int ENHANCER_SLOT_START = 5;
     private static final int ENHANCER_SLOT_END = 7;
     private static final int INV_SLOT_START = 7;
-    private static final int HOTBAR_SLOT_START = 35;
+    private static final int HOTBAR_SLOT_START = 34;
     private static final int INV_SLOT_END = 43;
 
     private final ContainerLevelAccess levelAccess;
@@ -102,7 +102,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         result = stack.copy();
 
-        if (index <= RESULT_SLOT) {
+        if (index < INV_SLOT_START) {
             if (!this.moveItemStackTo(stack, INV_SLOT_START, INV_SLOT_END, true)) {
                 return ItemStack.EMPTY;
             }
