@@ -31,7 +31,7 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
     public static final Codec<EnhancerDefinition> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.simpleMap(EnhancerTarget.CODEC, ComponentSerialization.CODEC, StringRepresentable.keys(EnhancerTarget.values())).fieldOf("description").forGetter(EnhancerDefinition::description),
             Item.CODEC.fieldOf("display_item").forGetter(EnhancerDefinition::displayItem),
-            EnhancerEffect.DIRECT_CODEC.listOf().fieldOf("effects").forGetter(EnhancerDefinition::effects)
+            ConditionalEnhancerEffect.CODEC.listOf().fieldOf("effects").forGetter(EnhancerDefinition::effects)
     ).apply(instance, EnhancerDefinition::new));
 
     public static final Codec<Holder<EnhancerDefinition>> CODEC = RegistryCodecs.holder(FARegistries.ENHANCER_DEFINITION, DIRECT_CODEC);
@@ -52,6 +52,6 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
     }
 
     public Stream<? extends EnhancerEffect> getEffects(EnhancerTarget target) {
-        return this.effects.stream().map(ConditionalEnhancerEffect::effect).filter(effect -> effect.getType().target() == target);
+        return this.effects.stream().map(ConditionalEnhancerEffect::effect).filter(effect -> effect.target() == target);
     }
 }
