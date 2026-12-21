@@ -155,7 +155,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             this.smeltingLogic.dropContents(this.level, pos);
             this.castingLogic.dropContents(this.level, pos);
             Containers.dropContents(this.level, pos, this.essenceInputInventory.copyToList());
-
+            Containers.dropContents(this.level, pos, this.enhancerInventory.copyToList());
             ClibanoMainPartBlock.dismantle(this.level, pos);
         }
     }
