@@ -54,6 +54,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
     private final RecipePropertySet acceptedInputs;
+    private final EnhancerResourceHandler enhancerInventory;
 
     private final ContainerData data;
     private int lastSyncedMaterialRevision;
@@ -70,6 +71,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         this.lastSyncedMaterialRevision = materialStorage.getRevision();
         this.selectedSlotState = selectedSlotState;
         this.acceptedInputs = playerInventory.player.level().recipeAccess().propertySet(FARecipePropertySets.CLIBANO_MELTING_INPUT);
+        this.enhancerInventory = enhancerInventory;
 
         checkContainerDataCount(data, ClibanoMainBlockEntity.DATA_COUNT);
         this.data = data;
@@ -206,7 +208,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     public float getEctoplasmProgress() {
-        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.ECTOPLASM_DURATION, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.getEctoplasmDuration(this.enhancerInventory), 0.0F, 1.0F);
     }
 
     public float getResultProgress() {
