@@ -36,31 +36,31 @@ class ClibanoRecipeProvider(
     private val enhancerLookup = recipeOutput.lookup(FARegistries.ENHANCER_DEFINITION)
 
     override fun buildRecipes() {
-        add(melting(BuiltinMoltenMaterialTypes.ARCANE_CRYSTAL, listOf(), ModItems.ARCANE_CRYSTAL))
-        add(melting(BuiltinMoltenMaterialTypes.RUNE, listOf(), ModTags.Items.RUNIC_STONES))
-        add(melting(BuiltinMoltenMaterialTypes.COAL, listOf(), ItemTags.COAL_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.IRON, listOf(), ItemTags.IRON_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.GOLD, listOf(), ItemTags.GOLD_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.COPPER, listOf(), ItemTags.COPPER_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.LAPIS_LAZULI, listOf(), ItemTags.LAPIS_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.DIAMOND, listOf(), ItemTags.DIAMOND_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.EMERALD, listOf(), ItemTags.EMERALD_ORES))
-        add(melting(BuiltinMoltenMaterialTypes.NETHERITE, listOf(), Blocks.ANCIENT_DEBRIS))
+        add(melting(BuiltinMoltenMaterialTypes.ARCANE_CRYSTAL, ModItems.ARCANE_CRYSTAL))
+        add(melting(BuiltinMoltenMaterialTypes.RUNE, ModTags.Items.RUNIC_STONES))
+        add(melting(BuiltinMoltenMaterialTypes.COAL, ItemTags.COAL_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.IRON, ItemTags.IRON_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.GOLD, ItemTags.GOLD_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.COPPER, ItemTags.COPPER_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.LAPIS_LAZULI, ItemTags.LAPIS_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.DIAMOND, ItemTags.DIAMOND_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.EMERALD, ItemTags.EMERALD_ORES))
+        add(melting(BuiltinMoltenMaterialTypes.NETHERITE, Blocks.ANCIENT_DEBRIS))
 
         addSuffixed(
-            melting(BuiltinMoltenMaterialTypes.IRON, listOf(), Tags.Items.RAW_MATERIALS_IRON),
+            melting(BuiltinMoltenMaterialTypes.IRON, Tags.Items.RAW_MATERIALS_IRON),
             "from_melting_raw_iron",
         )
         addSuffixed(
-            melting(BuiltinMoltenMaterialTypes.GOLD, listOf(), Tags.Items.RAW_MATERIALS_GOLD),
+            melting(BuiltinMoltenMaterialTypes.GOLD, Tags.Items.RAW_MATERIALS_GOLD),
             "from_melting_raw_gold",
         )
         addSuffixed(
-            melting(BuiltinMoltenMaterialTypes.COPPER, listOf(), Tags.Items.RAW_MATERIALS_COPPER),
+            melting(BuiltinMoltenMaterialTypes.COPPER, Tags.Items.RAW_MATERIALS_COPPER),
             "from_melting_raw_copper",
         )
 
-        add(melting(BuiltinMoltenMaterialTypes.ASTERITE, listOf(), ModItems.ASTERITE_CHUNK, cookingTime = 500))
+        add(melting(BuiltinMoltenMaterialTypes.ASTERITE, ModItems.ASTERITE_CHUNK, cookingTime = 500))
 
         add(
             alloying(
@@ -105,35 +105,35 @@ class ClibanoRecipeProvider(
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
-        enhancers: List<Holder<EnhancerDefinition>>,
         ingredient: Ingredient,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, cookingTime, enhancers)
+    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, enhancers, cookingTime)
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
-        enhancers: List<Holder<EnhancerDefinition>>,
         ingredient: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, cookingTime, enhancers)
+    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, enhancers, cookingTime)
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
-        enhancers: List<Holder<EnhancerDefinition>>,
         tag: TagKey<Item>,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = melting(result, enhancers, Ingredient.of(items.getOrThrow(tag)), cookingTime)
-
-    private fun alloying(
-        requiredMaterials: List<MoltenMaterial>,
-        enhancers: List<Holder<EnhancerDefinition>>,
-        result: ItemLike,
-        duration: Int = 100,
-    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, enhancers, result, duration)
+    ) = melting(result, Ingredient.of(items.getOrThrow(tag)), enhancers, cookingTime)
 
     private fun alloying(
         requiredMaterials: List<MoltenMaterial>,
         result: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         duration: Int = 100,
-    ) = alloying(requiredMaterials, listOf(), result, duration)
+    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, result, enhancers, duration)
+
+    private fun alloying(
+        requiredMaterials: List<MoltenMaterial>,
+        result: ItemLike,
+        duration: Int = 100,
+    ) = alloying(requiredMaterials, result, listOf(), duration)
 }

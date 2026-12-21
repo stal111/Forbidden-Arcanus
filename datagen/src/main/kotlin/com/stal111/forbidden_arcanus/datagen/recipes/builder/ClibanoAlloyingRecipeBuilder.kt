@@ -12,17 +12,17 @@ import net.minecraft.world.level.ItemLike
 
 class ClibanoAlloyingRecipeBuilder(
     private val requiredMaterials: List<MoltenMaterial>,
-    private val enhancers: List<Holder<EnhancerDefinition>>,
     private val result: ItemStackTemplate,
+    private val enhancers: List<Holder<EnhancerDefinition>> = listOf(),
     private val duration: Int = 100,
 ) : SimpleRecipeBuilder() {
 
     constructor(
         requiredMaterials: List<MoltenMaterial>,
-        enhancers: List<Holder<EnhancerDefinition>>,
         result: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         duration: Int = 100,
-    ) : this(requiredMaterials, enhancers, ItemStackTemplate(result.asItem()), duration)
+    ) : this(requiredMaterials, ItemStackTemplate(result.asItem()), enhancers, duration)
 
     override fun defaultId(): ResourceKey<Recipe<*>> = recipeKey(
         "clibano/alloying/" + result.typeHolder().unwrapKey().orElseThrow().identifier().path

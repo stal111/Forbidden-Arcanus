@@ -14,16 +14,16 @@ import net.minecraft.world.level.ItemLike
 class ClibanoMeltingRecipeBuilder(
     private val result: MoltenMaterial,
     private val ingredient: Ingredient,
+    private val enhancers: List<Holder<EnhancerDefinition>> = listOf(),
     private val cookingTime: Int = 100,
-    private val enhancers: List<Holder<EnhancerDefinition>>,
 ) : SimpleRecipeBuilder() {
 
     constructor(
         result: MoltenMaterial,
         ingredient: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-        enhancers: List<Holder<EnhancerDefinition>>,
-    ) : this(result, Ingredient.of(ingredient), cookingTime, enhancers)
+    ) : this(result, Ingredient.of(ingredient), enhancers, cookingTime)
 
     override fun defaultId(): ResourceKey<Recipe<*>> = recipeKey(
         "clibano/melting/" + this.result.type.unwrapKey().orElseThrow().identifier().path
