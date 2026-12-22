@@ -168,6 +168,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
         ClibanoSmeltingLogic.TickResult smeltingResult = blockEntity.smeltingLogic.tick(
                 level,
+                pos,
                 blockEntity.storedMaterials,
                 blockEntity,
                 fuel -> blockEntity.getBurnDuration(fuel, level),

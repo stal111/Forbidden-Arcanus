@@ -3,26 +3,26 @@ package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
-import com.stal111.forbidden_arcanus.common.item.enhancer.condition.EffectCondition;
-import net.minecraft.world.level.Level;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import java.util.List;
 import java.util.stream.Stream;
 
-public record ConditionalEffect(EnhancerEffect effect, List<EffectCondition> conditions) implements EnhancerEffect {
+public record ConditionalEffect(EnhancerEffect effect, Holder<LootItemCondition> requirements) implements EnhancerEffect {
 
     public static final MapCodec<ConditionalEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             EnhancerEffect.CODEC.fieldOf("effect").forGetter(ConditionalEffect::effect),
-            EffectCondition.DIRECT_CODEC.listOf().fieldOf("conditions").forGetter(ConditionalEffect::conditions)
+            LootItemCondition.CODEC.fieldOf("requirements").forGetter(ConditionalEffect::requirements)
     ).apply(instance, ConditionalEffect::new));
 
-    public boolean checkConditions(Level level) {
-        return this.conditions.stream().allMatch(condition -> condition.test(level));
+    public boolean checkConditions(LootContext context) {
+        return this.requirements.value().test(context);
     }
 
     @Override
-    public Stream<EnhancerEffect> resolve(Level level) {
-        return this.checkConditions(level) ? this.effect.resolve(level) : Stream.empty();
+    public Stream<EnhancerEffect> resolve(LootContext context) {
+        return this.checkConditions(context) ? this.effect.resolve(context) : Stream.empty();
     }
 
     @Override

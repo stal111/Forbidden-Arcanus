@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.LootContext;
 
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -20,7 +20,7 @@ public interface EnhancerEffect {
 
     EnhancerTarget target();
 
-    default Stream<EnhancerEffect> resolve(Level level) {
+    default Stream<EnhancerEffect> resolve(LootContext context) {
         return Stream.of(this);
     }
 }

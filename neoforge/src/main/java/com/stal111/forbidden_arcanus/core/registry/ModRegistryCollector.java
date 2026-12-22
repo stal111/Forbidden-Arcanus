@@ -59,7 +59,6 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addHelper(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModAttachmentTypes.class);
         this.addHelper(FARegistries.RITUAL_RESULT_TYPE, ModRitualResultTypes.class);
         this.addHelper(FARegistries.ENHANCER_EFFECT, ModEnhancerEffects.class);
-        this.addHelper(FARegistries.ENHANCER_EFFECT_CONDITION, ModEnhancerEffectConditions.class);
         this.addHelper(FARegistries.DARK_TRADER_VARIANT, DarkTraderVariant.class);
         this.addHelper(FARegistries.MUNDABITUR_INTERACTION, MundabiturInteractions.class);
         this.addHelper(FARegistries.PEDESTAL_EFFECT, PedestalEffects.class);

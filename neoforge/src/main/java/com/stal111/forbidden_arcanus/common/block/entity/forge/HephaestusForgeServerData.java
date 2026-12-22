@@ -10,6 +10,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResour
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.pedestal.effect.PedestalEffectTrigger;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.core.init.ModParticles;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.BlockPos;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
@@ -99,7 +101,7 @@ public class HephaestusForgeServerData {
                     blockEntity.setItemHeightTarget(PEDESTAL_ITEM_HEIGHT);
                 });
             }
-        }, () -> this.updateValidRitual(level, this.createState(sharedData), sharedData));
+        }, () -> this.updateValidRitual(level, pos, this.createState(sharedData), sharedData));
     }
 
     public HephaestusForgeState createState(HephaestusForgeSharedData sharedData) {
@@ -112,10 +114,12 @@ public class HephaestusForgeServerData {
         );
     }
 
-    private void updateValidRitual(ServerLevel level, HephaestusForgeState state, HephaestusForgeSharedData sharedData) {
+    private void updateValidRitual(ServerLevel level, BlockPos pos, HephaestusForgeState state, HephaestusForgeSharedData sharedData) {
+        LootContext context = EnhancerHelper.createContext(level, pos);
+
         Holder<Ritual> validRitual = level.registryAccess().lookupOrThrow(FARegistries.RITUAL)
                 .listElements()
-                .filter(ritual -> ritual.value().canStart(state, level))
+                .filter(ritual -> ritual.value().canStart(state, context))
                 .findFirst()
                 .orElse(null);
 
@@ -130,7 +134,8 @@ public class HephaestusForgeServerData {
         return sharedData.getValidRitual().map(ritual -> {
             this.setActiveRitual(ritual, player, sharedData);
 
-            sharedData.removeEssences(ritual.value().requirements().getEffectiveEssences(this.enhancerInventory.getEnhancers(), level));
+            LootContext context = EnhancerHelper.createContext(level, pos);
+            sharedData.removeEssences(ritual.value().requirements().getEffectiveEssences(this.enhancerInventory.getEnhancers(), context));
             sharedData.setValidRitual(null);
 
             this.forEachPedestal(level, PedestalBlockEntity::hasStack, blockEntity -> {

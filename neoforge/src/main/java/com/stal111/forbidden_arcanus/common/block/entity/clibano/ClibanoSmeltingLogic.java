@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -63,6 +64,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
     public TickResult tick(
             ServerLevel level,
+            BlockPos pos,
             MaterialStorage storage,
             SingleEssenceAccess essenceAccess,
             ToIntFunction<ItemStack> burnDurationLookup,
@@ -94,7 +96,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
         if (this.isLit()) {
             if (this.ectoplasmTimeRemaining == 0 && !essenceAccess.getEssenceStorage().isEmpty() && canSmelt) {
-                this.ectoplasmDuration = getEctoplasmDuration(this.enhancerSupplier.get(), level);
+                this.ectoplasmDuration = getEctoplasmDuration(this.enhancerSupplier.get(), EnhancerHelper.createContext(level, pos));
                 this.ectoplasmTimeRemaining = this.ectoplasmDuration;
                 nextFireType = ClibanoFireType.SOUL_FIRE;
                 essenceAccess.addEssence(EssenceType.ECTOPLASM, -1);
@@ -117,8 +119,8 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         return new TickResult(changed, appearanceChanged);
     }
 
-    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier, Level level) {
-        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, level));
+    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier, LootContext context) {
+        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, context));
     }
 
     private boolean tryConsumeFuel(ToIntFunction<ItemStack> burnDurationLookup) {

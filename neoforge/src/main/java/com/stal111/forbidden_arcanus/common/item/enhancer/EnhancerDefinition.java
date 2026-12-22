@@ -16,7 +16,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.LootContext;
 
 import java.util.List;
 import java.util.Map;
@@ -50,9 +50,9 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
         return new EnhancerDefinition(description, BuiltInRegistries.ITEM.wrapAsHolder(item), List.of(effects));
     }
 
-    public Stream<EnhancerEffect> getEffects(EnhancerTarget target, Level level) {
+    public Stream<EnhancerEffect> getEffects(EnhancerTarget target, LootContext context) {
         return this.effects.stream()
-                .flatMap(effect -> effect.resolve(level))
+                .flatMap(effect -> effect.resolve(context))
                 .filter(effect -> effect.target() == target);
     }
 }

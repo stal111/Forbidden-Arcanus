@@ -10,7 +10,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.LootContext;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -43,12 +43,12 @@ public record Ritual(List<RitualInput> inputs,
 
     public static final Codec<Holder<Ritual>> CODEC = RegistryCodecs.holder(FARegistries.RITUAL, DIRECT_CODEC);
 
-    public boolean canStart(HephaestusForgeState state, Level level) {
+    public boolean canStart(HephaestusForgeState state, LootContext context) {
         if (!this.checkIngredients(state.pedestalItems(), state.mainItem())) {
             return false;
         }
 
-        return this.requirements.checkRequirements(state.tier(), state.enhancers(), state.essenceSet(), level);
+        return this.requirements.checkRequirements(state.tier(), state.enhancers(), state.essenceSet(), context);
     }
 
     public boolean checkIngredients(Collection<ItemStack> pedestalItems, ItemStack mainItem) {

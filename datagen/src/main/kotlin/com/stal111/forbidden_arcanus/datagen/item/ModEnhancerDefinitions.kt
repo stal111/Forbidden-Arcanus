@@ -4,13 +4,17 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType
 import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
-import com.stal111.forbidden_arcanus.common.item.enhancer.condition.TimeCondition
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplyRequiredEssenceEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
+import net.minecraft.core.Holder
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.network.chat.Component
+import net.minecraft.world.clock.WorldClocks
+import net.minecraft.world.level.storage.loot.IntRangePredicate
+import net.minecraft.world.level.storage.loot.predicates.TimeCheck
 import net.valhelsia.dataforge.RegistryDataProvider
 import java.util.*
 import java.util.function.Function
@@ -18,6 +22,9 @@ import java.util.stream.Collectors
 
 object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
     override fun bootstrap(context: BootstrapContext<EnhancerDefinition>) {
+        val overworldClock = context.lookup(Registries.WORLD_CLOCK).getOrThrow(WorldClocks.OVERWORLD)
+        val isNight = TimeCheck.time(overworldClock, IntRangePredicate.range(13000, 22999)).setPeriod(24000L)
+
         context.register(
             BuiltInEnhancers.ARTISAN_RELIC,
             EnhancerDefinition.create(
@@ -33,15 +40,11 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
                 ModItems.CRESCENT_MOON.get(),
                 ConditionalEffect(
                     MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
-                    listOf(TimeCondition(23000, 23999))
-                ),
-                ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
-                    listOf(TimeCondition(0, 12999))
+                    Holder.direct(isNight.invert().build())
                 ),
                 ConditionalEffect(
                     MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.99),
-                    listOf(TimeCondition(13000, 22999))
+                    Holder.direct(isNight.build())
                 )
             )
         )
