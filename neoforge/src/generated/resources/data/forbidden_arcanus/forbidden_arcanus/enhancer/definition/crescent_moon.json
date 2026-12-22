@@ -8,47 +8,99 @@
   "effects": [
     {
       "type": "forbidden_arcanus:conditional",
-      "conditions": [
-        {
-          "type": "forbidden_arcanus:time",
-          "end": 23999,
-          "start": 23000
-        }
-      ],
       "effect": {
         "type": "forbidden_arcanus:multiply_required_essence",
         "essence_type": "aureal",
-        "multiplier": 0.9
+        "multiplier": 0.95
+      },
+      "requirements": {
+        "type": "minecraft:inverted",
+        "term": {
+          "type": "minecraft:time_check",
+          "clock": "minecraft:overworld",
+          "period": 24000,
+          "value": {
+            "max": 22999,
+            "min": 13000
+          }
+        }
       }
     },
     {
       "type": "forbidden_arcanus:conditional",
-      "conditions": [
-        {
-          "type": "forbidden_arcanus:time",
-          "end": 12999,
-          "start": 0
-        }
-      ],
       "effect": {
         "type": "forbidden_arcanus:multiply_required_essence",
         "essence_type": "aureal",
         "multiplier": 0.9
+      },
+      "requirements": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:time_check",
+            "clock": "minecraft:overworld",
+            "period": 24000,
+            "value": {
+              "max": 22999,
+              "min": 13000
+            }
+          },
+          {
+            "type": "minecraft:inverted",
+            "term": {
+              "type": "minecraft:any_of",
+              "terms": [
+                {
+                  "type": "minecraft:environment_attribute_check",
+                  "attribute": "minecraft:visual/moon_phase",
+                  "value": "waxing_crescent"
+                },
+                {
+                  "type": "minecraft:environment_attribute_check",
+                  "attribute": "minecraft:visual/moon_phase",
+                  "value": "waning_crescent"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     {
       "type": "forbidden_arcanus:conditional",
-      "conditions": [
-        {
-          "type": "forbidden_arcanus:time",
-          "end": 22999,
-          "start": 13000
-        }
-      ],
       "effect": {
         "type": "forbidden_arcanus:multiply_required_essence",
         "essence_type": "aureal",
-        "multiplier": 0.99
+        "multiplier": 0.8
+      },
+      "requirements": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:time_check",
+            "clock": "minecraft:overworld",
+            "period": 24000,
+            "value": {
+              "max": 22999,
+              "min": 13000
+            }
+          },
+          {
+            "type": "minecraft:any_of",
+            "terms": [
+              {
+                "type": "minecraft:environment_attribute_check",
+                "attribute": "minecraft:visual/moon_phase",
+                "value": "waxing_crescent"
+              },
+              {
+                "type": "minecraft:environment_attribute_check",
+                "attribute": "minecraft:visual/moon_phase",
+                "value": "waning_crescent"
+              }
+            ]
+          }
+        ]
       }
     }
   ]

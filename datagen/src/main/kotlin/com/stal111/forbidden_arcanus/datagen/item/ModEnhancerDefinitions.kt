@@ -12,8 +12,13 @@ import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.network.chat.Component
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.clock.WorldClocks
+import net.minecraft.world.level.MoonPhase
 import net.minecraft.world.level.storage.loot.IntRangePredicate
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition
+import net.minecraft.world.level.storage.loot.predicates.EnvironmentAttributeCheck
 import net.minecraft.world.level.storage.loot.predicates.TimeCheck
 import net.valhelsia.dataforge.RegistryDataProvider
 import java.util.*
@@ -24,6 +29,10 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
     override fun bootstrap(context: BootstrapContext<EnhancerDefinition>) {
         val overworldClock = context.lookup(Registries.WORLD_CLOCK).getOrThrow(WorldClocks.OVERWORLD)
         val isNight = TimeCheck.time(overworldClock, IntRangePredicate.range(13000, 22999)).setPeriod(24000L)
+        val isCrescentMoon = AnyOfCondition.anyOf(
+            EnvironmentAttributeCheck.environmentAttribute(EnvironmentAttributes.MOON_PHASE, MoonPhase.WAXING_CRESCENT),
+            EnvironmentAttributeCheck.environmentAttribute(EnvironmentAttributes.MOON_PHASE, MoonPhase.WANING_CRESCENT)
+        )
 
         context.register(
             BuiltInEnhancers.ARTISAN_RELIC,
@@ -39,12 +48,16 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
                 generateDescription("crescent_moon", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.CRESCENT_MOON.get(),
                 ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
+                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.95),
                     Holder.direct(isNight.invert().build())
                 ),
                 ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.99),
-                    Holder.direct(isNight.build())
+                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
+                    Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon.invert()).build())
+                ),
+                ConditionalEffect(
+                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.8),
+                    Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon).build())
                 )
             )
         )
