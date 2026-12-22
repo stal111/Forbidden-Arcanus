@@ -2,9 +2,12 @@ package com.stal111.forbidden_arcanus.common.block.entity.clibano;
 
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
+import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.FuelItemHandler;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.SingleEssenceAccess;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -30,6 +33,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
     private final Supplier<@Nullable Level> levelSupplier;
     private final Supplier<MaterialStorage> storageSupplier;
+    private final Supplier<EnhancerResourceHandler> enhancerSupplier;
     private final Runnable onChanged;
 
     private final FuelItemHandler fuelInventory;
@@ -42,7 +46,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
     private int ectoplasmTimeRemaining;
     private ClibanoFireType fireType = ClibanoFireType.FIRE;
 
-    public ClibanoSmeltingLogic(Supplier<@Nullable Level> levelSupplier, Supplier<MaterialStorage> storageSupplier, Runnable onChanged) {
+    public ClibanoSmeltingLogic(Supplier<@Nullable Level> levelSupplier, Supplier<MaterialStorage> storageSupplier, Supplier<EnhancerResourceHandler> enhancerSupplier, Runnable onChanged) {
         this.levelSupplier = levelSupplier;
         this.storageSupplier = storageSupplier;
         this.onChanged = onChanged;
@@ -53,6 +57,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
                 ClibanoSmeltingLogic.this.onInputChange(index, previousContents);
             }
         };
+        this.enhancerSupplier = enhancerSupplier;
     }
 
     public TickResult tick(
@@ -88,7 +93,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
         if (this.isLit()) {
             if (this.ectoplasmTimeRemaining == 0 && !essenceAccess.getEssenceStorage().isEmpty() && canSmelt) {
-                this.ectoplasmTimeRemaining = ECTOPLASM_DURATION;
+                this.ectoplasmTimeRemaining = getEctoplasmDuration(this.enhancerSupplier.get());
                 nextFireType = ClibanoFireType.SOUL_FIRE;
                 essenceAccess.addEssence(EssenceType.ECTOPLASM, -1);
                 changed = true;
@@ -108,6 +113,10 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         }
 
         return new TickResult(changed, appearanceChanged);
+    }
+
+    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier) {
+        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO));
     }
 
     private boolean tryConsumeFuel(ToIntFunction<ItemStack> burnDurationLookup) {
@@ -176,7 +185,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
     private void finishRecipe(ServerLevel level, int index, MaterialStorage storage, Consumer<MoltenMaterial> onMaterialProduced) {
         ItemStack stack = ItemUtil.getStack(this.inputInventory, index);
 
-        this.meltingSlots.get(index).findRecipe(level, stack).ifPresent(recipe -> onMaterialProduced.accept(recipe.result()));
+        this.meltingSlots.get(index).findRecipe(level, stack, this.enhancerSupplier.get()).ifPresent(recipe -> onMaterialProduced.accept(recipe.result()));
 
         ItemStack input = stack.copy();
         input.shrink(1);
@@ -195,12 +204,12 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
     }
 
     private void updateRecipe(ServerLevel level, int index, MaterialStorage storage, boolean resetProgress) {
-        this.meltingSlots.get(index).updateRecipe(level, ItemUtil.getStack(this.inputInventory, index), storage, this.fireType, resetProgress);
+        this.meltingSlots.get(index).updateRecipe(level, ItemUtil.getStack(this.inputInventory, index), storage, this.enhancerSupplier.get(), this.fireType, resetProgress);
     }
 
     private void changeFireType(ServerLevel level, ClibanoFireType fireType) {
         for (int i = 0; i < this.meltingSlots.size(); i++) {
-            this.meltingSlots.get(i).rescaleForFireType(level, ItemUtil.getStack(this.inputInventory, i), fireType);
+            this.meltingSlots.get(i).rescaleForFireType(level, ItemUtil.getStack(this.inputInventory, i), this.enhancerSupplier.get(), fireType);
         }
 
         this.fireType = fireType;

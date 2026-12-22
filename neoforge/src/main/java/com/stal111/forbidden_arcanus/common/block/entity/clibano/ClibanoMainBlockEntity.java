@@ -5,6 +5,7 @@ import com.stal111.forbidden_arcanus.common.block.clibano.ClibanoMainPartBlock;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
+import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorage;
@@ -73,10 +74,17 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     private static final Component NAME = Component.translatable("container.forbidden_arcanus.clibano");
 
-    private final ClibanoSmeltingLogic smeltingLogic = new ClibanoSmeltingLogic(this::getLevel, this::getStoredMaterials, this::setChanged);
-    private final ClibanoCastingLogic castingLogic = new ClibanoCastingLogic(this::setChanged);
+    private final ClibanoSmeltingLogic smeltingLogic = new ClibanoSmeltingLogic(this::getLevel, this::getStoredMaterials, this::getEnhancerInventory, this::setChanged);
+    private final ClibanoCastingLogic castingLogic = new ClibanoCastingLogic(this::setChanged, this::getEnhancerInventory);
 
     private final EssenceInputResourceHandler essenceInputInventory = new EssenceInputResourceHandler(EssenceType.ECTOPLASM);
+    private final EnhancerResourceHandler enhancerInventory = new EnhancerResourceHandler(2, this::setChanged) {
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            ClibanoMainBlockEntity.this.onEnhancerChange(index, previousContents);
+        }
+    };
 
     private MaterialStorage storedMaterials = MaterialStorage.createEmpty();
     private EssenceStorage essenceStorage = EssenceStorages.CLIBANO_ECTOPLASM_EMPTY;
@@ -147,7 +155,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
             this.smeltingLogic.dropContents(this.level, pos);
             this.castingLogic.dropContents(this.level, pos);
             Containers.dropContents(this.level, pos, this.essenceInputInventory.copyToList());
-
+            Containers.dropContents(this.level, pos, this.enhancerInventory.copyToList());
             ClibanoMainPartBlock.dismantle(this.level, pos);
         }
     }
@@ -208,6 +216,16 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         }
     }
 
+    private void onEnhancerChange(int index, ItemStack oldStack) {
+        ItemStack stack = ItemUtil.getStack(this.enhancerInventory, index);
+
+        if (!ItemStack.isSameItemSameComponents(stack, oldStack) && this.level instanceof ServerLevel serverLevel) {
+            smeltingLogic.updateAllRecipes(serverLevel, storedMaterials);
+        }
+
+        setChanged();
+    }
+
     public void setFrontDirection(Direction direction) {
         this.frontDirection = direction;
     }
@@ -226,6 +244,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.smeltingLogic.serialize(output.child("smelting"));
         this.castingLogic.serialize(output.child("casting"));
         this.essenceInputInventory.serialize(output.child("essence_inputs"));
+        this.enhancerInventory.serialize(output.child("enhancers"));
 
         output.store("stored_materials", MaterialStorage.CODEC, this.storedMaterials);
         output.store("ectoplasm", EssenceStorage.codec(EssenceType.ECTOPLASM).codec(), this.essenceStorage);
@@ -239,6 +258,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.smeltingLogic.deserialize(input.childOrEmpty("smelting"));
         this.castingLogic.deserialize(input.childOrEmpty("casting"));
         this.essenceInputInventory.deserialize(input.childOrEmpty("essence_inputs"));
+        this.enhancerInventory.deserialize(input.childOrEmpty("enhancers"));
 
         this.storedMaterials = input.read("stored_materials", MaterialStorage.CODEC).orElse(MaterialStorage.createEmpty());
         this.essenceStorage = input.read("ectoplasm", EssenceStorage.codec(EssenceType.ECTOPLASM).codec()).orElse(EssenceStorages.CLIBANO_ECTOPLASM_EMPTY);
@@ -264,7 +284,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
-        return new ClibanoMenu(containerId, playerInventory, this.smeltingLogic.getFuelInventory(), this.smeltingLogic.getInputInventory(), this.essenceInputInventory, this.castingLogic.getResultInventory(), this.containerData, ContainerLevelAccess.create(this.level, this.getBlockPos()), this.storedMaterials, this.castingLogic.getSelectedSlotState());
+        return new ClibanoMenu(containerId, playerInventory, this.smeltingLogic.getFuelInventory(), this.smeltingLogic.getInputInventory(), this.essenceInputInventory, this.enhancerInventory, this.castingLogic.getResultInventory(), this.containerData, ContainerLevelAccess.create(this.level, this.getBlockPos()), this.storedMaterials, this.castingLogic.getSelectedSlotState());
     }
 
     @Override
@@ -277,6 +297,10 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
         this.essenceStorage = storage;
 
         this.setChanged();
+    }
+
+    public EnhancerResourceHandler getEnhancerInventory() {
+        return this.enhancerInventory;
     }
 
     @Override

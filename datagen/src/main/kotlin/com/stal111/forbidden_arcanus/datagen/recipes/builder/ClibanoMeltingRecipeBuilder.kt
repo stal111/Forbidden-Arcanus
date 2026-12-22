@@ -5,6 +5,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.Molten
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import net.minecraft.core.Holder
+import net.minecraft.core.HolderSet
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
@@ -13,16 +14,16 @@ import net.minecraft.world.level.ItemLike
 class ClibanoMeltingRecipeBuilder(
     private val result: MoltenMaterial,
     private val ingredient: Ingredient,
+    private val enhancers: List<Holder<EnhancerDefinition>> = listOf(),
     private val cookingTime: Int = 100,
-    private val requiredEnhancer: Holder<EnhancerDefinition>? = null,
 ) : SimpleRecipeBuilder() {
 
     constructor(
         result: MoltenMaterial,
         ingredient: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-        requiredEnhancer: Holder<EnhancerDefinition>? = null,
-    ) : this(result, Ingredient.of(ingredient), cookingTime, requiredEnhancer)
+    ) : this(result, Ingredient.of(ingredient), enhancers, cookingTime)
 
     override fun defaultId(): ResourceKey<Recipe<*>> = recipeKey(
         "clibano/melting/" + this.result.type.unwrapKey().orElseThrow().identifier().path
@@ -32,6 +33,6 @@ class ClibanoMeltingRecipeBuilder(
         this.ingredient,
         this.result,
         ClibanoCookingTimes.of(this.cookingTime),
-        this.requiredEnhancer,
+        if (enhancers.isEmpty()) HolderSet.empty() else HolderSet.direct(enhancers),
     )
 }

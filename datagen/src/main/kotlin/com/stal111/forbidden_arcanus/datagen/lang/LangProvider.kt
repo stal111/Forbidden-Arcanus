@@ -35,6 +35,9 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano")), "Clibano")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.fuel")), "Add fuel to power the Clibano")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.ectoplasm")), "Add Ectoplasm to fuel Soul Fire")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.material_capacity")), "Capacity: %s")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.material_residue")), ", %s Residue")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.alloy_requirements")), "Requires:")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk")), "Wand Desk")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk.slot.pommel")), "Change the pommel material")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("wand_desk.slot.transition")), "Change the transition material")
@@ -307,7 +310,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
             "Reduces the required Aureal depending on the time of the day."
         )
         add("item", "enhancer.crimson_stone.hephaestus_forge", "Heavily decreases the amount of required ectoplasm.")
-        add("item", "enhancer.crimson_stone.clibano", "Used ectoplasm will last longer. (Soon)")
+        add("item", "enhancer.crimson_stone.clibano", "Used ectoplasm will last longer.")
         add(
             "item",
             "enhancer.soul_crimson_stone.hephaestus_forge",

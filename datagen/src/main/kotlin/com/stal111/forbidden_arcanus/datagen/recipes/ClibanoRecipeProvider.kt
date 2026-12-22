@@ -3,17 +3,17 @@ package com.stal111.forbidden_arcanus.datagen.recipes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.BuiltinMoltenMaterialTypes
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterialType
-import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
+import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.core.init.ModItems
 import com.stal111.forbidden_arcanus.core.registry.FARegistries
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoAlloyingRecipeBuilder
 import com.stal111.forbidden_arcanus.datagen.recipes.builder.ClibanoMeltingRecipeBuilder
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.Advancement
+import net.minecraft.core.Holder
 import net.minecraft.core.HolderGetter
-import net.minecraft.core.HolderLookup
 import net.minecraft.data.recipes.RecipeBuilder
-import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.ItemTags
@@ -32,6 +32,8 @@ class ClibanoRecipeProvider(
     advancementOutput: BootstrapContext<Advancement>,
     val moltenMaterials: HolderGetter<MoltenMaterialType> = recipeOutput.lookup(FARegistries.MOLTEN_MATERIAL_TYPE)
 ) : RecipeSubProvider(recipeOutput, advancementOutput) {
+
+    private val enhancerLookup = recipeOutput.lookup(FARegistries.ENHANCER_DEFINITION)
 
     override fun buildRecipes() {
         add(melting(BuiltinMoltenMaterialTypes.ARCANE_CRYSTAL, ModItems.ARCANE_CRYSTAL))
@@ -104,24 +106,34 @@ class ClibanoRecipeProvider(
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
         ingredient: Ingredient,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, cookingTime)
+    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, enhancers, cookingTime)
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
         ingredient: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, cookingTime)
+    ) = ClibanoMeltingRecipeBuilder(material(result), ingredient, enhancers, cookingTime)
 
     private fun melting(
         result: ResourceKey<MoltenMaterialType>,
         tag: TagKey<Item>,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
         cookingTime: Int = 100,
-    ) = melting(result, Ingredient.of(items.getOrThrow(tag)), cookingTime)
+    ) = melting(result, Ingredient.of(items.getOrThrow(tag)), enhancers, cookingTime)
+
+    private fun alloying(
+        requiredMaterials: List<MoltenMaterial>,
+        result: ItemLike,
+        enhancers: List<Holder<EnhancerDefinition>> = listOf(),
+        duration: Int = 100,
+    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, result, enhancers, duration)
 
     private fun alloying(
         requiredMaterials: List<MoltenMaterial>,
         result: ItemLike,
         duration: Int = 100,
-    ) = ClibanoAlloyingRecipeBuilder(requiredMaterials, result, duration)
+    ) = alloying(requiredMaterials, result, listOf(), duration)
 }

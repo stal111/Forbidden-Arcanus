@@ -6,6 +6,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBloc
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoSmeltingLogic;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
+import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputResourceHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.FuelItemHandler;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.ResultSlotItemHandler;
@@ -14,6 +15,7 @@ import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorage;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorages;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.network.clientbound.SyncClibanoMaterialsPayload;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.other.ModMenuTypes;
@@ -41,24 +43,27 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private static final int INPUT_SLOT_END = 3;
     private static final int ECTOPLASM_SLOT = 3;
     private static final int RESULT_SLOT = 4;
-    private static final int INV_SLOT_START = 5;
-    private static final int HOTBAR_SLOT_START = 32;
-    private static final int INV_SLOT_END = 41;
+    private static final int ENHANCER_SLOT_START = 5;
+    private static final int ENHANCER_SLOT_END = 7;
+    private static final int INV_SLOT_START = 7;
+    private static final int HOTBAR_SLOT_START = 34;
+    private static final int INV_SLOT_END = 43;
 
     private final ContainerLevelAccess levelAccess;
     private final @Nullable ServerPlayer serverPlayer;
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
     private final RecipePropertySet acceptedInputs;
+    private final EnhancerResourceHandler enhancerInventory;
 
     private final ContainerData data;
     private int lastSyncedMaterialRevision;
 
     public ClibanoMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buffer) {
-        this(containerId, playerInventory, new FuelItemHandler(), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
+        this(containerId, playerInventory, new FuelItemHandler(), new ItemStacksResourceHandler(2), new EssenceInputResourceHandler(EssenceType.ECTOPLASM), new EnhancerResourceHandler(2), new ResultSlotItemHandler(), new SimpleContainerData(ClibanoMainBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, MaterialStorage.STREAM_CODEC.decode(buffer), SelectedSlotState.STREAM_CODEC.decode(buffer));
     }
 
-    public ClibanoMenu(int containerId, Inventory playerInventory, FuelItemHandler fuelHandler, ItemStacksResourceHandler inputInventory, ItemStacksResourceHandler essenceInputInventory, ResultSlotItemHandler resultInventory, ContainerData data, ContainerLevelAccess levelAccess, MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
+    public ClibanoMenu(int containerId, Inventory playerInventory, FuelItemHandler fuelHandler, ItemStacksResourceHandler inputInventory, ItemStacksResourceHandler essenceInputInventory, EnhancerResourceHandler enhancerInventory, ResultSlotItemHandler resultInventory, ContainerData data, ContainerLevelAccess levelAccess, MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
         super(ModMenuTypes.CLIBANO.get(), containerId);
         this.levelAccess = levelAccess;
         this.serverPlayer = playerInventory.player instanceof ServerPlayer player ? player : null;
@@ -66,6 +71,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         this.lastSyncedMaterialRevision = materialStorage.getRevision();
         this.selectedSlotState = selectedSlotState;
         this.acceptedInputs = playerInventory.player.level().recipeAccess().propertySet(FARecipePropertySets.CLIBANO_MELTING_INPUT);
+        this.enhancerInventory = enhancerInventory;
 
         checkContainerDataCount(data, ClibanoMainBlockEntity.DATA_COUNT);
         this.data = data;
@@ -77,6 +83,9 @@ public class ClibanoMenu extends AbstractContainerMenu {
         this.addSlot(new ResourceHandlerSlot(inputInventory, inputInventory::set, 1, 89, 21, Slot.Section.INPUT));
         this.addSlot(new ResourceHandlerSlot(essenceInputInventory, essenceInputInventory::set, 0, 46, 62, Slot.Section.INPUT).setBackground(ECTOPLASM_SLOT_BACKGROUND));
         this.addSlot(new ResourceHandlerSlot(resultInventory, resultInventory::set, 0, 118, 81, Slot.Section.RESULT));
+
+        this.addSlot(new ResourceHandlerSlot(enhancerInventory, enhancerInventory::set, 0, 8, 62, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(enhancerInventory, enhancerInventory::set, 1, 152, 62, Slot.Section.INPUT));
 
         this.addStandardInventorySlots(playerInventory, 8, 139);
     }
@@ -93,7 +102,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         result = stack.copy();
 
-        if (index <= RESULT_SLOT) {
+        if (index < INV_SLOT_START) {
             if (!this.moveItemStackTo(stack, INV_SLOT_START, INV_SLOT_END, true)) {
                 return ItemStack.EMPTY;
             }
@@ -103,6 +112,10 @@ public class ClibanoMenu extends AbstractContainerMenu {
             }
         } else if (this.canSmelt(stack)) {
             if (!this.moveItemStackTo(stack, INPUT_SLOT_START, INPUT_SLOT_END, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (EnhancerHelper.getEnhancer(stack).isPresent()) {
+            if (!this.moveItemStackTo(stack, ENHANCER_SLOT_START, ENHANCER_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (this.isFuel(stack)) {
@@ -195,7 +208,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     public float getEctoplasmProgress() {
-        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.ECTOPLASM_DURATION, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.getEctoplasmDuration(this.enhancerInventory), 0.0F, 1.0F);
     }
 
     public float getResultProgress() {
