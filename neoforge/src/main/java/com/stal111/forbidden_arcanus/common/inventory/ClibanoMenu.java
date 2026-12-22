@@ -3,7 +3,6 @@ package com.stal111.forbidden_arcanus.common.inventory;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
-import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoSmeltingLogic;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MaterialStorage;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.block.entity.transfer.EnhancerResourceHandler;
@@ -54,7 +53,6 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
     private final RecipePropertySet acceptedInputs;
-    private final EnhancerResourceHandler enhancerInventory;
 
     private final ContainerData data;
     private int lastSyncedMaterialRevision;
@@ -71,7 +69,6 @@ public class ClibanoMenu extends AbstractContainerMenu {
         this.lastSyncedMaterialRevision = materialStorage.getRevision();
         this.selectedSlotState = selectedSlotState;
         this.acceptedInputs = playerInventory.player.level().recipeAccess().propertySet(FARecipePropertySets.CLIBANO_MELTING_INPUT);
-        this.enhancerInventory = enhancerInventory;
 
         checkContainerDataCount(data, ClibanoMainBlockEntity.DATA_COUNT);
         this.data = data;
@@ -208,7 +205,13 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     public float getEctoplasmProgress() {
-        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.getEctoplasmDuration(this.enhancerInventory, this.serverPlayer.level()), 0.0F, 1.0F);
+        int ectoplasmDuration = this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_DURATION);
+
+        if (ectoplasmDuration <= 0) {
+            return 0.0F;
+        }
+
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ectoplasmDuration, 0.0F, 1.0F);
     }
 
     public float getResultProgress() {

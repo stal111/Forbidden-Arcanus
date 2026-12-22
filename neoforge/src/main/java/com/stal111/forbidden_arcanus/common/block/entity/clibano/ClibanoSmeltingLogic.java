@@ -44,6 +44,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
     private int litTimeRemaining;
     private int litTotalTime;
     private int ectoplasmTimeRemaining;
+    private int ectoplasmDuration;
     private ClibanoFireType fireType = ClibanoFireType.FIRE;
 
     public ClibanoSmeltingLogic(Supplier<@Nullable Level> levelSupplier, Supplier<MaterialStorage> storageSupplier, Supplier<EnhancerResourceHandler> enhancerSupplier, Runnable onChanged) {
@@ -93,7 +94,8 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
         if (this.isLit()) {
             if (this.ectoplasmTimeRemaining == 0 && !essenceAccess.getEssenceStorage().isEmpty() && canSmelt) {
-                this.ectoplasmTimeRemaining = getEctoplasmDuration(this.enhancerSupplier.get(), this.levelSupplier.get());
+                this.ectoplasmDuration = getEctoplasmDuration(this.enhancerSupplier.get(), level);
+                this.ectoplasmTimeRemaining = this.ectoplasmDuration;
                 nextFireType = ClibanoFireType.SOUL_FIRE;
                 essenceAccess.addEssence(EssenceType.ECTOPLASM, -1);
                 changed = true;
@@ -264,6 +266,14 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         this.ectoplasmTimeRemaining = ectoplasmTimeRemaining;
     }
 
+    public int getEctoplasmDuration() {
+        return this.ectoplasmDuration;
+    }
+
+    public void setEctoplasmDuration(int ectoplasmDuration) {
+        this.ectoplasmDuration = ectoplasmDuration;
+    }
+
     public ClibanoFireType getFireType() {
         return this.fireType;
     }
@@ -281,6 +291,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         output.putInt("lit_time_remaining", this.litTimeRemaining);
         output.putInt("lit_total_time", this.litTotalTime);
         output.putInt("ectoplasm_time_remaining", this.ectoplasmTimeRemaining);
+        output.putInt("ectoplasm_duration", this.ectoplasmDuration);
         output.store("fire_type", ClibanoFireType.CODEC, this.fireType);
     }
 
@@ -293,6 +304,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         this.litTimeRemaining = input.getIntOr("lit_time_remaining", 0);
         this.litTotalTime = input.getIntOr("lit_total_time", 0);
         this.ectoplasmTimeRemaining = input.getIntOr("ectoplasm_time_remaining", 0);
+        this.ectoplasmDuration = input.getIntOr("ectoplasm_duration", ECTOPLASM_DURATION);
         this.fireType = input.read("fire_type", ClibanoFireType.CODEC).orElse(ClibanoFireType.FIRE);
     }
 

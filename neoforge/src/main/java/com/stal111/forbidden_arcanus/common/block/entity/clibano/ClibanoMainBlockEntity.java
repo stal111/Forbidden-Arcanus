@@ -66,11 +66,12 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
     public static final int DATA_COOKING_TOTAL_TIME_2 = 5;
     public static final int DATA_ECTOPLASM_AMOUNT = 6;
     public static final int DATA_ECTOPLASM_TIME_REMAINING = 7;
-    public static final int DATA_RESULT_PROGRESS = 8;
-    public static final int DATA_RESULT_DURATION = 9;
-    public static final int DATA_FIRE_TYPE = 10;
+    public static final int DATA_ECTOPLASM_DURATION = 8;
+    public static final int DATA_RESULT_PROGRESS = 9;
+    public static final int DATA_RESULT_DURATION = 10;
+    public static final int DATA_FIRE_TYPE = 11;
 
-    public static final int DATA_COUNT = 11;
+    public static final int DATA_COUNT = 12;
 
     private static final Component NAME = Component.translatable("container.forbidden_arcanus.clibano");
 
@@ -103,6 +104,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
                 case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).getTotalTime();
                 case DATA_ECTOPLASM_AMOUNT -> blockEntity.getEssenceAmount(EssenceType.ECTOPLASM);
                 case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.smeltingLogic.getEctoplasmTimeRemaining();
+                case DATA_ECTOPLASM_DURATION -> blockEntity.smeltingLogic.getEctoplasmDuration();
                 case DATA_RESULT_PROGRESS -> blockEntity.castingLogic.getProgress();
                 case DATA_RESULT_DURATION -> blockEntity.castingLogic.getDuration();
                 case DATA_FIRE_TYPE -> blockEntity.smeltingLogic.getFireType().ordinal();
@@ -123,6 +125,7 @@ public class ClibanoMainBlockEntity extends BlockEntity implements MenuProvider,
                 case DATA_COOKING_TOTAL_TIME_2 -> blockEntity.smeltingLogic.getMeltingSlot(1).setTotalTime(value);
                 case DATA_ECTOPLASM_AMOUNT -> blockEntity.setEssenceAmount(EssenceType.ECTOPLASM, value);
                 case DATA_ECTOPLASM_TIME_REMAINING -> blockEntity.smeltingLogic.setEctoplasmTimeRemaining(value);
+                case DATA_ECTOPLASM_DURATION -> blockEntity.smeltingLogic.setEctoplasmDuration(value);
                 case DATA_RESULT_PROGRESS -> blockEntity.castingLogic.setProgress(value);
                 case DATA_RESULT_DURATION -> blockEntity.castingLogic.setDuration(value);
                 case DATA_FIRE_TYPE -> blockEntity.smeltingLogic.setFireType(ClibanoFireType.values()[value]);
