@@ -7,6 +7,8 @@ import com.stal111.forbidden_arcanus.client.gui.components.inventory.LockableSlo
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.inventory.HephaestusForgeMenu;
 import com.stal111.forbidden_arcanus.common.inventory.LockableSlot;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
@@ -16,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -33,6 +36,7 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
     public static final Identifier TEXTURES = ForbiddenArcanus.identifier("textures/gui/container/hephaestus_forge.png");
 
     public static final Tooltip ENHANCER_SLOT_TOOLTIP = Tooltip.create(Component.translatable("container.forbidden_arcanus.hephaestus_forge.slot.enhancer"));
+    public static final Tooltip DUPLICATE_ENHANCER_TOOLTIP = Tooltip.create(Component.translatable("container.forbidden_arcanus.slot.duplicate_enhancer").withStyle(ChatFormatting.RED));
 
     public HephaestusForgeScreen(HephaestusForgeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -56,13 +60,23 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
 
         for (Slot slot : this.menu.slots) {
             if (slot instanceof LockableSlot lockableSlot) {
-                widgets.add(new LockableSlotWidget(lockableSlot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, ENHANCER_SLOT_TOOLTIP)));
+                widgets.add(new LockableSlotWidget(lockableSlot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, this::createEnhancerSlotTooltip)));
             } else {
                 widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
             }
         }
 
         this.setSlotWidgets(widgets);
+    }
+
+    private Tooltip createEnhancerSlotTooltip(Slot slot) {
+        ItemStack carried = this.menu.getCarried();
+
+        if (EnhancerHelper.getEnhancer(carried).isPresent() && !slot.mayPlace(carried)) {
+            return DUPLICATE_ENHANCER_TOOLTIP;
+        }
+
+        return ENHANCER_SLOT_TOOLTIP;
     }
 
     @Override

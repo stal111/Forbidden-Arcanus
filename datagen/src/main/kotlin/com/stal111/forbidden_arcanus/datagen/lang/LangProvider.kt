@@ -32,6 +32,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
 
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("hephaestus_forge")), "Hephaestus Forge")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("hephaestus_forge.slot.enhancer")), "Add an Enhancer to improve rituals")
+        add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("slot.duplicate_enhancer")), "This Enhancer is already in use")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano")), "Clibano")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.fuel")), "Add fuel to power the Clibano")
         add(Util.makeDescriptionId("container", ForbiddenArcanus.identifier("clibano.slot.ectoplasm")), "Add Ectoplasm to fuel Soul Fire")

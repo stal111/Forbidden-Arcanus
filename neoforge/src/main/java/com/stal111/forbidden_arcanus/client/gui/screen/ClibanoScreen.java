@@ -5,6 +5,8 @@ import com.stal111.forbidden_arcanus.client.gui.components.EssenceBar;
 import com.stal111.forbidden_arcanus.client.gui.components.EssenceBarType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.inventory.ClibanoMenu;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
@@ -17,6 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -33,6 +36,8 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     private static final Identifier SMELT_PROGRESS_SPRITE = ForbiddenArcanus.identifier("container/clibano/smelt_progress");
     private static final Identifier SMELT_PROGRESS_OVERLAY_SPRITE = ForbiddenArcanus.identifier("container/clibano/smelt_progress_overlay");
     private static final Identifier RESULT_PROGRESS_SPRITE = ForbiddenArcanus.identifier("container/clibano/result_progress");
+
+    private static final Tooltip DUPLICATE_ENHANCER_TOOLTIP = Tooltip.create(Component.translatable("container.forbidden_arcanus.slot.duplicate_enhancer").withStyle(ChatFormatting.RED));
 
     private static final Map<Identifier, Tooltip> TOOLTIP_FOR_SLOT = Util.make(new HashMap<>(), map -> {
         map.put(ClibanoMenu.FUEL_SLOT_BACKGROUND, Tooltip.create(Component.translatable("container.forbidden_arcanus.clibano.slot.fuel")));
@@ -126,6 +131,14 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
     }
 
     private @Nullable Tooltip createEmptySlotTooltip(Slot slot) {
+        if (this.menu.isEnhancerSlot(slot)) {
+            ItemStack carried = this.menu.getCarried();
+
+            if (EnhancerHelper.getEnhancer(carried).isPresent() && !slot.mayPlace(carried)) {
+                return DUPLICATE_ENHANCER_TOOLTIP;
+            }
+        }
+
         return TOOLTIP_FOR_SLOT.getOrDefault(slot.getNoItemIcon(), null);
     }
 

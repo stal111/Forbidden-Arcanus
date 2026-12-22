@@ -186,6 +186,10 @@ public class ClibanoMenu extends AbstractContainerMenu {
         PacketDistributor.sendToPlayer(this.serverPlayer, new SyncClibanoMaterialsPayload(this.containerId, this.materialStorage));
     }
 
+    public boolean isEnhancerSlot(Slot slot) {
+        return slot.index >= ENHANCER_SLOT_START && slot.index < ENHANCER_SLOT_END;
+    }
+
     public MaterialStorage getStoredMaterials() {
         return this.materialStorage;
     }

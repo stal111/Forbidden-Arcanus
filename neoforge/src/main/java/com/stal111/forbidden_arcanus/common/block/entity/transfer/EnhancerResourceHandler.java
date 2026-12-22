@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.common.block.entity.transfer;
 
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
@@ -31,7 +32,15 @@ public class EnhancerResourceHandler extends ItemStacksResourceHandler {
 
     @Override
     public boolean isValid(int index, ItemResource resource) {
-        return EnhancerHelper.getEnhancer(resource.toStack()).isPresent();
+        Optional<Holder<EnhancerDefinition>> enhancer = EnhancerHelper.getEnhancerHolder(resource.toStack());
+
+        if (enhancer.isEmpty()) {
+            return false;
+        }
+
+        Holder<EnhancerDefinition> holder = enhancer.get();
+
+        return !this.enhancers.contains(holder) || EnhancerHelper.getEnhancerHolder(this.stacks.get(index)).filter(holder::equals).isPresent();
     }
 
     @Override
@@ -53,6 +62,7 @@ public class EnhancerResourceHandler extends ItemStacksResourceHandler {
         var enhancers = this.stacks.stream()
                 .map(EnhancerHelper::getEnhancerHolder)
                 .flatMap(Optional::stream)
+                .distinct()
                 .toList();
 
         this.enhancers = HolderSet.direct(enhancers);
