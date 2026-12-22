@@ -208,7 +208,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     }
 
     public float getEctoplasmProgress() {
-        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.getEctoplasmDuration(this.enhancerInventory), 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_TIME_REMAINING) / ClibanoSmeltingLogic.getEctoplasmDuration(this.enhancerInventory, this.serverPlayer.level()), 0.0F, 1.0F);
     }
 
     public float getResultProgress() {

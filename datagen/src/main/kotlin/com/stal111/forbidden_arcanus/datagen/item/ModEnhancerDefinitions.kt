@@ -4,10 +4,8 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType
 import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
-import com.stal111.forbidden_arcanus.common.item.enhancer.condition.EffectCondition
 import com.stal111.forbidden_arcanus.common.item.enhancer.condition.TimeCondition
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEnhancerEffect
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.EnhancerEffect
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplyRequiredEssenceEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
@@ -25,7 +23,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("artisan_relic", EnhancerTarget.HEPHAESTUS_FORGE, EnhancerTarget.CLIBANO),
                 ModItems.ARTISAN_RELIC.get(),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.75))
+                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.75)
             )
         )
         context.register(
@@ -33,17 +31,17 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("crescent_moon", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.CRESCENT_MOON.get(),
-                effect(
+                ConditionalEffect(
                     MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
-                    TimeCondition(23000, 23999)
+                    listOf(TimeCondition(23000, 23999))
                 ),
-                effect(
+                ConditionalEffect(
                     MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
-                    TimeCondition(0, 12999)
+                    listOf(TimeCondition(0, 12999))
                 ),
-                effect(
+                ConditionalEffect(
                     MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.99),
-                    TimeCondition(13000, 22999)
+                    listOf(TimeCondition(13000, 22999))
                 )
             )
         )
@@ -52,8 +50,8 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE, EnhancerTarget.CLIBANO),
                 ModItems.CRIMSON_STONE.get(),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.5)),
-                effect(MultiplySoulDurationEffect(1.3))
+                MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.5),
+                MultiplySoulDurationEffect(1.3)
             )
         )
         context.register(
@@ -61,10 +59,10 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("soul_crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.SOUL_CRIMSON_STONE.get(),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.0)),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.0)),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.BLOOD, 0.0)),
-                effect(MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.0))
+                MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.0),
+                MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.0),
+                MultiplyRequiredEssenceEffect(EssenceType.BLOOD, 0.0),
+                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.0)
             )
         )
         context.register(
@@ -97,13 +95,5 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
         return Arrays.stream(targets).collect(
             Collectors.toMap(Function.identity()) { Component.translatable("item.forbidden_arcanus.enhancer." + key + "." + it.serializedName) }
         )
-    }
-
-    private fun <T : EnhancerEffect> effect(effect: T): ConditionalEnhancerEffect<T> {
-        return ConditionalEnhancerEffect.of<T>(effect)
-    }
-
-    private fun <T : EnhancerEffect> effect(effect: T, condition: EffectCondition): ConditionalEnhancerEffect<T> {
-        return ConditionalEnhancerEffect.of<T>(effect, listOf(condition))
     }
 }

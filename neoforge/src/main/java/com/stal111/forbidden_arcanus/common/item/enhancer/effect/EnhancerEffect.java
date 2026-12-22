@@ -1,10 +1,13 @@
 package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
+import net.minecraft.world.level.Level;
 
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 /**
  * @author stal111
@@ -12,9 +15,12 @@ import java.util.function.Function;
  */
 public interface EnhancerEffect {
 
-    MapCodec<EnhancerEffect> MAP_CODEC = FARegistries.ENHANCER_EFFECT_REGISTRY.byNameCodec().dispatchMap(EnhancerEffect::codec, Function.identity());
-
+    Codec<EnhancerEffect> CODEC = FARegistries.ENHANCER_EFFECT_REGISTRY.byNameCodec().dispatch(EnhancerEffect::codec, Function.identity());
     MapCodec<? extends EnhancerEffect> codec();
 
     EnhancerTarget target();
+
+    default Stream<EnhancerEffect> resolve(Level level) {
+        return Stream.of(this);
+    }
 }

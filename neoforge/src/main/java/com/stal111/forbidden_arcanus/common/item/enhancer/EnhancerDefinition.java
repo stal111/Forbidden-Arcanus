@@ -3,7 +3,6 @@ package com.stal111.forbidden_arcanus.common.item.enhancer;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEnhancerEffect;
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.EnhancerEffect;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
@@ -17,6 +16,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Map;
@@ -26,12 +26,12 @@ import java.util.stream.Stream;
  * @author stal111
  * @since 2023-02-19
  */
-public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Holder<Item> displayItem, List<ConditionalEnhancerEffect<? extends EnhancerEffect>> effects) {
+public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Holder<Item> displayItem, List<EnhancerEffect> effects) {
 
     public static final Codec<EnhancerDefinition> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.simpleMap(EnhancerTarget.CODEC, ComponentSerialization.CODEC, StringRepresentable.keys(EnhancerTarget.values())).fieldOf("description").forGetter(EnhancerDefinition::description),
             Item.CODEC.fieldOf("display_item").forGetter(EnhancerDefinition::displayItem),
-            ConditionalEnhancerEffect.CODEC.listOf().fieldOf("effects").forGetter(EnhancerDefinition::effects)
+            EnhancerEffect.CODEC.listOf().fieldOf("effects").forGetter(EnhancerDefinition::effects)
     ).apply(instance, EnhancerDefinition::new));
 
     public static final Codec<Holder<EnhancerDefinition>> CODEC = RegistryCodecs.holder(FARegistries.ENHANCER_DEFINITION, DIRECT_CODEC);
@@ -46,12 +46,13 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<EnhancerDefinition>> STREAM_CODEC = ByteBufCodecs.holderRegistry(FARegistries.ENHANCER_DEFINITION);
 
-    @SafeVarargs
-    public static EnhancerDefinition create(Map<EnhancerTarget, Component> description, Item item, ConditionalEnhancerEffect<EnhancerEffect>... effects) {
+    public static EnhancerDefinition create(Map<EnhancerTarget, Component> description, Item item, EnhancerEffect... effects) {
         return new EnhancerDefinition(description, BuiltInRegistries.ITEM.wrapAsHolder(item), List.of(effects));
     }
 
-    public Stream<? extends EnhancerEffect> getEffects(EnhancerTarget target) {
-        return this.effects.stream().map(ConditionalEnhancerEffect::effect).filter(effect -> effect.target() == target);
+    public Stream<EnhancerEffect> getEffects(EnhancerTarget target, Level level) {
+        return this.effects.stream()
+                .flatMap(effect -> effect.resolve(level))
+                .filter(effect -> effect.target() == target);
     }
 }

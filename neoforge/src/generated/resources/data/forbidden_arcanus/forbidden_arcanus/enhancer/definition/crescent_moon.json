@@ -7,7 +7,7 @@
   "display_item": "forbidden_arcanus:crescent_moon",
   "effects": [
     {
-      "type": "forbidden_arcanus:multiply_required_essence",
+      "type": "forbidden_arcanus:conditional",
       "conditions": [
         {
           "type": "forbidden_arcanus:time",
@@ -15,11 +15,14 @@
           "start": 23000
         }
       ],
-      "essence_type": "aureal",
-      "multiplier": 0.9
+      "effect": {
+        "type": "forbidden_arcanus:multiply_required_essence",
+        "essence_type": "aureal",
+        "multiplier": 0.9
+      }
     },
     {
-      "type": "forbidden_arcanus:multiply_required_essence",
+      "type": "forbidden_arcanus:conditional",
       "conditions": [
         {
           "type": "forbidden_arcanus:time",
@@ -27,11 +30,14 @@
           "start": 0
         }
       ],
-      "essence_type": "aureal",
-      "multiplier": 0.9
+      "effect": {
+        "type": "forbidden_arcanus:multiply_required_essence",
+        "essence_type": "aureal",
+        "multiplier": 0.9
+      }
     },
     {
-      "type": "forbidden_arcanus:multiply_required_essence",
+      "type": "forbidden_arcanus:conditional",
       "conditions": [
         {
           "type": "forbidden_arcanus:time",
@@ -39,8 +45,11 @@
           "start": 13000
         }
       ],
-      "essence_type": "aureal",
-      "multiplier": 0.99
+      "effect": {
+        "type": "forbidden_arcanus:multiply_required_essence",
+        "essence_type": "aureal",
+        "multiplier": 0.99
+      }
     }
   ]
 }

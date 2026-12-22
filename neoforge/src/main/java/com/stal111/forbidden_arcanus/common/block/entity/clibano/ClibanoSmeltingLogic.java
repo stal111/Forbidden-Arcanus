@@ -93,7 +93,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
         if (this.isLit()) {
             if (this.ectoplasmTimeRemaining == 0 && !essenceAccess.getEssenceStorage().isEmpty() && canSmelt) {
-                this.ectoplasmTimeRemaining = getEctoplasmDuration(this.enhancerSupplier.get());
+                this.ectoplasmTimeRemaining = getEctoplasmDuration(this.enhancerSupplier.get(), this.levelSupplier.get());
                 nextFireType = ClibanoFireType.SOUL_FIRE;
                 essenceAccess.addEssence(EssenceType.ECTOPLASM, -1);
                 changed = true;
@@ -115,8 +115,8 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         return new TickResult(changed, appearanceChanged);
     }
 
-    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier) {
-        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO));
+    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier, Level level) {
+        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, level));
     }
 
     private boolean tryConsumeFuel(ToIntFunction<ItemStack> burnDurationLookup) {

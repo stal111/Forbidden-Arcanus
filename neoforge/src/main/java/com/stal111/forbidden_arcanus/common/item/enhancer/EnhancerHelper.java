@@ -6,6 +6,7 @@ import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,25 +25,25 @@ public class EnhancerHelper {
         return Optional.ofNullable(stack.get(ModDataComponents.ENHANCER));
     }
 
-    public static List<EssenceModifier> getEssenceModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target) {
+    public static List<EssenceModifier> getEssenceModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, Level level) {
         return enhancers.stream()
-                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target))
+                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target, level))
                 .filter(effect -> effect instanceof EssenceModifier)
                 .map(effect -> (EssenceModifier) effect)
                 .toList();
     }
 
-    public static List<MultiplySoulDurationEffect> getSoulDurationModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target) {
+    public static List<MultiplySoulDurationEffect> getSoulDurationModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, Level level) {
         return enhancers.stream()
-                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target))
+                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target, level))
                 .filter(effect -> effect instanceof MultiplySoulDurationEffect)
                 .map(effect -> (MultiplySoulDurationEffect) effect)
                 .toList();
     }
 
-    public static double getSoulDurationModifier(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target) {
+    public static double getSoulDurationModifier(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, Level level) {
         double current = 1.0f;
-        for (MultiplySoulDurationEffect effect : getSoulDurationModifiers(enhancers, target)) {
+        for (MultiplySoulDurationEffect effect : getSoulDurationModifiers(enhancers, target, level)) {
             current *= effect.multiplier();
         }
         return current;

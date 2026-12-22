@@ -115,7 +115,7 @@ public class HephaestusForgeServerData {
     private void updateValidRitual(ServerLevel level, HephaestusForgeState state, HephaestusForgeSharedData sharedData) {
         Holder<Ritual> validRitual = level.registryAccess().lookupOrThrow(FARegistries.RITUAL)
                 .listElements()
-                .filter(ritual -> ritual.value().canStart(state))
+                .filter(ritual -> ritual.value().canStart(state, level))
                 .findFirst()
                 .orElse(null);
 
@@ -130,7 +130,7 @@ public class HephaestusForgeServerData {
         return sharedData.getValidRitual().map(ritual -> {
             this.setActiveRitual(ritual, player, sharedData);
 
-            sharedData.removeEssences(ritual.value().requirements().getEffectiveEssences(this.enhancerInventory.getEnhancers()));
+            sharedData.removeEssences(ritual.value().requirements().getEffectiveEssences(this.enhancerInventory.getEnhancers(), level));
             sharedData.setValidRitual(null);
 
             this.forEachPedestal(level, PedestalBlockEntity::hasStack, blockEntity -> {

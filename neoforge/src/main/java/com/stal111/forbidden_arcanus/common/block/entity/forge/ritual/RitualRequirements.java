@@ -11,6 +11,7 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -32,7 +33,7 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
         return new RitualRequirements.Builder(essences);
     }
 
-    public boolean checkRequirements(HephaestusForgeTier tier, HolderSet<EnhancerDefinition> enhancers, EssenceSet essences) {
+    public boolean checkRequirements(HephaestusForgeTier tier, HolderSet<EnhancerDefinition> enhancers, EssenceSet essences, Level level) {
         if (!this.tier.test(tier)) {
             return false;
         }
@@ -41,11 +42,11 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
             return false;
         }
 
-        return essences.hasMoreThan(this.getEffectiveEssences(enhancers));
+        return essences.hasMoreThan(this.getEffectiveEssences(enhancers, level));
     }
 
-    public EssenceSet getEffectiveEssences(HolderSet<EnhancerDefinition> enhancers) {
-        List<EssenceModifier> modifiers = EnhancerHelper.getEssenceModifiers(enhancers, EnhancerTarget.HEPHAESTUS_FORGE);
+    public EssenceSet getEffectiveEssences(HolderSet<EnhancerDefinition> enhancers, Level level) {
+        List<EssenceModifier> modifiers = EnhancerHelper.getEssenceModifiers(enhancers, EnhancerTarget.HEPHAESTUS_FORGE, level);
 
         return this.essences.applyModifiers(modifiers);
     }
