@@ -10,9 +10,10 @@
   "display_item": "forbidden_arcanus:crimson_stone",
   "effects": [
     {
-      "type": "forbidden_arcanus:multiply_required_essence",
+      "type": "forbidden_arcanus:modify_required_essence",
       "essence_type": "ectoplasm",
-      "multiplier": 0.5
+      "operation": "multiply",
+      "value": 0.5
     },
     {
       "type": "forbidden_arcanus:multiply_soul_duration",

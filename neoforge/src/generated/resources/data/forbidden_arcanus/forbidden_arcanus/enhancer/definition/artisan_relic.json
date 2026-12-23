@@ -10,9 +10,10 @@
   "display_item": "forbidden_arcanus:artisan_relic",
   "effects": [
     {
-      "type": "forbidden_arcanus:multiply_required_essence",
+      "type": "forbidden_arcanus:modify_required_essence",
       "essence_type": "experience",
-      "multiplier": 0.75
+      "operation": "multiply",
+      "value": 0.75
     }
   ]
 }

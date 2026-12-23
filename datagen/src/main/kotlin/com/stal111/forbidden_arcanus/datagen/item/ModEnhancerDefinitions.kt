@@ -5,7 +5,7 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEffect
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplyRequiredEssenceEffect
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyRequiredEssenceEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ReplaceEnhancerEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
@@ -40,7 +40,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("artisan_relic", EnhancerTarget.HEPHAESTUS_FORGE, EnhancerTarget.CLIBANO),
                 ModItems.ARTISAN_RELIC.get(),
-                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.75)
+                ModifyRequiredEssenceEffect.multiply(EssenceType.EXPERIENCE, 0.75F)
             )
         )
         context.register(
@@ -49,15 +49,15 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
                 generateDescription("crescent_moon", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.CRESCENT_MOON.get(),
                 ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.95),
+                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.95F),
                     Holder.direct(isNight.invert().build())
                 ),
                 ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.9),
+                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.9F),
                     Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon.invert()).build())
                 ),
                 ConditionalEffect(
-                    MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.8),
+                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.8F),
                     Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon).build())
                 )
             )
@@ -67,7 +67,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE, EnhancerTarget.CLIBANO),
                 ModItems.CRIMSON_STONE.get(),
-                MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.5),
+                ModifyRequiredEssenceEffect.multiply(EssenceType.ECTOPLASM, 0.5F),
                 MultiplySoulDurationEffect(1.3)
             )
         )
@@ -76,10 +76,10 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("soul_crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.SOUL_CRIMSON_STONE.get(),
-                MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.0),
-                MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.0),
-                MultiplyRequiredEssenceEffect(EssenceType.BLOOD, 0.0),
-                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.0),
+                ModifyRequiredEssenceEffect.set(EssenceType.AUREAL, 0),
+                ModifyRequiredEssenceEffect.set(EssenceType.ECTOPLASM, 0),
+                ModifyRequiredEssenceEffect.set(EssenceType.BLOOD, 0),
+                ModifyRequiredEssenceEffect.set(EssenceType.EXPERIENCE, 0),
                 ReplaceEnhancerEffect.replaceWith(ModItems.CRIMSON_STONE.get())
             )
         )

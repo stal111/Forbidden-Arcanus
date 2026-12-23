@@ -9,9 +9,10 @@
     {
       "type": "forbidden_arcanus:conditional",
       "effect": {
-        "type": "forbidden_arcanus:multiply_required_essence",
+        "type": "forbidden_arcanus:modify_required_essence",
         "essence_type": "aureal",
-        "multiplier": 0.95
+        "operation": "multiply",
+        "value": 0.95
       },
       "requirements": {
         "type": "minecraft:inverted",
@@ -29,9 +30,10 @@
     {
       "type": "forbidden_arcanus:conditional",
       "effect": {
-        "type": "forbidden_arcanus:multiply_required_essence",
+        "type": "forbidden_arcanus:modify_required_essence",
         "essence_type": "aureal",
-        "multiplier": 0.9
+        "operation": "multiply",
+        "value": 0.9
       },
       "requirements": {
         "type": "minecraft:all_of",
@@ -69,9 +71,10 @@
     {
       "type": "forbidden_arcanus:conditional",
       "effect": {
-        "type": "forbidden_arcanus:multiply_required_essence",
+        "type": "forbidden_arcanus:modify_required_essence",
         "essence_type": "aureal",
-        "multiplier": 0.8
+        "operation": "multiply",
+        "value": 0.8
       },
       "requirements": {
         "type": "minecraft:all_of",
