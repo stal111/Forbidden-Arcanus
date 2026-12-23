@@ -20,4 +20,5 @@ public class ModEnhancerEffects {
     public static final Supplier<MapCodec<MultiplyRequiredEssenceEffect>> MULTIPLY_REQUIRED_ESSENCE = HELPER.register("multiply_required_essence", () -> MultiplyRequiredEssenceEffect.CODEC);
     public static final Supplier<MapCodec<ModifyRequiredEssenceEffect>> MODIFY_REQUIRED_ESSENCE = HELPER.register("modify_required_essence", () -> ModifyRequiredEssenceEffect.CODEC);
     public static final Supplier<MapCodec<MultiplySoulDurationEffect>> MULTIPLY_SOUL_DURATION = HELPER.register("multiply_soul_duration", () -> MultiplySoulDurationEffect.CODEC);
+    public static final Supplier<MapCodec<ReplaceEnhancerEffect>> REPLACE_ENHANCER = HELPER.register("replace_enhancer", () -> ReplaceEnhancerEffect.CODEC);
 }

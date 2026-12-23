@@ -25,6 +25,12 @@
       "type": "forbidden_arcanus:multiply_required_essence",
       "essence_type": "experience",
       "multiplier": 0.0
+    },
+    {
+      "type": "forbidden_arcanus:replace_enhancer",
+      "replacement": {
+        "id": "forbidden_arcanus:crimson_stone"
+      }
     }
   ]
 }

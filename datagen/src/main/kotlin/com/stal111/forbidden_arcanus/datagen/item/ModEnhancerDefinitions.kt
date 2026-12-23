@@ -7,6 +7,7 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplyRequiredEssenceEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ReplaceEnhancerEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
@@ -78,7 +79,8 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
                 MultiplyRequiredEssenceEffect(EssenceType.AUREAL, 0.0),
                 MultiplyRequiredEssenceEffect(EssenceType.ECTOPLASM, 0.0),
                 MultiplyRequiredEssenceEffect(EssenceType.BLOOD, 0.0),
-                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.0)
+                MultiplyRequiredEssenceEffect(EssenceType.EXPERIENCE, 0.0),
+                ReplaceEnhancerEffect.replaceWith(ModItems.CRIMSON_STONE.get())
             )
         )
         context.register(
