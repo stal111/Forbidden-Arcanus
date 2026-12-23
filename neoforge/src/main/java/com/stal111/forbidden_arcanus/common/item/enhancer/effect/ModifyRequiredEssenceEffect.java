@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
+import com.stal111.forbidden_arcanus.common.essence.EssenceTypePredicate;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.util.IntModifier;
 import net.minecraft.core.Holder;
@@ -11,50 +12,48 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
-import java.util.Optional;
-
 /**
  * @author stal111
  * @since 2023-02-19
  */
-public record ModifyRequiredEssenceEffect(Optional<EssenceType> essenceType, IntModifier modifier) implements EnhancerEffect, EssenceModifier {
+public record ModifyRequiredEssenceEffect(EssenceTypePredicate essenceType, IntModifier modifier) implements EnhancerEffect, EssenceModifier {
 
     public static final MapCodec<ModifyRequiredEssenceEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            EssenceType.CODEC.optionalFieldOf("essence_type").forGetter(ModifyRequiredEssenceEffect::essenceType),
+            EssenceTypePredicate.CODEC.fieldOf("essence_type").forGetter(ModifyRequiredEssenceEffect::essenceType),
             IntModifier.MAP_CODEC.forGetter(ModifyRequiredEssenceEffect::modifier)
     ).apply(instance, ModifyRequiredEssenceEffect::new));
 
     public static ModifyRequiredEssenceEffect add(EssenceType type, int value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.add(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.add(value));
     }
 
     public static ModifyRequiredEssenceEffect add(EssenceType type, Holder<ContextIntProvider> value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.add(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.add(value));
     }
 
     public static ModifyRequiredEssenceEffect multiply(EssenceType type, float value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.multiply(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.multiply(value));
     }
 
     public static ModifyRequiredEssenceEffect multiply(EssenceType type, Holder<ContextFloatProvider> value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.multiply(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.multiply(value));
     }
 
     public static ModifyRequiredEssenceEffect set(EssenceType type, int value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.set(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.set(value));
     }
 
     public static ModifyRequiredEssenceEffect set(EssenceType type, Holder<ContextIntProvider> value) {
-        return new ModifyRequiredEssenceEffect(Optional.of(type), IntModifier.set(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.of(type), IntModifier.set(value));
     }
 
     public static ModifyRequiredEssenceEffect setAll(int value) {
-        return new ModifyRequiredEssenceEffect(Optional.empty(), IntModifier.set(value));
+        return new ModifyRequiredEssenceEffect(EssenceTypePredicate.ALL, IntModifier.set(value));
     }
 
     @Override
     public boolean matches(EssenceType essenceType) {
-        return this.essenceType.isEmpty() || this.essenceType.get() == essenceType;
+        return this.essenceType.test(essenceType);
     }
 
     @Override

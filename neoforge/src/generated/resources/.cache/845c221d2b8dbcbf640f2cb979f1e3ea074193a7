@@ -1,4 +1,4 @@
-// 26.4	2026-12-23T11:51:09.5872308	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
+// 26.4	2026-12-23T12:01:37.9180937	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
 28bd17f83c60ab5d3778227aad0a12946c26d9aa data/forbidden_arcanus/dispense_behavior/arcane_bone_meal.json
 c63ecf67629c64522b5eddb26898047f4e7c3c0d data/forbidden_arcanus/dispense_behavior/soul.json
 fd18da93d87a7f47354baedd82518d0440345dd9 data/forbidden_arcanus/enchantment/anchored.json
@@ -9,7 +9,7 @@ b82dee3ad399d034987777439885efc577ab891b data/forbidden_arcanus/forbidden_arcanu
 dadc4b16c2a3c1bcfefa64a2b6ea9eae0edee5a3 data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/divine_pact.json
 2f37ab78db014bd07baf287a0ad1344e06920aa9 data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/elementarium.json
 99a1750f7580bed47e77b4abfb20b770f23b116d data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/maledictus_pact.json
-2045acb37470a5c6bcaf990f46ec84391af5e0da data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/soul_crimson_stone.json
+ae13502995d1f539a33ca732c9b2bebe0ed6cbdd data/forbidden_arcanus/forbidden_arcanus/enhancer/definition/soul_crimson_stone.json
 507305fb7a174324cc785e3e070abf4f8847dd5b data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/boss_catcher.json
 ba6b6844ccae86570bd582256a59151ea8adcda9 data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/draco_arcanus_boots.json
 81e033a5198dbf985627736a074281b6dd09ff9d data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/draco_arcanus_chestplate.json

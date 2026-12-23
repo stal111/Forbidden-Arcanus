@@ -8,6 +8,7 @@
   "effects": [
     {
       "type": "forbidden_arcanus:modify_required_essence",
+      "essence_type": "all",
       "operation": "set",
       "value": 0
     },
