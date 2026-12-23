@@ -8,25 +8,6 @@
   "effects": [
     {
       "type": "forbidden_arcanus:modify_required_essence",
-      "essence_type": "aureal",
-      "operation": "set",
-      "value": 0
-    },
-    {
-      "type": "forbidden_arcanus:modify_required_essence",
-      "essence_type": "ectoplasm",
-      "operation": "set",
-      "value": 0
-    },
-    {
-      "type": "forbidden_arcanus:modify_required_essence",
-      "essence_type": "blood",
-      "operation": "set",
-      "value": 0
-    },
-    {
-      "type": "forbidden_arcanus:modify_required_essence",
-      "essence_type": "experience",
       "operation": "set",
       "value": 0
     },

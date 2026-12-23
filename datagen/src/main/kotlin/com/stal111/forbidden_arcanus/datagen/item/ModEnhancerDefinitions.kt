@@ -4,23 +4,21 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType
 import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ConditionalEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyRequiredEssenceEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ReplaceEnhancerEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
 import net.minecraft.core.Holder
-import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.network.chat.Component
+import net.minecraft.util.Mth
 import net.minecraft.world.attribute.EnvironmentAttributes
-import net.minecraft.world.clock.WorldClocks
 import net.minecraft.world.level.MoonPhase
-import net.minecraft.world.level.storage.loot.IntRangePredicate
-import net.minecraft.world.level.storage.loot.predicates.AllOfCondition
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition
 import net.minecraft.world.level.storage.loot.predicates.EnvironmentAttributeCheck
-import net.minecraft.world.level.storage.loot.predicates.TimeCheck
+import net.minecraft.world.level.storage.loot.providers.number.floats.ConditionalValue
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders
 import net.valhelsia.dataforge.RegistryDataProvider
 import java.util.*
 import java.util.function.Function
@@ -28,11 +26,26 @@ import java.util.stream.Collectors
 
 object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
     override fun bootstrap(context: BootstrapContext<EnhancerDefinition>) {
-        val overworldClock = context.lookup(Registries.WORLD_CLOCK).getOrThrow(WorldClocks.OVERWORLD)
-        val isNight = TimeCheck.time(overworldClock, IntRangePredicate.range(13000, 22999)).setPeriod(24000L)
+        val moonHeight = ContextFloatProviders.cos(
+            ContextFloatProviders.mul(
+                ContextFloatProviders.forEnvironmentAttribute(EnvironmentAttributes.MOON_ANGLE),
+                ContextFloatProviders.exactly(Mth.DEG_TO_RAD)
+            )
+        )
         val isCrescentMoon = AnyOfCondition.anyOf(
             EnvironmentAttributeCheck.environmentAttribute(EnvironmentAttributes.MOON_PHASE, MoonPhase.WAXING_CRESCENT),
             EnvironmentAttributeCheck.environmentAttribute(EnvironmentAttributes.MOON_PHASE, MoonPhase.WANING_CRESCENT)
+        )
+        val normalMoonCurve = ContextFloatProviders.sub(
+            ContextFloatProviders.exactly(0.9F),
+            ContextFloatProviders.mul(ContextFloatProviders.exactly(0.05F), moonHeight)
+        )
+        val crescentMoonCurve = ContextFloatProviders.sub(
+            ContextFloatProviders.exactly(0.875F),
+            ContextFloatProviders.mul(ContextFloatProviders.exactly(0.075F), moonHeight)
+        )
+        val crescentMoonMultiplier = Holder.direct<ContextFloatProvider>(
+            ConditionalValue(Holder.direct(isCrescentMoon.build()), crescentMoonCurve, normalMoonCurve)
         )
 
         context.register(
@@ -48,18 +61,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("crescent_moon", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.CRESCENT_MOON.get(),
-                ConditionalEffect(
-                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.95F),
-                    Holder.direct(isNight.invert().build())
-                ),
-                ConditionalEffect(
-                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.9F),
-                    Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon.invert()).build())
-                ),
-                ConditionalEffect(
-                    ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, 0.8F),
-                    Holder.direct(AllOfCondition.allOf(isNight, isCrescentMoon).build())
-                )
+                ModifyRequiredEssenceEffect.multiply(EssenceType.AUREAL, crescentMoonMultiplier)
             )
         )
         context.register(
@@ -76,10 +78,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
             EnhancerDefinition.create(
                 generateDescription("soul_crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE),
                 ModItems.SOUL_CRIMSON_STONE.get(),
-                ModifyRequiredEssenceEffect.set(EssenceType.AUREAL, 0),
-                ModifyRequiredEssenceEffect.set(EssenceType.ECTOPLASM, 0),
-                ModifyRequiredEssenceEffect.set(EssenceType.BLOOD, 0),
-                ModifyRequiredEssenceEffect.set(EssenceType.EXPERIENCE, 0),
+                ModifyRequiredEssenceEffect.setAll(0),
                 ReplaceEnhancerEffect.replaceWith(ModItems.CRIMSON_STONE.get())
             )
         )

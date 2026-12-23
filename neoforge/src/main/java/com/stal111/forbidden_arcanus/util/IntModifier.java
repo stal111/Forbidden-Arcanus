@@ -2,24 +2,53 @@ package com.stal111.forbidden_arcanus.util;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.util.ExtraCodecs;
+import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public sealed interface IntModifier {
 
     MapCodec<IntModifier> MAP_CODEC = Type.CODEC.dispatchMap("operation", IntModifier::type, Type::codec);
 
-    int apply(int base);
+    int apply(int base, LootContext context);
 
     Type type();
 
-    record Add(int value) implements IntModifier {
+    static Add add(int value) {
+        return new Add(ContextIntProviders.exactly(value));
+    }
 
-        public static final MapCodec<Add> CODEC = Codec.INT.fieldOf("value").xmap(Add::new, Add::value);
+    static Add add(Holder<ContextIntProvider> value) {
+        return new Add(value);
+    }
+
+    static Multiply multiply(float value) {
+        return new Multiply(ContextFloatProviders.exactly(value));
+    }
+
+    static Multiply multiply(Holder<ContextFloatProvider> value) {
+        return new Multiply(value);
+    }
+
+    static Set set(int value) {
+        return new Set(ContextIntProviders.exactly(value));
+    }
+
+    static Set set(Holder<ContextIntProvider> value) {
+        return new Set(value);
+    }
+
+    record Add(Holder<ContextIntProvider> value) implements IntModifier {
+
+        public static final MapCodec<Add> CODEC = ContextIntProviders.CODEC.fieldOf("value").xmap(Add::new, Add::value);
 
         @Override
-        public int apply(int base) {
-            return base + this.value;
+        public int apply(int base, LootContext context) {
+            return base + this.value.value().getInt(context);
         }
 
         @Override
@@ -28,13 +57,13 @@ public sealed interface IntModifier {
         }
     }
 
-    record Multiply(float value) implements IntModifier {
+    record Multiply(Holder<ContextFloatProvider> value) implements IntModifier {
 
-        public static final MapCodec<Multiply> CODEC = ExtraCodecs.POSITIVE_FLOAT.fieldOf("value").xmap(Multiply::new, Multiply::value);
+        public static final MapCodec<Multiply> CODEC = ContextFloatProviders.CODEC.fieldOf("value").xmap(Multiply::new, Multiply::value);
 
         @Override
-        public int apply(int base) {
-            return Math.round(base * this.value);
+        public int apply(int base, LootContext context) {
+            return Math.round(base * Math.max(0.0F, this.value.value().getFloat(context)));
         }
 
         @Override
@@ -43,13 +72,13 @@ public sealed interface IntModifier {
         }
     }
 
-    record Set(int value) implements IntModifier {
+    record Set(Holder<ContextIntProvider> value) implements IntModifier {
 
-        public static final MapCodec<Set> CODEC = ExtraCodecs.NON_NEGATIVE_INT.fieldOf("value").xmap(Set::new, Set::value);
+        public static final MapCodec<Set> CODEC = ContextIntProviders.CODEC.fieldOf("value").xmap(Set::new, Set::value);
 
         @Override
-        public int apply(int base) {
-            return this.value;
+        public int apply(int base, LootContext context) {
+            return Math.max(0, this.value.value().getInt(context));
         }
 
         @Override

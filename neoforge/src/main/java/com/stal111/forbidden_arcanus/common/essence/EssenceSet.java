@@ -3,7 +3,9 @@ package com.stal111.forbidden_arcanus.common.essence;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.level.storage.loot.LootContext;
 
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +74,7 @@ public record EssenceSet(int aureal, int ectoplasm, int blood, int experience) {
         return true;
     }
 
-    public EssenceSet applyModifiers(List<EssenceModifier> modifiers) {
+    public EssenceSet applyModifiers(List<EssenceModifier> modifiers, LootContext context) {
         if (modifiers.isEmpty()) {
             return this;
         }
@@ -84,8 +86,16 @@ public record EssenceSet(int aureal, int ectoplasm, int blood, int experience) {
         values.put(EssenceType.BLOOD, this.blood);
         values.put(EssenceType.EXPERIENCE, this.experience);
 
-        for (EssenceModifier modifier : modifiers) {
-            values.computeIfPresent(modifier.getEssenceType(), (k, v) -> modifier.getModifiedValue(v));
+        List<EssenceModifier> sorted = modifiers.stream()
+                .sorted(Comparator.comparingInt(EssenceModifier::getPriority))
+                .toList();
+
+        for (EssenceModifier modifier : sorted) {
+            for (EssenceType type : EssenceType.values()) {
+                if (modifier.matches(type)) {
+                    values.computeIfPresent(type, (k, v) -> Math.max(0, modifier.modify(v, context)));
+                }
+            }
         }
 
         return EssenceSet.of(

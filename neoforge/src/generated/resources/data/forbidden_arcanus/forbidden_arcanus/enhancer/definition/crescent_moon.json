@@ -7,103 +7,72 @@
   "display_item": "forbidden_arcanus:crescent_moon",
   "effects": [
     {
-      "type": "forbidden_arcanus:conditional",
-      "effect": {
-        "type": "forbidden_arcanus:modify_required_essence",
-        "essence_type": "aureal",
-        "operation": "multiply",
-        "value": 0.95
-      },
-      "requirements": {
-        "type": "minecraft:inverted",
-        "term": {
-          "type": "minecraft:time_check",
-          "clock": "minecraft:overworld",
-          "period": 24000,
-          "value": {
-            "max": 22999,
-            "min": 13000
-          }
-        }
-      }
-    },
-    {
-      "type": "forbidden_arcanus:conditional",
-      "effect": {
-        "type": "forbidden_arcanus:modify_required_essence",
-        "essence_type": "aureal",
-        "operation": "multiply",
-        "value": 0.9
-      },
-      "requirements": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:time_check",
-            "clock": "minecraft:overworld",
-            "period": 24000,
-            "value": {
-              "max": 22999,
-              "min": 13000
+      "type": "forbidden_arcanus:modify_required_essence",
+      "essence_type": "aureal",
+      "operation": "multiply",
+      "value": {
+        "type": "minecraft:conditional",
+        "condition": {
+          "type": "minecraft:any_of",
+          "terms": [
+            {
+              "type": "minecraft:environment_attribute_check",
+              "attribute": "minecraft:visual/moon_phase",
+              "value": "waxing_crescent"
+            },
+            {
+              "type": "minecraft:environment_attribute_check",
+              "attribute": "minecraft:visual/moon_phase",
+              "value": "waning_crescent"
             }
-          },
-          {
-            "type": "minecraft:inverted",
-            "term": {
-              "type": "minecraft:any_of",
-              "terms": [
-                {
-                  "type": "minecraft:environment_attribute_check",
-                  "attribute": "minecraft:visual/moon_phase",
-                  "value": "waxing_crescent"
-                },
-                {
-                  "type": "minecraft:environment_attribute_check",
-                  "attribute": "minecraft:visual/moon_phase",
-                  "value": "waning_crescent"
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:sub",
+          "left": 0.9,
+          "right": {
+            "type": "minecraft:mul",
+            "inputs": [
+              0.05,
+              {
+                "type": "minecraft:cos",
+                "input": {
+                  "type": "minecraft:mul",
+                  "inputs": [
+                    {
+                      "type": "minecraft:environment_attribute",
+                      "attribute": "minecraft:visual/moon_angle"
+                    },
+                    0.017453292
+                  ]
                 }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "forbidden_arcanus:conditional",
-      "effect": {
-        "type": "forbidden_arcanus:modify_required_essence",
-        "essence_type": "aureal",
-        "operation": "multiply",
-        "value": 0.8
-      },
-      "requirements": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:time_check",
-            "clock": "minecraft:overworld",
-            "period": 24000,
-            "value": {
-              "max": 22999,
-              "min": 13000
-            }
-          },
-          {
-            "type": "minecraft:any_of",
-            "terms": [
-              {
-                "type": "minecraft:environment_attribute_check",
-                "attribute": "minecraft:visual/moon_phase",
-                "value": "waxing_crescent"
-              },
-              {
-                "type": "minecraft:environment_attribute_check",
-                "attribute": "minecraft:visual/moon_phase",
-                "value": "waning_crescent"
               }
             ]
           }
-        ]
+        },
+        "on_true": {
+          "type": "minecraft:sub",
+          "left": 0.875,
+          "right": {
+            "type": "minecraft:mul",
+            "inputs": [
+              0.075,
+              {
+                "type": "minecraft:cos",
+                "input": {
+                  "type": "minecraft:mul",
+                  "inputs": [
+                    {
+                      "type": "minecraft:environment_attribute",
+                      "attribute": "minecraft:visual/moon_angle"
+                    },
+                    0.017453292
+                  ]
+                }
+              }
+            ]
+          }
+        }
       }
     }
   ]
