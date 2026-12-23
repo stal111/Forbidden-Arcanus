@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.common.essence.source;
 
 import com.mojang.serialization.Codec;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
+import com.stal111.forbidden_arcanus.common.essence.EssenceTypePredicate;
 import com.stal111.forbidden_arcanus.common.essence.EssenceValue;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
@@ -22,10 +23,14 @@ public interface EssenceSource {
     }
 
     static Optional<Match> findValidSource(ItemStack stack) {
+        return findValidSource(stack, EssenceTypePredicate.ALL);
+    }
+
+    static Optional<Match> findValidSource(ItemStack stack, EssenceTypePredicate predicate) {
         for (EssenceSource source : FARegistries.ESSENCE_SOURCE_REGISTRY) {
             EssenceValue value = source.getEssence(stack);
 
-            if (value != null && value.amount() > 0) {
+            if (value != null && value.amount() > 0 && predicate.test(value.type())) {
                 return Optional.of(new Match(source, value.type()));
             }
         }
@@ -34,13 +39,7 @@ public interface EssenceSource {
     }
 
     static Optional<EssenceSource> findValidSource(ItemStack stack, EssenceType type) {
-        for (EssenceSource source : FARegistries.ESSENCE_SOURCE_REGISTRY) {
-            if (source.isValidSource(stack, type)) {
-                return Optional.of(source);
-            }
-        }
-
-        return Optional.empty();
+        return findValidSource(stack, EssenceTypePredicate.of(type)).map(Match::source);
     }
 
     @Nullable

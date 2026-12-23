@@ -1,9 +1,8 @@
 package com.stal111.forbidden_arcanus.common.block;
 
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
-import com.stal111.forbidden_arcanus.common.block.entity.EssenceUtremJarBlockEntity;
+import com.stal111.forbidden_arcanus.common.block.entity.EssenceStorageBlockEntity;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
-import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -70,26 +69,22 @@ public class UtremJarBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult result) {
-        for (EssenceType type : EssenceType.values()) {
-            Optional<EssenceSource> source = EssenceSource.findValidSource(stack, type);
+        Optional<EssenceSource.Match> match = EssenceSource.findValidSource(stack);
 
-            if (source.isPresent()) {
-                int amount = source.get().getMaxAmount(stack, type);
-
+        if (match.isPresent()) {
+            if (!level.isClientSide()) {
                 BlockState essenceJar = ModBlocks.ESSENCE_UTREM_JAR.get().defaultBlockState()
                         .setValue(WATERLOGGED, state.getValue(WATERLOGGED))
-                        .setValue(ModBlockStateProperties.ESSENCE_TYPE, type);
+                        .setValue(ModBlockStateProperties.ESSENCE_TYPE, match.get().type());
 
                 level.setBlockAndUpdate(pos, essenceJar);
 
-                if (level.getBlockEntity(pos) instanceof EssenceUtremJarBlockEntity blockEntity) {
-                    int transferredAmount = blockEntity.addEssence(amount);
-
-                    player.setItemInHand(hand, source.get().finishExtraction(stack, transferredAmount));
+                if (level.getBlockEntity(pos) instanceof EssenceStorageBlockEntity blockEntity) {
+                    blockEntity.tryFillWithEssence(match.get().source(), stack, player, hand);
                 }
-
-                return InteractionResult.SUCCESS;
             }
+
+            return InteractionResult.SUCCESS;
         }
 
         return super.useItemOn(stack, state, level, pos, player, hand, result);
