@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import java.util.Comparator;
 import java.util.stream.Stream;
 
-public sealed interface IntModifier {
+public sealed interface IntModifier extends Validatable {
 
     MapCodec<IntModifier> MAP_CODEC = Type.CODEC.dispatchMap("operation", IntModifier::type, Type::codec);
 
@@ -68,6 +70,11 @@ public sealed interface IntModifier {
         public Type type() {
             return Type.ADD;
         }
+
+        @Override
+        public void validate(ValidationContext context) {
+            Validatable.validateHolder(context, "value", this.value);
+        }
     }
 
     record Multiply(Holder<ContextFloatProvider> value) implements IntModifier {
@@ -83,6 +90,11 @@ public sealed interface IntModifier {
         public Type type() {
             return Type.MULTIPLY;
         }
+
+        @Override
+        public void validate(ValidationContext context) {
+            Validatable.validateHolder(context, "value", this.value);
+        }
     }
 
     record Set(Holder<ContextIntProvider> value) implements IntModifier {
@@ -97,6 +109,11 @@ public sealed interface IntModifier {
         @Override
         public Type type() {
             return Type.SET;
+        }
+
+        @Override
+        public void validate(ValidationContext context) {
+            Validatable.validateHolder(context, "value", this.value);
         }
     }
 

@@ -9,6 +9,7 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.util.IntModifier;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
@@ -74,5 +75,10 @@ public record ModifyRequiredEssenceEffect(EssenceTypePredicate essenceType, IntM
     @Override
     public EnhancerTarget target() {
         return EnhancerTarget.HEPHAESTUS_FORGE;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        this.modifier.validate(context);
     }
 }

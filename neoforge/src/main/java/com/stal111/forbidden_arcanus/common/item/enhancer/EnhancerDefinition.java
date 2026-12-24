@@ -17,6 +17,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.Validatable;
 
 import java.util.List;
 import java.util.Map;
@@ -31,7 +32,10 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
     public static final Codec<EnhancerDefinition> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.simpleMap(EnhancerTarget.CODEC, ComponentSerialization.CODEC, StringRepresentable.keys(EnhancerTarget.values())).fieldOf("description").forGetter(EnhancerDefinition::description),
             Item.CODEC.fieldOf("display_item").forGetter(EnhancerDefinition::displayItem),
-            EnhancerEffect.CODEC.listOf().fieldOf("effects").forGetter(EnhancerDefinition::effects)
+            EnhancerEffect.CODEC.listOf()
+                    .validate(Validatable.listValidatorForContext(EnhancerHelper.CONTEXT_PARAM_SET))
+                    .fieldOf("effects")
+                    .forGetter(EnhancerDefinition::effects)
     ).apply(instance, EnhancerDefinition::new));
 
     public static final Codec<Holder<EnhancerDefinition>> CODEC = RegistryCodecs.holder(FARegistries.ENHANCER_DEFINITION, DIRECT_CODEC);
