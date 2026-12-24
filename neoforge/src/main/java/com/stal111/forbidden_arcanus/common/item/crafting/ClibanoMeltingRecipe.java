@@ -11,7 +11,6 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -32,7 +31,17 @@ public class ClibanoMeltingRecipe implements Recipe<ClibanoMeltingRecipeInput> {
             EnhancerRequirement.CODEC.optionalFieldOf("enhancers", EnhancerRequirement.NONE).forGetter(recipe -> recipe.enhancers)
     ).apply(instance, ClibanoMeltingRecipe::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, ClibanoMeltingRecipe> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
+    public static final StreamCodec<RegistryFriendlyByteBuf, ClibanoMeltingRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC,
+            ClibanoMeltingRecipe::ingredient,
+            MoltenMaterial.STREAM_CODEC,
+            ClibanoMeltingRecipe::result,
+            ClibanoCookingTimes.STREAM_CODEC,
+            recipe -> recipe.cookingTimes,
+            EnhancerRequirement.STREAM_CODEC,
+            ClibanoMeltingRecipe::enhancers,
+            ClibanoMeltingRecipe::new
+    );
 
     public static final RecipeSerializer<ClibanoMeltingRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 
