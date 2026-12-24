@@ -4,14 +4,13 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus
 import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier.DisplaySettings
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.UnbreakableEffect
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.predicates.DataComponentMatchers
 import net.minecraft.advancements.predicates.ItemPredicate
-import net.minecraft.core.HolderGetter
-import net.minecraft.core.HolderSet
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.network.chat.Component
@@ -25,15 +24,9 @@ import net.minecraft.world.item.enchantment.Enchantment
 import net.valhelsia.dataforge.RegistryDataProvider
 
 object ModItemModifiers : RegistryDataProvider<ItemModifier> {
-    private var context: BootstrapContext<ItemModifier>? = null
-
-    private var enchantmentGetter: HolderGetter<Enchantment>? = null
-    private var itemsGetter: HolderGetter<Item>? = null
 
     override fun bootstrap(context: BootstrapContext<ItemModifier>) {
-        this.context = context
-        this.itemsGetter = context.lookup(Registries.ITEM)
-        this.enchantmentGetter = context.lookup(Registries.ENCHANTMENT)
+        val itemsGetter = context.lookup(Registries.ITEM)
 
         val eternalPredicate = ItemPredicate.Builder.item().withComponents(
             DataComponentMatchers.Builder.components()
@@ -45,96 +38,71 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
                 .any<DataComponentType<*>>(DataComponents.TOOL)
                 .build()
         ).build()
-        val magnetizedPredicate = ItemPredicate.Builder.item().of(itemsGetter!!, ItemTags.FOOT_ARMOR).build()
-        val aquaticPredicate = ItemPredicate.Builder.item().of(itemsGetter!!, ItemTags.HEAD_ARMOR).build()
+        val magnetizedPredicate = ItemPredicate.Builder.item().of(itemsGetter, ItemTags.FOOT_ARMOR).build()
+        val aquaticPredicate = ItemPredicate.Builder.item().of(itemsGetter, ItemTags.HEAD_ARMOR).build()
         val soulBoundPredicate =
-            ItemPredicate.Builder.item().of(itemsGetter!!, ModTags.Items.SOULBOUND_APPLICABLE).build()
+            ItemPredicate.Builder.item().of(itemsGetter, ModTags.Items.SOULBOUND_APPLICABLE).build()
 
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.ETERNAL,
             eternalPredicate,
             ModTags.Items.ETERNAL_INCOMPATIBLE,
             ModTags.Enchantments.ETERNAL_INCOMPATIBLE,
-            HolderSet.direct(
-                BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(DataComponents.DAMAGE),
-                BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(DataComponents.MAX_DAMAGE)
-            ),
-            ForbiddenArcanus.identifier("eternal/eternal")
+            ForbiddenArcanus.identifier("eternal/eternal"),
+            UnbreakableEffect.INSTANCE,
         )
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.FIERY,
             isToolPredicate,
             ModTags.Items.FIERY_INCOMPATIBLE,
             ModTags.Enchantments.FIERY_INCOMPATIBLE,
-            ForbiddenArcanus.identifier("fiery/fiery")
+            ForbiddenArcanus.identifier("fiery/fiery"),
         )
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.MAGNETIZED,
             magnetizedPredicate,
             ModTags.Items.MAGNETIZED_INCOMPATIBLE,
             ModTags.Enchantments.MAGNETIZED_INCOMPATIBLE,
-            ForbiddenArcanus.identifier("magnetized/magnetized")
+            ForbiddenArcanus.identifier("magnetized/magnetized"),
         )
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.DEMOLISHING,
             isToolPredicate,
             ModTags.Items.DEMOLISHING_INCOMPATIBLE,
             ModTags.Enchantments.DEMOLISHING_INCOMPATIBLE,
-            ForbiddenArcanus.identifier("demolishing/demolishing")
+            ForbiddenArcanus.identifier("demolishing/demolishing"),
         )
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.AQUATIC,
             aquaticPredicate,
             ModTags.Items.AQUATIC_INCOMPATIBLE,
             ModTags.Enchantments.AQUATIC_INCOMPATIBLE,
-            ForbiddenArcanus.identifier("aquatic/aquatic")
+            ForbiddenArcanus.identifier("aquatic/aquatic"),
         )
-        register(
+        context.registerModifier(
             BuiltInItemModifiers.SOULBOUND,
             soulBoundPredicate,
             ModTags.Items.SOULBOUND_INCOMPATIBLE,
             ModTags.Enchantments.SOULBOUND_INCOMPATIBLE,
-            ForbiddenArcanus.identifier("soulbound/soulbound")
+            ForbiddenArcanus.identifier("soulbound/soulbound"),
         )
     }
 
-    private fun register(
+    private fun BootstrapContext<ItemModifier>.registerModifier(
         key: ResourceKey<ItemModifier>,
         predicate: ItemPredicate,
         incompatibleItems: TagKey<Item>,
         incompatibleEnchantments: TagKey<Enchantment>,
         texture: Identifier,
+        vararg effects: ModifierEffect,
     ) {
-        this.context!!.register(
+        this.register(
             key,
             ItemModifier(
                 predicate,
-                this.itemsGetter!!.getOrThrow(incompatibleItems),
-                this.enchantmentGetter!!.getOrThrow(incompatibleEnchantments),
-                HolderSet.empty(),
-                DisplaySettings(
-                    Component.translatable(Util.makeDescriptionId("modifier", key.identifier())),
-                    texture,
-                )
-            )
-        )
-    }
-
-    private fun register(
-        key: ResourceKey<ItemModifier>,
-        predicate: ItemPredicate,
-        incompatibleItems: TagKey<Item>,
-        incompatibleEnchantments: TagKey<Enchantment>,
-        componentsToRemove: HolderSet<DataComponentType<*>>,
-        texture: Identifier,
-    ) {
-        this.context!!.register(
-            key,
-            ItemModifier(
-                predicate,
-                this.itemsGetter!!.getOrThrow(incompatibleItems),
-                this.enchantmentGetter!!.getOrThrow(incompatibleEnchantments),
-                componentsToRemove,
+                this.lookup(Registries.ITEM).getOrThrow(incompatibleItems),
+                this.lookup(Registries.ENCHANTMENT).getOrThrow(incompatibleEnchantments),
+                effects.toList(),
                 DisplaySettings(
                     Component.translatable(Util.makeDescriptionId("modifier", key.identifier())),
                     texture,

@@ -12,7 +12,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
@@ -47,7 +46,6 @@ public record ItemModifier(
         ItemPredicate predicate,
         HolderSet<Item> incompatibleItems,
         HolderSet<Enchantment> incompatibleEnchantments,
-        HolderSet<DataComponentType<?>> componentsToRemove,
         List<ModifierEffect> effects,
         DisplaySettings displaySettings) implements TooltipProvider {
 
@@ -58,7 +56,6 @@ public record ItemModifier(
             ItemPredicate.CODEC.fieldOf("predicate").forGetter(ItemModifier::predicate),
             RegistryCodecs.holderSet(Registries.ITEM).optionalFieldOf("incompatible_items", HolderSet.empty()).forGetter(ItemModifier::incompatibleItems),
             RegistryCodecs.holderSet(Registries.ENCHANTMENT).optionalFieldOf("incompatible_enchantments", HolderSet.empty()).forGetter(ItemModifier::incompatibleEnchantments),
-            RegistryCodecs.holderSet(Registries.DATA_COMPONENT_TYPE).optionalFieldOf("components_to_remove", HolderSet.empty()).forGetter(ItemModifier::componentsToRemove),
             ModifierEffect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(ItemModifier::effects),
             DisplaySettings.CODEC.fieldOf("display").forGetter(ItemModifier::displaySettings)
     ).apply(instance, ItemModifier::new));
@@ -69,22 +66,6 @@ public record ItemModifier(
 
     public ItemModifier {
         effects = List.copyOf(effects);
-    }
-
-    public ItemModifier(
-            ItemPredicate predicate,
-            HolderSet<Item> incompatibleItems,
-            HolderSet<Enchantment> incompatibleEnchantments,
-            HolderSet<DataComponentType<?>> componentsToRemove,
-            DisplaySettings displaySettings
-    ) {
-        this(predicate, incompatibleItems, incompatibleEnchantments, componentsToRemove, List.of(), displaySettings);
-    }
-
-    public void onApplied(ItemStack stack) {
-        for (Holder<DataComponentType<?>> component : this.componentsToRemove) {
-            stack.remove(component.value());
-        }
     }
 
     public boolean isValidItem(Holder<Item> item) {

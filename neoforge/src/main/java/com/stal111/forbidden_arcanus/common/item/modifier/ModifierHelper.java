@@ -27,8 +27,6 @@ public class ModifierHelper {
 
     public static void setModifier(ItemStack stack, Holder<ItemModifier> modifier) {
         stack.set(ModDataComponents.ITEM_MODIFIER, modifier);
-
-        modifier.value().onApplied(stack);
     }
 
     public static void removeModifier(ItemStack stack) {

@@ -5,8 +5,11 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.valhelsia.valhelsia_core.api.common.registry.helper.RegistryHelper;
 
+import java.util.function.Supplier;
+
 public class ModifierEffects {
 
     public static final RegistryHelper<MapCodec<? extends ModifierEffect>> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(FARegistries.ITEM_MODIFIER_EFFECT);
 
+    public static final Supplier<MapCodec<UnbreakableEffect>> UNBREAKABLE = HELPER.register("unbreakable", () -> UnbreakableEffect.CODEC);
 }

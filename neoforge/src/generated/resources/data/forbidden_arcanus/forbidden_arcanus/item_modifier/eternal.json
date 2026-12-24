@@ -1,14 +1,15 @@
 {
-  "components_to_remove": [
-    "minecraft:damage",
-    "minecraft:max_damage"
-  ],
   "display": {
     "name": {
       "translate": "modifier.forbidden_arcanus.eternal"
     },
     "texture": "forbidden_arcanus:eternal/eternal"
   },
+  "effects": [
+    {
+      "type": "forbidden_arcanus:unbreakable"
+    }
+  ],
   "incompatible_enchantments": "#forbidden_arcanus:modifier/eternal_incompatible",
   "incompatible_items": "#forbidden_arcanus:modifier/eternal_incompatible",
   "predicate": {
