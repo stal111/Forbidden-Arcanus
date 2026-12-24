@@ -18,6 +18,6 @@ public class ModEnhancerEffects {
 
     public static final Supplier<MapCodec<ConditionalEffect>> CONDITIONAL = HELPER.register("conditional", () -> ConditionalEffect.CODEC);
     public static final Supplier<MapCodec<ModifyRequiredEssenceEffect>> MODIFY_REQUIRED_ESSENCE = HELPER.register("modify_required_essence", () -> ModifyRequiredEssenceEffect.CODEC);
-    public static final Supplier<MapCodec<MultiplySoulDurationEffect>> MULTIPLY_SOUL_DURATION = HELPER.register("multiply_soul_duration", () -> MultiplySoulDurationEffect.CODEC);
+    public static final Supplier<MapCodec<ModifyEctoplasmDurationEffect>> MODIFY_ECTOPLASM_DURATION = HELPER.register("modify_ectoplasm_duration", () -> ModifyEctoplasmDurationEffect.CODEC);
     public static final Supplier<MapCodec<ReplaceEnhancerEffect>> REPLACE_ENHANCER = HELPER.register("replace_enhancer", () -> ReplaceEnhancerEffect.CODEC);
 }

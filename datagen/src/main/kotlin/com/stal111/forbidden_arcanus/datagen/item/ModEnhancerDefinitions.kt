@@ -4,10 +4,11 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType
 import com.stal111.forbidden_arcanus.common.item.enhancer.BuiltInEnhancers
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyEctoplasmDurationEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyRequiredEssenceEffect
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ReplaceEnhancerEffect
 import com.stal111.forbidden_arcanus.core.init.ModItems
+import com.stal111.forbidden_arcanus.util.IntModifier
 import net.minecraft.core.Holder
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.network.chat.Component
@@ -70,7 +71,7 @@ object ModEnhancerDefinitions : RegistryDataProvider<EnhancerDefinition> {
                 generateDescription("crimson_stone", EnhancerTarget.HEPHAESTUS_FORGE, EnhancerTarget.CLIBANO),
                 ModItems.CRIMSON_STONE.get(),
                 ModifyRequiredEssenceEffect.multiply(EssenceType.ECTOPLASM, 0.5F),
-                MultiplySoulDurationEffect(1.3)
+                ModifyEctoplasmDurationEffect(IntModifier.multiply(1.3F))
             )
         )
         context.register(

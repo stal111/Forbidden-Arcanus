@@ -1,7 +1,7 @@
 package com.stal111.forbidden_arcanus.common.item.enhancer;
 
 import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect;
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyEctoplasmDurationEffect;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -55,18 +55,18 @@ public class EnhancerHelper {
                 .toList();
     }
 
-    public static List<MultiplySoulDurationEffect> getSoulDurationModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context) {
+    public static List<ModifyEctoplasmDurationEffect> getSoulDurationModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context) {
         return enhancers.stream()
                 .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target, context))
-                .filter(effect -> effect instanceof MultiplySoulDurationEffect)
-                .map(effect -> (MultiplySoulDurationEffect) effect)
+                .filter(effect -> effect instanceof ModifyEctoplasmDurationEffect)
+                .map(effect -> (ModifyEctoplasmDurationEffect) effect)
                 .toList();
     }
 
-    public static double getSoulDurationModifier(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context) {
-        double current = 1.0f;
-        for (MultiplySoulDurationEffect effect : getSoulDurationModifiers(enhancers, target, context)) {
-            current *= effect.multiplier();
+    public static int getModifiedEctoplasmDuration(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context, int base) {
+        int current = base;
+        for (ModifyEctoplasmDurationEffect effect : getSoulDurationModifiers(enhancers, target, context)) {
+            current = effect.modifier().apply(current, context);
         }
         return current;
     }

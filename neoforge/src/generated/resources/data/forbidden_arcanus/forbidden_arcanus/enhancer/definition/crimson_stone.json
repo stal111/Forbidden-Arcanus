@@ -16,8 +16,9 @@
       "value": 0.5
     },
     {
-      "type": "forbidden_arcanus:multiply_soul_duration",
-      "multiplier": 1.3
+      "type": "forbidden_arcanus:modify_ectoplasm_duration",
+      "operation": "multiply",
+      "value": 1.3
     }
   ]
 }

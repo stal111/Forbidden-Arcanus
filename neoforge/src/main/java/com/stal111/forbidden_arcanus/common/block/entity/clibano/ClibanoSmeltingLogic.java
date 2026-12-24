@@ -120,7 +120,7 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
     }
 
     public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier, LootContext context) {
-        return (int) (ECTOPLASM_DURATION * EnhancerHelper.getSoulDurationModifier(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, context));
+        return EnhancerHelper.getModifiedEctoplasmDuration(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, context, ECTOPLASM_DURATION);
     }
 
     private boolean tryConsumeFuel(ToIntFunction<ItemStack> burnDurationLookup) {
