@@ -115,6 +115,10 @@ public class HephaestusForgeServerData {
         );
     }
 
+    public void updateValidRitual(ServerLevel level, BlockPos pos, HephaestusForgeSharedData sharedData) {
+        this.updateValidRitual(level, pos, this.createState(sharedData), sharedData);
+    }
+
     private void updateValidRitual(ServerLevel level, BlockPos pos, HephaestusForgeState state, HephaestusForgeSharedData sharedData) {
         LootContext context = EnhancerHelper.createContext(level, pos);
 

@@ -5,6 +5,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.TickEffect;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.tick.CollectBloodTickEffect;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.tick.ProgressRitualTickEffect;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.tick.UpdateBlockStateTickEffect;
+import com.stal111.forbidden_arcanus.common.block.entity.forge.tick.ValidateRitualTickEffect;
 import com.stal111.forbidden_arcanus.common.block.properties.ModBlockStateProperties;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceAccess;
@@ -105,6 +106,7 @@ public class HephaestusForgeBlockEntity extends BlockEntity implements EssenceAc
         this.tickEffects.add(CollectBloodTickEffect.create(this.sharedData));
         this.tickEffects.add(new UpdateBlockStateTickEffect());
         this.tickEffects.add(new ProgressRitualTickEffect(this.serverData, this.sharedData));
+        this.tickEffects.add(new ValidateRitualTickEffect(this.serverData, this.sharedData));
     }
 
     @Override
