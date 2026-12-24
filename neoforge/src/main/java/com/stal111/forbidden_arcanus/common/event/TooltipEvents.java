@@ -38,6 +38,7 @@ public class TooltipEvents {
         boolean advanced = event.getFlags().isAdvanced();
         TooltipDisplay tooltipDisplay = stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
 
+        stack.addToTooltip(ModDataComponents.ITEM_MODIFIER.get(), Holder::value, event.getContext(), tooltipDisplay, component -> this.expandTooltip(advanced, tooltip, component), event.getFlags());
         stack.addToTooltip(ModDataComponents.ESSENCE_VALUE, event.getContext(), tooltipDisplay, component -> this.expandTooltip(advanced, tooltip, component), event.getFlags());
         stack.addToTooltip(ModDataComponents.ESSENCE_STORAGE, event.getContext(), tooltipDisplay, component -> this.expandTooltip(advanced, tooltip, component), event.getFlags());
         stack.addToTooltip(ModDataComponents.STORED_ENTITY, event.getContext(), tooltipDisplay, component -> this.expandTooltip(advanced, tooltip, component), event.getFlags());

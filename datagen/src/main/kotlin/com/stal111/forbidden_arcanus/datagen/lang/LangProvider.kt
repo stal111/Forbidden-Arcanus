@@ -24,6 +24,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         addModifier("demolishing", "Demolishing")
         addModifier("aquatic", "Aquatic")
         addModifier("soulbound", "Soulbound")
+        add("modifier", "item_name_format", "%s %s")
 
         add("essence", EssenceType.AUREAL, "Aureal")
         add("essence", EssenceType.ECTOPLASM, "Ectoplasm")
@@ -339,6 +340,7 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("tooltip", "essence.storage_format", "%s/%s")
         add("tooltip", "essence.cost_format", "%s %s")
         add("tooltip", "essence.cost_description", "(%s)")
+        add("tooltip", "modifier", "Modifier: %s")
 
         add("tooltip", "action.cast_spell", "Cast Spell")
         add("tooltip", "action.catch", "Catch")

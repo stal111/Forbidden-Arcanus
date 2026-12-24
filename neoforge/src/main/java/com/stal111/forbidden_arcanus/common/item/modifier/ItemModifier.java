@@ -2,11 +2,14 @@ package com.stal111.forbidden_arcanus.common.item.modifier;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
+import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -17,12 +20,16 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
@@ -38,7 +45,10 @@ public record ItemModifier(
         HolderSet<Enchantment> incompatibleEnchantments,
         HolderSet<DataComponentType<?>> componentsToRemove,
         List<ModifierEffect> effects,
-        DisplaySettings displaySettings) {
+        DisplaySettings displaySettings) implements TooltipProvider {
+
+    private static final String ITEM_NAME_FORMAT = Util.makeDescriptionId("modifier", ForbiddenArcanus.identifier("item_name_format"));
+    private static final String TOOLTIP_KEY = Util.makeDescriptionId("tooltip", ForbiddenArcanus.identifier("modifier"));
 
     public static final Codec<ItemModifier> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ItemPredicate.CODEC.fieldOf("predicate").forGetter(ItemModifier::predicate),
@@ -68,10 +78,6 @@ public record ItemModifier(
     }
 
     public void onApplied(ItemStack stack) {
-        if (!stack.has(DataComponents.CUSTOM_NAME)) {
-            stack.update(DataComponents.ITEM_NAME, stack.getItem().getName(stack), component -> this.displaySettings.name.copy().append(" ").append(component));
-        }
-
         for (Holder<DataComponentType<?>> component : this.componentsToRemove) {
             stack.remove(component.value());
         }
@@ -91,6 +97,10 @@ public record ItemModifier(
         return this.incompatibleEnchantments.contains(enchantment);
     }
 
+    public Component getDisplayName(Component baseName) {
+        return Component.translatable(ITEM_NAME_FORMAT, this.displaySettings.name(), baseName);
+    }
+
     public <T extends ModifierEffect> Stream<T> getEffects(Class<T> type) {
         return this.effects.stream()
                 .filter(type::isInstance)
@@ -99,6 +109,13 @@ public record ItemModifier(
 
     public boolean hasEffect(Class<? extends ModifierEffect> type) {
         return this.effects.stream().anyMatch(type::isInstance);
+    }
+
+    @Override
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
+        if (components.get(DataComponents.CUSTOM_NAME) != null) {
+            consumer.accept(Component.translatable(TOOLTIP_KEY, this.displaySettings.name()).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     public record DisplaySettings(Component name, Optional<Identifier> texture) {

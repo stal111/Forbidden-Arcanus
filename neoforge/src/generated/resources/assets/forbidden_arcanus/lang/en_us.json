@@ -303,6 +303,7 @@
   "modifier.forbidden_arcanus.demolishing": "Demolishing",
   "modifier.forbidden_arcanus.eternal": "Eternal",
   "modifier.forbidden_arcanus.fiery": "Fiery",
+  "modifier.forbidden_arcanus.item_name_format": "%s %s",
   "modifier.forbidden_arcanus.magnetized": "Magnetized",
   "modifier.forbidden_arcanus.soulbound": "Soulbound",
   "tooltip.forbidden_arcanus.action.cast_spell": "Cast Spell",
@@ -311,5 +312,6 @@
   "tooltip.forbidden_arcanus.essence.cost_description": "(%s)",
   "tooltip.forbidden_arcanus.essence.cost_format": "%s %s",
   "tooltip.forbidden_arcanus.essence.storage_format": "%s/%s",
+  "tooltip.forbidden_arcanus.modifier": "Modifier: %s",
   "tooltip.forbidden_arcanus.multiblock.must_be_empty": "Must be empty"
 }
