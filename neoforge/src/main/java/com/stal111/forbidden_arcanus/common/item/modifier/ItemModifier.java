@@ -4,12 +4,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
+import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -23,9 +25,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.List;
 import java.util.Optional;
@@ -81,6 +85,24 @@ public record ItemModifier(
         for (Holder<DataComponentType<?>> component : this.componentsToRemove) {
             stack.remove(component.value());
         }
+    }
+
+    public boolean isValidItem(Holder<Item> item) {
+        if (item.is(Items.AIR.builtInRegistryHolder()) || this.incompatibleItems.contains(item)) {
+            return false;
+        }
+
+        if (this.predicate.items().isPresent() && !this.predicate.items().get().contains(item)) {
+            return false;
+        }
+
+        DataComponentMap components = item.value().components();
+        if (components.has(ModDataComponents.ITEM_MODIFIER.get()) || !this.predicate.components().test(components)) {
+            return false;
+        }
+
+        ItemEnchantments enchantments = components.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        return enchantments.keySet().stream().noneMatch(this::isEnchantmentIncompatible);
     }
 
     public boolean isValidItem(ItemStack stack) {

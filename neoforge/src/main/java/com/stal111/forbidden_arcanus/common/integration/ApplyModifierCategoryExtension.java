@@ -51,7 +51,7 @@ public class ApplyModifierCategoryExtension implements ISmithingCategoryExtensio
 
         List<ItemStack> baseStacks = baseIngredient.display().resolveForStacks(contextmap);
         if (baseStacks.isEmpty()) {
-            baseStacks = List.of(ItemStack.EMPTY);
+            return;
         }
 
         ItemStack addition = additionIngredient.map(i -> i.display().resolveForFirstStack(contextmap)).orElse(ItemStack.EMPTY);
@@ -86,6 +86,9 @@ public class ApplyModifierCategoryExtension implements ISmithingCategoryExtensio
             iIngredientAcceptor.add(output);
         } else {
             ItemStack output = outputSlot.getDisplayedItemStack().orElse(ItemStack.EMPTY);
+            if (output.isEmpty()) {
+                return;
+            }
             ItemStack base = new ItemStack(output.getItem());
             ItemStack template = templateSlot.getDisplayedItemStack().orElse(ItemStack.EMPTY);
             ItemStack addition = additionSlot.getDisplayedItemStack().orElse(ItemStack.EMPTY);
