@@ -2,6 +2,7 @@ package com.stal111.forbidden_arcanus.common.item.modifier;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
@@ -20,6 +21,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+
 /**
  * Item Modifier <br>
  * Forbidden Arcanus - com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
@@ -32,6 +37,7 @@ public record ItemModifier(
         HolderSet<Item> incompatibleItems,
         HolderSet<Enchantment> incompatibleEnchantments,
         HolderSet<DataComponentType<?>> componentsToRemove,
+        List<ModifierEffect> effects,
         DisplaySettings displaySettings) {
 
     public static final Codec<ItemModifier> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -39,12 +45,27 @@ public record ItemModifier(
             RegistryCodecs.holderSet(Registries.ITEM).optionalFieldOf("incompatible_items", HolderSet.empty()).forGetter(ItemModifier::incompatibleItems),
             RegistryCodecs.holderSet(Registries.ENCHANTMENT).optionalFieldOf("incompatible_enchantments", HolderSet.empty()).forGetter(ItemModifier::incompatibleEnchantments),
             RegistryCodecs.holderSet(Registries.DATA_COMPONENT_TYPE).optionalFieldOf("components_to_remove", HolderSet.empty()).forGetter(ItemModifier::componentsToRemove),
-            DisplaySettings.CODEC.fieldOf("display").forGetter(modifier -> modifier.displaySettings)
+            ModifierEffect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(ItemModifier::effects),
+            DisplaySettings.CODEC.fieldOf("display").forGetter(ItemModifier::displaySettings)
     ).apply(instance, ItemModifier::new));
 
     public static final Codec<Holder<ItemModifier>> CODEC = RegistryCodecs.holder(FARegistries.ITEM_MODIFIER, DIRECT_CODEC);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<ItemModifier>> STREAM_CODEC = ByteBufCodecs.holderRegistry(FARegistries.ITEM_MODIFIER);
+
+    public ItemModifier {
+        effects = List.copyOf(effects);
+    }
+
+    public ItemModifier(
+            ItemPredicate predicate,
+            HolderSet<Item> incompatibleItems,
+            HolderSet<Enchantment> incompatibleEnchantments,
+            HolderSet<DataComponentType<?>> componentsToRemove,
+            DisplaySettings displaySettings
+    ) {
+        this(predicate, incompatibleItems, incompatibleEnchantments, componentsToRemove, List.of(), displaySettings);
+    }
 
     public void onApplied(ItemStack stack) {
         if (!stack.has(DataComponents.CUSTOM_NAME)) {
@@ -57,20 +78,38 @@ public record ItemModifier(
     }
 
     public boolean isValidItem(ItemStack stack) {
-        if (stack.is(this.incompatibleItems) || !this.predicate.test(stack) || ModifierHelper.hasModifier(stack)) {
+        if (stack.isEmpty() || stack.is(this.incompatibleItems) || !this.predicate.test(stack) || ModifierHelper.hasModifier(stack)) {
             return false;
         }
 
         var enchantments = stack.getTagEnchantments().keySet();
 
-        return this.incompatibleEnchantments.stream().noneMatch(enchantments::contains);
+        return enchantments.stream().noneMatch(this::isEnchantmentIncompatible);
     }
 
-    public record DisplaySettings(Component name, Identifier texture) {
+    public boolean isEnchantmentIncompatible(Holder<Enchantment> enchantment) {
+        return this.incompatibleEnchantments.contains(enchantment);
+    }
+
+    public <T extends ModifierEffect> Stream<T> getEffects(Class<T> type) {
+        return this.effects.stream()
+                .filter(type::isInstance)
+                .map(type::cast);
+    }
+
+    public boolean hasEffect(Class<? extends ModifierEffect> type) {
+        return this.effects.stream().anyMatch(type::isInstance);
+    }
+
+    public record DisplaySettings(Component name, Optional<Identifier> texture) {
 
         public static final Codec<DisplaySettings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 ComponentSerialization.CODEC.fieldOf("name").forGetter(DisplaySettings::name),
-                Identifier.CODEC.fieldOf("texture").forGetter(DisplaySettings::texture)
+                Identifier.CODEC.optionalFieldOf("texture").forGetter(DisplaySettings::texture)
         ).apply(instance, DisplaySettings::new));
+
+        public DisplaySettings(Component name, Identifier texture) {
+            this(name, Optional.of(texture));
+        }
     }
 }

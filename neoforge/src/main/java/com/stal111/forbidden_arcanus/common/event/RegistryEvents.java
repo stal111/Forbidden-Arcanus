@@ -34,6 +34,7 @@ public class RegistryEvents {
     @SubscribeEvent
     public void newRegistry(NewRegistryEvent event) {
         event.register(FARegistries.RITUAL_RESULT_TYPE_REGISTRY);
+        event.register(FARegistries.ITEM_MODIFIER_EFFECT_REGISTRY);
         event.register(FARegistries.ENHANCER_EFFECT_REGISTRY);
         event.register(FARegistries.DARK_TRADER_VARIANT_REGISTRY);
         event.register(FARegistries.MUNDABITUR_INTERACTION_REGISTRY);

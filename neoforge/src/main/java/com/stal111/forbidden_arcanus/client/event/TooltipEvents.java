@@ -26,12 +26,12 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 public class TooltipEvents {
 
     @SubscribeEvent
-    public static void onRenderTooltipColor(RenderTooltipEvent.Texture event) {
+    public static void onRenderTooltipTexture(RenderTooltipEvent.Texture event) {
         ItemStack stack = event.getItemStack();
 
-        ModifierHelper.getModifier(stack).ifPresent(modifier -> {
-            event.setTexture(modifier.displaySettings().texture());
-        });
+        ModifierHelper.getModifier(stack)
+                .flatMap(modifier -> modifier.displaySettings().texture())
+                .ifPresent(event::setTexture);
     }
 
     @SubscribeEvent

@@ -8,6 +8,7 @@ import com.stal111.forbidden_arcanus.common.entity.attribute.FAAttributes;
 import com.stal111.forbidden_arcanus.common.entity.darktrader.DarkTraderVariant;
 import com.stal111.forbidden_arcanus.common.essence.source.EssenceSources;
 import com.stal111.forbidden_arcanus.common.item.crafting.display.FARecipeDisplays;
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffects;
 import com.stal111.forbidden_arcanus.common.item.mundabitur.MundabiturInteractions;
 import com.stal111.forbidden_arcanus.core.init.*;
 import com.stal111.forbidden_arcanus.core.init.other.*;
@@ -58,6 +59,7 @@ public class ModRegistryCollector extends RegistryCollector {
         this.addHelper(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, ModEntityDataSerializers.class);
         this.addHelper(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModAttachmentTypes.class);
         this.addHelper(FARegistries.RITUAL_RESULT_TYPE, ModRitualResultTypes.class);
+        this.addHelper(FARegistries.ITEM_MODIFIER_EFFECT, ModifierEffects.class);
         this.addHelper(FARegistries.ENHANCER_EFFECT, ModEnhancerEffects.class);
         this.addHelper(FARegistries.DARK_TRADER_VARIANT, DarkTraderVariant.class);
         this.addHelper(FARegistries.MUNDABITUR_INTERACTION, MundabiturInteractions.class);

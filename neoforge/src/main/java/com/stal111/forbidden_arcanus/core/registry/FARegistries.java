@@ -12,6 +12,7 @@ import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.EnhancerEffect;
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier;
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.common.item.mundabitur.MundabiturInteraction;
 import com.stal111.forbidden_arcanus.common.item.wand.WandMaterial;
 import com.stal111.forbidden_arcanus.common.research.Constellation;
@@ -29,6 +30,7 @@ public class FARegistries {
     public static final ResourceKey<Registry<Ritual>> RITUAL = FARegistries.createRegistryKey("hephaestus_forge/ritual");
     public static final ResourceKey<Registry<RitualResultType<?>>> RITUAL_RESULT_TYPE = FARegistries.createRegistryKey("ritual_result");
     public static final ResourceKey<Registry<ItemModifier>> ITEM_MODIFIER = FARegistries.createRegistryKey("item_modifier");
+    public static final ResourceKey<Registry<MapCodec<? extends ModifierEffect>>> ITEM_MODIFIER_EFFECT = FARegistries.createRegistryKey("item_modifier/effect");
     public static final ResourceKey<Registry<MapCodec<? extends EnhancerEffect>>> ENHANCER_EFFECT = FARegistries.createRegistryKey("enhancer/effect");
     public static final ResourceKey<Registry<EnhancerDefinition>> ENHANCER_DEFINITION = FARegistries.createRegistryKey("enhancer/definition");
     public static final ResourceKey<Registry<DarkTraderVariant>> DARK_TRADER_VARIANT = FARegistries.createRegistryKey("dark_trader_variant");
@@ -43,6 +45,7 @@ public class FARegistries {
 
     public static final Registry<RitualResultType<?>> RITUAL_RESULT_TYPE_REGISTRY = FARegistries.makeSyncedRegistry(RITUAL_RESULT_TYPE);
     public static final Registry<MapCodec<? extends EnhancerEffect>> ENHANCER_EFFECT_REGISTRY = FARegistries.makeRegistry(ENHANCER_EFFECT);
+    public static final Registry<MapCodec<? extends ModifierEffect>> ITEM_MODIFIER_EFFECT_REGISTRY = FARegistries.makeSyncedRegistry(ITEM_MODIFIER_EFFECT);
     public static final Registry<DarkTraderVariant> DARK_TRADER_VARIANT_REGISTRY = FARegistries.makeSyncedRegistry(DARK_TRADER_VARIANT);
     public static final Registry<MundabiturInteraction<?>> MUNDABITUR_INTERACTION_REGISTRY = FARegistries.makeSyncedRegistry(MUNDABITUR_INTERACTION);
     public static final Registry<PedestalEffect> PEDESTAL_EFFECT_REGISTRY = FARegistries.makeRegistry(PEDESTAL_EFFECT);

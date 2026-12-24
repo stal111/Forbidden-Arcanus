@@ -1,10 +1,13 @@
 package com.stal111.forbidden_arcanus.common.item.modifier;
 
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * Helper class for managing item modifiers.
@@ -14,46 +17,41 @@ import java.util.Optional;
  */
 public class ModifierHelper {
 
-    /**
-     * Retrieves the modifier of a given item stack.
-     *
-     * @param stack The item stack to retrieve the modifier from.
-     * @return An Optional containing the ItemModifier if present, otherwise an empty Optional.
-     */
-    public static Optional<ItemModifier> getModifier(ItemStack stack) {
-        return Optional.ofNullable(stack.get(ModDataComponents.ITEM_MODIFIER)).map(Holder::value);
+    public static Optional<Holder<ItemModifier>> getModifierHolder(ItemStack stack) {
+        return Optional.ofNullable(stack.get(ModDataComponents.ITEM_MODIFIER));
     }
 
-    /**
-     * Sets the modifier of a given item stack.
-     *
-     * @param stack    The item stack to set the modifier for.
-     * @param modifier The modifier to set on the item stack.
-     */
+    public static Optional<ItemModifier> getModifier(ItemStack stack) {
+        return getModifierHolder(stack).map(Holder::value);
+    }
+
     public static void setModifier(ItemStack stack, Holder<ItemModifier> modifier) {
         stack.set(ModDataComponents.ITEM_MODIFIER, modifier);
 
         modifier.value().onApplied(stack);
     }
 
-    /**
-     * Checks if a given item stack has a modifier.
-     *
-     * @param stack The item stack to check.
-     * @return True if the item stack has a modifier, otherwise false.
-     */
-    public static boolean hasModifier(ItemStack stack) {
-        return getModifier(stack).isPresent();
+    public static void removeModifier(ItemStack stack) {
+        stack.remove(ModDataComponents.ITEM_MODIFIER);
     }
 
-    /**
-     * Checks if a given item stack has a specific modifier.
-     *
-     * @param stack    The item stack to check.
-     * @param modifier The modifier to check for.
-     * @return True if the item stack has the specified modifier, otherwise false.
-     */
+    public static boolean hasModifier(ItemStack stack) {
+        return stack.has(ModDataComponents.ITEM_MODIFIER);
+    }
+
+    public static boolean hasModifier(ItemStack stack, ResourceKey<ItemModifier> key) {
+        return getModifierHolder(stack).map(holder -> holder.is(key)).orElse(false);
+    }
+
     public static boolean hasModifier(ItemStack stack, Holder<ItemModifier> modifier) {
-        return getModifier(stack).map(itemModifier -> itemModifier == modifier.value()).orElse(false);
+        return getModifierHolder(stack).map(holder -> holder.equals(modifier)).orElse(false);
+    }
+
+    public static <T extends ModifierEffect> Stream<T> getEffects(ItemStack stack, Class<T> type) {
+        return getModifier(stack).map(modifier -> modifier.getEffects(type)).orElseGet(Stream::empty);
+    }
+
+    public static boolean hasEffect(ItemStack stack, Class<? extends ModifierEffect> type) {
+        return getModifier(stack).map(modifier -> modifier.hasEffect(type)).orElse(false);
     }
 }
