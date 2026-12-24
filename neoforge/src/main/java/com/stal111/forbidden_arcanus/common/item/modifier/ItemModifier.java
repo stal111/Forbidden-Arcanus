@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.ForbiddenArcanus;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
-import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -78,7 +77,7 @@ public record ItemModifier(
         }
 
         DataComponentMap components = item.value().components();
-        if (components.has(ModDataComponents.ITEM_MODIFIER.get()) || !this.predicate.components().test(components)) {
+        if (ModifierHelper.hasModifier(components) || !this.predicate.components().test(components)) {
             return false;
         }
 

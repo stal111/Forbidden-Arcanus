@@ -1,4 +1,4 @@
-// 26.4	2026-12-24T22:39:20.1877136	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
+// 26.4	2026-12-24T22:56:45.0625473	forbidden_arcanus-global/Registries for World (forbidden_arcanus[0]): [forbidden_arcanus]
 28bd17f83c60ab5d3778227aad0a12946c26d9aa data/forbidden_arcanus/dispense_behavior/arcane_bone_meal.json
 c63ecf67629c64522b5eddb26898047f4e7c3c0d data/forbidden_arcanus/dispense_behavior/soul.json
 fd18da93d87a7f47354baedd82518d0440345dd9 data/forbidden_arcanus/enchantment/anchored.json
@@ -35,7 +35,7 @@ bc3ff6062013e1dd54c06b9c6caab995e7df2a30 data/forbidden_arcanus/forbidden_arcanu
 4b1405d4d5630568412e9d211783d2b26d80dfe0 data/forbidden_arcanus/forbidden_arcanus/item_modifier/aquatic.json
 cc9be8489450238d531e4cc4af28f2633d505ee5 data/forbidden_arcanus/forbidden_arcanus/item_modifier/demolishing.json
 5c5b71348f2feb96d2c62725c9dbd9814bfdaf66 data/forbidden_arcanus/forbidden_arcanus/item_modifier/eternal.json
-33c62a10b0b51dc7b9c629fea74da5014c5e99dc data/forbidden_arcanus/forbidden_arcanus/item_modifier/fiery.json
+c782560b13a0a57c42f066e90b11e18202f2d033 data/forbidden_arcanus/forbidden_arcanus/item_modifier/fiery.json
 296bda41439a01004434ea2221c3cea0d3e64baf data/forbidden_arcanus/forbidden_arcanus/item_modifier/magnetized.json
 25efb3424e2c8a3f970e8435f662107168b993a7 data/forbidden_arcanus/forbidden_arcanus/item_modifier/soulbound.json
 74d27f819e9c9f5616047721a84eece6af7d8236 data/forbidden_arcanus/forbidden_arcanus/magic_circle/create_item.json

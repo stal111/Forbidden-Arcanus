@@ -1,17 +1,14 @@
 package com.stal111.forbidden_arcanus.datagen.loot
 
-import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.loot.BlacksmithGavelLootModifier
 import com.stal111.forbidden_arcanus.common.loot.FieryLootModifier
 import com.stal111.forbidden_arcanus.common.loot.MagicalFarmlandLootModifier
-import com.stal111.forbidden_arcanus.core.init.ModDataComponents
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.predicates.DataComponentMatchers
 import net.minecraft.advancements.predicates.EnchantmentPredicate
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.predicates.MinMaxBounds
 import net.minecraft.core.Holder
-import net.minecraft.core.component.DataComponentExactPredicate
 import net.minecraft.core.component.predicates.DataComponentPredicates
 import net.minecraft.core.component.predicates.EnchantmentsPredicate
 import net.minecraft.core.registries.Registries
@@ -126,22 +123,7 @@ class ModLootModifierProvider(
         // Items
         this.add(
             "fiery_modifier",
-            FieryLootModifier(
-                Optional.of(
-                    Holder.direct(
-                        MatchTool.toolMatches(
-                            ItemPredicate.Builder.item().withComponents(
-                                DataComponentMatchers.Builder.components().exact(
-                                    DataComponentExactPredicate.expect(
-                                        ModDataComponents.ITEM_MODIFIER.get(),
-                                        this.registries.holderOrThrow(BuiltInItemModifiers.FIERY)
-                                    )
-                                ).build()
-                            )
-                        ).build()
-                    )
-                ), IGlobalLootModifier.DEFAULT_PRIORITY
-            )
+            FieryLootModifier(Optional.empty(), IGlobalLootModifier.DEFAULT_PRIORITY)
         )
         this.add(
             "blacksmith_gavel_ore_doubling",

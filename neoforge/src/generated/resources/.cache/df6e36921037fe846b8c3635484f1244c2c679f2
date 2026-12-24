@@ -1,4 +1,4 @@
-// 26.4	2026-12-17T16:37:15.3734902	forbidden_arcanus-global/Tags for minecraft:item
+// 26.4	2026-12-24T22:56:45.0595518	forbidden_arcanus-global/Tags for minecraft:item
 046c8cf89176d259e937e2ca72a2e472ce0d6849 data/c/tags/item/dusts.json
 674c4d49375c33863d4287f65537171eb637a826 data/c/tags/item/dusts/arcane_crystal.json
 e67ea6dd08228468b13e36125dd5d27a821264e7 data/c/tags/item/dusts/corrupti.json
@@ -44,6 +44,7 @@ a99ca1225ca875195951c545dd4772c174f902b5 data/forbidden_arcanus/tags/item/essenc
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/forbidden_arcanus/tags/item/modifier/demolishing_incompatible.json
 e6a557e0f0c7023bf91eaaf1ba66fadae53fd806 data/forbidden_arcanus/tags/item/modifier/eternal_incompatible.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/forbidden_arcanus/tags/item/modifier/fiery_incompatible.json
+00f35ab0964aa0891652662af9890b5b36cdb7a8 data/forbidden_arcanus/tags/item/modifier/harvesting_tools.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/forbidden_arcanus/tags/item/modifier/magnetized_incompatible.json
 d4fa99e566d551a09760c45a9eb7a1b7a7645420 data/forbidden_arcanus/tags/item/modifier/soulbound_applicable.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/forbidden_arcanus/tags/item/modifier/soulbound_incompatible.json

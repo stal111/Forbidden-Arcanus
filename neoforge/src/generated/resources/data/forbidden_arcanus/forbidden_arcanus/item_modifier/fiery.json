@@ -5,11 +5,14 @@
     },
     "texture": "forbidden_arcanus:fiery/fiery"
   },
+  "effects": [
+    {
+      "type": "forbidden_arcanus:auto_smelt"
+    }
+  ],
   "incompatible_enchantments": "#forbidden_arcanus:modifier/fiery_incompatible",
   "incompatible_items": "#forbidden_arcanus:modifier/fiery_incompatible",
   "predicate": {
-    "predicates": {
-      "minecraft:tool": {}
-    }
+    "items": "#forbidden_arcanus:modifier/harvesting_tools"
   }
 }

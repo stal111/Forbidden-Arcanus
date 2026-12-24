@@ -3,6 +3,7 @@ package com.stal111.forbidden_arcanus.common.item.modifier;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 
@@ -17,12 +18,12 @@ import java.util.stream.Stream;
  */
 public class ModifierHelper {
 
-    public static Optional<Holder<ItemModifier>> getModifierHolder(ItemStack stack) {
-        return Optional.ofNullable(stack.get(ModDataComponents.ITEM_MODIFIER));
+    public static Optional<Holder<ItemModifier>> getModifierHolder(DataComponentGetter components) {
+        return Optional.ofNullable(components.get(ModDataComponents.ITEM_MODIFIER.get()));
     }
 
-    public static Optional<ItemModifier> getModifier(ItemStack stack) {
-        return getModifierHolder(stack).map(Holder::value);
+    public static Optional<ItemModifier> getModifier(DataComponentGetter components) {
+        return getModifierHolder(components).map(Holder::value);
     }
 
     public static void setModifier(ItemStack stack, Holder<ItemModifier> modifier) {
@@ -33,23 +34,23 @@ public class ModifierHelper {
         stack.remove(ModDataComponents.ITEM_MODIFIER);
     }
 
-    public static boolean hasModifier(ItemStack stack) {
-        return stack.has(ModDataComponents.ITEM_MODIFIER);
+    public static boolean hasModifier(DataComponentGetter components) {
+        return components.get(ModDataComponents.ITEM_MODIFIER.get()) != null;
     }
 
-    public static boolean hasModifier(ItemStack stack, ResourceKey<ItemModifier> key) {
-        return getModifierHolder(stack).map(holder -> holder.is(key)).orElse(false);
+    public static boolean hasModifier(DataComponentGetter components, ResourceKey<ItemModifier> key) {
+        return getModifierHolder(components).map(holder -> holder.is(key)).orElse(false);
     }
 
-    public static boolean hasModifier(ItemStack stack, Holder<ItemModifier> modifier) {
-        return getModifierHolder(stack).map(holder -> holder.equals(modifier)).orElse(false);
+    public static boolean hasModifier(DataComponentGetter components, Holder<ItemModifier> modifier) {
+        return getModifierHolder(components).map(holder -> holder.equals(modifier)).orElse(false);
     }
 
-    public static <T extends ModifierEffect> Stream<T> getEffects(ItemStack stack, Class<T> type) {
-        return getModifier(stack).map(modifier -> modifier.getEffects(type)).orElseGet(Stream::empty);
+    public static <T extends ModifierEffect> Stream<T> getEffects(DataComponentGetter components, Class<T> type) {
+        return getModifier(components).map(modifier -> modifier.getEffects(type)).orElseGet(Stream::empty);
     }
 
-    public static boolean hasEffect(ItemStack stack, Class<? extends ModifierEffect> type) {
-        return getModifier(stack).map(modifier -> modifier.hasEffect(type)).orElse(false);
+    public static boolean hasEffect(DataComponentGetter components, Class<? extends ModifierEffect> type) {
+        return getModifier(components).map(modifier -> modifier.hasEffect(type)).orElse(false);
     }
 }

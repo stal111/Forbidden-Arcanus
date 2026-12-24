@@ -12,4 +12,5 @@ public class ModifierEffects {
     public static final RegistryHelper<MapCodec<? extends ModifierEffect>> HELPER = ForbiddenArcanus.REGISTRY_MANAGER.getHelper(FARegistries.ITEM_MODIFIER_EFFECT);
 
     public static final Supplier<MapCodec<UnbreakableEffect>> UNBREAKABLE = HELPER.register("unbreakable", () -> UnbreakableEffect.CODEC);
+    public static final Supplier<MapCodec<AutoSmeltEffect>> AUTO_SMELT = HELPER.register("auto_smelt", () -> AutoSmeltEffect.CODEC);
 }

@@ -84,6 +84,13 @@ class ModItemTagsProvider(context: DataProviderContext.Server) : DataForgeItemTa
         this.tag(ModTags.Items.SOULBOUND_INCOMPATIBLE)
 
         this.tag(ModTags.Items.SOULBOUND_APPLICABLE).addTags(Tags.Items.TOOLS, Tags.Items.ARMORS)
+        this.tag(ModTags.Items.HARVESTING_TOOLS).addTags(
+            ItemTags.PICKAXES,
+            ItemTags.AXES,
+            ItemTags.SHOVELS,
+            ItemTags.HOES,
+            ModTags.Items.BLACKSMITH_GAVEL
+        )
 
         this.tag(ItemTags.STONE_TOOL_MATERIALS).add(ModBlocks.DARKSTONE.itemEntry!!.key())
         this.tag(ItemTags.STONE_CRAFTING_MATERIALS).add(ModBlocks.DARKSTONE.itemEntry!!.key())

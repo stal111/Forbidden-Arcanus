@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus
 import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier.DisplaySettings
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.AutoSmeltEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.UnbreakableEffect
 import com.stal111.forbidden_arcanus.util.ModTags
@@ -33,6 +34,7 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
                 .any<DataComponentType<*>>(DataComponents.MAX_DAMAGE)
                 .any<DataComponentType<*>>(DataComponents.DAMAGE).build()
         ).build()
+        val harvestingToolPredicate = ItemPredicate.Builder.item().of(itemsGetter, ModTags.Items.HARVESTING_TOOLS).build()
         val isToolPredicate = ItemPredicate.Builder.item().withComponents(
             DataComponentMatchers.Builder.components()
                 .any<DataComponentType<*>>(DataComponents.TOOL)
@@ -53,10 +55,11 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
         )
         context.registerModifier(
             BuiltInItemModifiers.FIERY,
-            isToolPredicate,
+            harvestingToolPredicate,
             ModTags.Items.FIERY_INCOMPATIBLE,
             ModTags.Enchantments.FIERY_INCOMPATIBLE,
             ForbiddenArcanus.identifier("fiery/fiery"),
+            AutoSmeltEffect.INSTANCE,
         )
         context.registerModifier(
             BuiltInItemModifiers.MAGNETIZED,
