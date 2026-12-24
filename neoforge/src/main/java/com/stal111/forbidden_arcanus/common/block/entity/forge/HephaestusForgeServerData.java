@@ -30,6 +30,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -125,7 +126,7 @@ public class HephaestusForgeServerData {
         Holder<Ritual> validRitual = level.registryAccess().lookupOrThrow(FARegistries.RITUAL)
                 .listElements()
                 .filter(ritual -> ritual.value().canStart(state, context))
-                .findFirst()
+                .max(Comparator.comparingInt(ritual -> ritual.value().requirements().enhancers().size()))
                 .orElse(null);
 
         sharedData.setValidRitual(validRitual);

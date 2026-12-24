@@ -11,11 +11,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 
+import java.util.Comparator;
 import java.util.Optional;
-import java.util.function.Supplier;
 
 public class MeltingSlot {
 
@@ -23,8 +21,6 @@ public class MeltingSlot {
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("cooking_time").forGetter(MeltingSlot::getCookingTime),
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("total_time").forGetter(MeltingSlot::getTotalTime)
     ).apply(instance, MeltingSlot::new));
-
-    private final RecipeManager.CachedCheck<ClibanoMeltingRecipeInput, ClibanoMeltingRecipe> quickCheck = RecipeManager.createCheck(ModRecipeTypes.CLIBANO_MELTING.get());
 
     private int cookingTime;
     private int totalTime;
@@ -62,7 +58,10 @@ public class MeltingSlot {
     }
 
     public Optional<ClibanoMeltingRecipe> findRecipe(ServerLevel level, ItemStack stack, EnhancerResourceHandler enhancers) {
-        return this.quickCheck.getRecipeFor(new ClibanoMeltingRecipeInput(stack, enhancers.getEnhancers()), level).map(RecipeHolder::value);
+        return level.recipeAccess().recipeMap()
+                .getRecipesFor(ModRecipeTypes.CLIBANO_MELTING.get(), new ClibanoMeltingRecipeInput(stack, enhancers.getEnhancers()), level)
+                .map(RecipeHolder::value)
+                .max(Comparator.comparingInt(recipe -> recipe.enhancers().size()));
     }
 
     public void updateRecipe(ServerLevel level, ItemStack stack, MaterialStorage storage, EnhancerResourceHandler enhancers, ClibanoFireType fireType, boolean resetProgress) {
