@@ -11,7 +11,6 @@ import com.stal111.forbidden_arcanus.common.block.entity.transfer.EssenceInputRe
 import com.stal111.forbidden_arcanus.common.block.pedestal.effect.PedestalEffectTrigger;
 import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.core.init.ModParticles;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.BlockPos;
@@ -139,7 +138,6 @@ public class HephaestusForgeServerData {
             LootContext context = EnhancerHelper.createContext(level, pos);
             sharedData.removeEssences(ritual.value().requirements().getEffectiveEssences(this.enhancerInventory.getEnhancers(), context));
             this.enhancerInventory.applyReplacements(
-                    EnhancerTarget.HEPHAESTUS_FORGE,
                     context,
                     overflow -> Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, overflow)
             );

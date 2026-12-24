@@ -54,14 +54,12 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
         return new EnhancerDefinition(description, BuiltInRegistries.ITEM.wrapAsHolder(item), List.of(effects));
     }
 
-    public Stream<EnhancerEffect> getEffects(EnhancerTarget target, LootContext context) {
-        return this.effects.stream()
-                .flatMap(effect -> effect.resolve(context))
-                .filter(effect -> effect.target() == target);
+    public Stream<EnhancerEffect> getEffects(LootContext context) {
+        return this.effects.stream().flatMap(effect -> effect.resolve(context));
     }
 
-    public <T> Stream<T> getEffects(EnhancerTarget target, LootContext context, Class<T> type) {
-        return this.getEffects(target, context)
+    public <T> Stream<T> getEffects(LootContext context, Class<T> type) {
+        return this.getEffects(context)
                 .filter(type::isInstance)
                 .map(type::cast);
     }

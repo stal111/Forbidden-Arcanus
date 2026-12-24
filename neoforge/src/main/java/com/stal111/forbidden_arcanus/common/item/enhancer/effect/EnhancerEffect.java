@@ -2,7 +2,6 @@ package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
@@ -18,9 +17,8 @@ import java.util.stream.Stream;
 public interface EnhancerEffect extends Validatable {
 
     Codec<EnhancerEffect> CODEC = FARegistries.ENHANCER_EFFECT_REGISTRY.byNameCodec().dispatch(EnhancerEffect::codec, Function.identity());
-    MapCodec<? extends EnhancerEffect> codec();
 
-    EnhancerTarget target();
+    MapCodec<? extends EnhancerEffect> codec();
 
     default Stream<EnhancerEffect> resolve(LootContext context) {
         return Stream.of(this);

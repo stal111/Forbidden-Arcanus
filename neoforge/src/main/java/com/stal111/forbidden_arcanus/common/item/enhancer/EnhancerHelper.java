@@ -49,7 +49,7 @@ public class EnhancerHelper {
         return Optional.ofNullable(stack.get(ModDataComponents.ENHANCER));
     }
 
-    public static <T> Stream<T> getEffects(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context, Class<T> type) {
-        return enhancers.stream().flatMap(holder -> holder.value().getEffects(target, context, type));
+    public static <T> Stream<T> getEffects(HolderSet<EnhancerDefinition> enhancers, LootContext context, Class<T> type) {
+        return enhancers.stream().flatMap(holder -> holder.value().getEffects(context, type));
     }
 }

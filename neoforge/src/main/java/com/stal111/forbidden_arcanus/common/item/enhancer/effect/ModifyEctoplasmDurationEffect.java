@@ -1,7 +1,6 @@
 package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 
 import com.mojang.serialization.MapCodec;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.util.IntModifier;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 
@@ -15,11 +14,6 @@ public record ModifyEctoplasmDurationEffect(IntModifier modifier) implements Enh
     @Override
     public MapCodec<? extends EnhancerEffect> codec() {
         return CODEC;
-    }
-
-    @Override
-    public EnhancerTarget target() {
-        return EnhancerTarget.CLIBANO;
     }
 
     @Override

@@ -2,7 +2,6 @@ package com.stal111.forbidden_arcanus.common.block.entity.transfer;
 
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ReplaceEnhancerEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -76,7 +75,7 @@ public class EnhancerResourceHandler extends ItemStacksResourceHandler {
         return this.enhancers;
     }
 
-    public void applyReplacements(EnhancerTarget target, LootContext context, Consumer<ItemStack> onOverflow) {
+    public void applyReplacements(LootContext context, Consumer<ItemStack> onOverflow) {
         for (int i = 0; i < this.size(); i++) {
             Optional<EnhancerDefinition> enhancer = EnhancerHelper.getEnhancer(this.stacks.get(i));
 
@@ -85,7 +84,7 @@ public class EnhancerResourceHandler extends ItemStacksResourceHandler {
             }
 
             Optional<ReplaceEnhancerEffect> replacement = enhancer.get()
-                    .getEffects(target, context, ReplaceEnhancerEffect.class)
+                    .getEffects(context, ReplaceEnhancerEffect.class)
                     .findFirst();
 
             if (replacement.isPresent()) {

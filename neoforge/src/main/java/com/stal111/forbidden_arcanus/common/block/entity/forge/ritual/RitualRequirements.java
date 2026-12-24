@@ -8,7 +8,6 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
 import com.stal111.forbidden_arcanus.common.essence.EssenceSet;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -46,7 +45,7 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
     }
 
     public EssenceSet getEffectiveEssences(HolderSet<EnhancerDefinition> enhancers, LootContext context) {
-        List<EssenceModifier> modifiers = EnhancerHelper.getEffects(enhancers, EnhancerTarget.HEPHAESTUS_FORGE, context, EssenceModifier.class).toList();
+        List<EssenceModifier> modifiers = EnhancerHelper.getEffects(enhancers, context, EssenceModifier.class).toList();
 
         return this.essences.applyModifiers(modifiers, context);
     }

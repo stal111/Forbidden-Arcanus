@@ -2,7 +2,6 @@ package com.stal111.forbidden_arcanus.common.item.enhancer.effect;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -30,10 +29,5 @@ public record ReplaceEnhancerEffect(Optional<ItemStackTemplate> replacement) imp
     @Override
     public MapCodec<? extends EnhancerEffect> codec() {
         return CODEC;
-    }
-
-    @Override
-    public EnhancerTarget target() {
-        return EnhancerTarget.HEPHAESTUS_FORGE;
     }
 }
