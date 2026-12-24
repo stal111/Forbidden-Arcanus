@@ -46,7 +46,7 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
     }
 
     public EssenceSet getEffectiveEssences(HolderSet<EnhancerDefinition> enhancers, LootContext context) {
-        List<EssenceModifier> modifiers = EnhancerHelper.getEssenceModifiers(enhancers, EnhancerTarget.HEPHAESTUS_FORGE, context);
+        List<EssenceModifier> modifiers = EnhancerHelper.getEffects(enhancers, EnhancerTarget.HEPHAESTUS_FORGE, context, EssenceModifier.class).toList();
 
         return this.essences.applyModifiers(modifiers, context);
     }

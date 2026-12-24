@@ -111,7 +111,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(stack, INPUT_SLOT_START, INPUT_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (EnhancerHelper.getEnhancer(stack).isPresent()) {
+        } else if (EnhancerHelper.isEnhancer(stack)) {
             if (!this.moveItemStackTo(stack, ENHANCER_SLOT_START, ENHANCER_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }

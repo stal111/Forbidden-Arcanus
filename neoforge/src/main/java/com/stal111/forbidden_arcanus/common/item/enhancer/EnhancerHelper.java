@@ -1,7 +1,5 @@
 package com.stal111.forbidden_arcanus.common.item.enhancer;
 
-import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
-import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyEctoplasmDurationEffect;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -14,8 +12,8 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * @author stal111
@@ -39,6 +37,10 @@ public class EnhancerHelper {
         return new LootContext.Builder(params).create(Optional.empty());
     }
 
+    public static boolean isEnhancer(ItemStack stack) {
+        return stack.has(ModDataComponents.ENHANCER);
+    }
+
     public static Optional<EnhancerDefinition> getEnhancer(ItemStack stack) {
         return getEnhancerHolder(stack).map(Holder::value);
     }
@@ -47,27 +49,7 @@ public class EnhancerHelper {
         return Optional.ofNullable(stack.get(ModDataComponents.ENHANCER));
     }
 
-    public static List<EssenceModifier> getEssenceModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context) {
-        return enhancers.stream()
-                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target, context))
-                .filter(effect -> effect instanceof EssenceModifier)
-                .map(effect -> (EssenceModifier) effect)
-                .toList();
-    }
-
-    public static List<ModifyEctoplasmDurationEffect> getSoulDurationModifiers(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context) {
-        return enhancers.stream()
-                .flatMap(enhancerDefinition -> enhancerDefinition.value().getEffects(target, context))
-                .filter(effect -> effect instanceof ModifyEctoplasmDurationEffect)
-                .map(effect -> (ModifyEctoplasmDurationEffect) effect)
-                .toList();
-    }
-
-    public static int getModifiedEctoplasmDuration(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context, int base) {
-        int current = base;
-        for (ModifyEctoplasmDurationEffect effect : getSoulDurationModifiers(enhancers, target, context)) {
-            current = effect.modifier().apply(current, context);
-        }
-        return current;
+    public static <T> Stream<T> getEffects(HolderSet<EnhancerDefinition> enhancers, EnhancerTarget target, LootContext context, Class<T> type) {
+        return enhancers.stream().flatMap(holder -> holder.value().getEffects(target, context, type));
     }
 }

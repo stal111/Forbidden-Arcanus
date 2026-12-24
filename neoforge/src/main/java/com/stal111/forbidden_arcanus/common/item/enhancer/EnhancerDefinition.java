@@ -55,4 +55,10 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
                 .flatMap(effect -> effect.resolve(context))
                 .filter(effect -> effect.target() == target);
     }
+
+    public <T> Stream<T> getEffects(EnhancerTarget target, LootContext context, Class<T> type) {
+        return this.getEffects(target, context)
+                .filter(type::isInstance)
+                .map(type::cast);
+    }
 }

@@ -85,9 +85,7 @@ public class EnhancerResourceHandler extends ItemStacksResourceHandler {
             }
 
             Optional<ReplaceEnhancerEffect> replacement = enhancer.get()
-                    .getEffects(target, context)
-                    .filter(ReplaceEnhancerEffect.class::isInstance)
-                    .map(ReplaceEnhancerEffect.class::cast)
+                    .getEffects(target, context, ReplaceEnhancerEffect.class)
                     .findFirst();
 
             if (replacement.isPresent()) {

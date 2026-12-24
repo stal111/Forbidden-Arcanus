@@ -112,7 +112,7 @@ public class HephaestusForgeMenu extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(stack, essenceSlot, essenceSlot + 1, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (EnhancerHelper.getEnhancer(stack).isPresent()) {
+            } else if (EnhancerHelper.isEnhancer(stack)) {
                 int unlockedEnhancerSlots = Math.min(this.getTier().getAsInt(), ENHANCER_SLOT_COUNT);
 
                 if (!this.moveItemStackTo(stack, ENHANCER_SLOT_START, unlockedEnhancerSlots, false)) {

@@ -72,7 +72,7 @@ public class HephaestusForgeScreen extends AbstractContainerScreen<HephaestusFor
     private Tooltip createEnhancerSlotTooltip(Slot slot) {
         ItemStack carried = this.menu.getCarried();
 
-        if (EnhancerHelper.getEnhancer(carried).isPresent() && !slot.mayPlace(carried)) {
+        if (EnhancerHelper.isEnhancer(carried) && !slot.mayPlace(carried)) {
             return DUPLICATE_ENHANCER_TOOLTIP;
         }
 

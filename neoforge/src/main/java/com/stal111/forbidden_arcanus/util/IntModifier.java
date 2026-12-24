@@ -10,6 +10,9 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
+import java.util.Comparator;
+import java.util.stream.Stream;
+
 public sealed interface IntModifier {
 
     MapCodec<IntModifier> MAP_CODEC = Type.CODEC.dispatchMap("operation", IntModifier::type, Type::codec);
@@ -17,6 +20,16 @@ public sealed interface IntModifier {
     int apply(int base, LootContext context);
 
     Type type();
+
+    static int applyAll(int base, Stream<IntModifier> modifiers, LootContext context) {
+        int value = base;
+
+        for (IntModifier modifier : modifiers.sorted(Comparator.comparing(IntModifier::type)).toList()) {
+            value = modifier.apply(value, context);
+        }
+
+        return value;
+    }
 
     static Add add(int value) {
         return new Add(ContextIntProviders.exactly(value));

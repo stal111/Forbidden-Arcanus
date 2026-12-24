@@ -134,7 +134,7 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         if (this.menu.isEnhancerSlot(slot)) {
             ItemStack carried = this.menu.getCarried();
 
-            if (EnhancerHelper.getEnhancer(carried).isPresent() && !slot.mayPlace(carried)) {
+            if (EnhancerHelper.isEnhancer(carried) && !slot.mayPlace(carried)) {
                 return DUPLICATE_ENHANCER_TOOLTIP;
             }
         }

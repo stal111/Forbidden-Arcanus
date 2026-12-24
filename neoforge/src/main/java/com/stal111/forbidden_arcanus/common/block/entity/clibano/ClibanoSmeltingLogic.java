@@ -8,6 +8,8 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.essence.storage.SingleEssenceAccess;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
+import com.stal111.forbidden_arcanus.common.item.enhancer.effect.ModifyEctoplasmDurationEffect;
+import com.stal111.forbidden_arcanus.util.IntModifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -27,6 +29,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
+import java.util.stream.Stream;
 
 public class ClibanoSmeltingLogic implements ValueIOSerializable {
 
@@ -119,8 +122,11 @@ public class ClibanoSmeltingLogic implements ValueIOSerializable {
         return new TickResult(changed, appearanceChanged);
     }
 
-    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerSupplier, LootContext context) {
-        return EnhancerHelper.getModifiedEctoplasmDuration(enhancerSupplier.getEnhancers(), EnhancerTarget.CLIBANO, context, ECTOPLASM_DURATION);
+    public static int getEctoplasmDuration(EnhancerResourceHandler enhancerHandler, LootContext context) {
+        Stream<IntModifier> modifiers = EnhancerHelper.getEffects(enhancerHandler.getEnhancers(), EnhancerTarget.CLIBANO, context, ModifyEctoplasmDurationEffect.class)
+                .map(ModifyEctoplasmDurationEffect::modifier);
+
+        return Math.max(1, IntModifier.applyAll(ECTOPLASM_DURATION, modifiers, context));
     }
 
     private boolean tryConsumeFuel(ToIntFunction<ItemStack> burnDurationLookup) {
