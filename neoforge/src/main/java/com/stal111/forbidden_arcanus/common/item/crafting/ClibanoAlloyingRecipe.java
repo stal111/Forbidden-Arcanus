@@ -3,12 +3,9 @@ package com.stal111.forbidden_arcanus.common.item.crafting;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial;
-import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.RitualRequirements;
 import com.stal111.forbidden_arcanus.common.item.crafting.input.ClibanoAlloyingRecipeInput;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
-import com.stal111.forbidden_arcanus.core.registry.FARegistries;
-import net.minecraft.core.HolderSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -22,14 +19,14 @@ import java.util.List;
 
 public record ClibanoAlloyingRecipe(
         List<MoltenMaterial> requiredMaterials,
-        HolderSet<EnhancerDefinition> enhancers,
+        EnhancerRequirement enhancers,
         ItemStackTemplate result,
         int duration
 ) implements Recipe<ClibanoAlloyingRecipeInput> {
 
     private static final MapCodec<ClibanoAlloyingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             MoltenMaterial.CODEC.listOf().fieldOf("required_materials").forGetter(recipe -> recipe.requiredMaterials),
-            EnhancerDefinition.LIST_CODEC.optionalFieldOf("enhancers", HolderSet.empty()).forGetter(recipe -> recipe.enhancers),
+            EnhancerRequirement.CODEC.optionalFieldOf("enhancers", EnhancerRequirement.NONE).forGetter(recipe -> recipe.enhancers),
             ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
             ExtraCodecs.POSITIVE_INT.fieldOf("duration").forGetter(recipe -> recipe.duration)
     ).apply(instance, ClibanoAlloyingRecipe::new));
@@ -37,7 +34,7 @@ public record ClibanoAlloyingRecipe(
     public static final StreamCodec<RegistryFriendlyByteBuf, ClibanoAlloyingRecipe> STREAM_CODEC = StreamCodec.composite(
             MoltenMaterial.STREAM_CODEC.apply(ByteBufCodecs.list()),
             ClibanoAlloyingRecipe::requiredMaterials,
-            ByteBufCodecs.holderSet(FARegistries.ENHANCER_DEFINITION),
+            EnhancerRequirement.STREAM_CODEC,
             ClibanoAlloyingRecipe::enhancers,
             ItemStackTemplate.STREAM_CODEC,
             ClibanoAlloyingRecipe::result,
@@ -50,7 +47,7 @@ public record ClibanoAlloyingRecipe(
 
     @Override
     public boolean matches(ClibanoAlloyingRecipeInput input, Level level) {
-        if (!this.enhancers.stream().allMatch(input.enhancers()::contains)) {
+        if (!this.enhancers.matches(input.enhancers())) {
             return false;
         }
         for (MoltenMaterial requiredMaterial : this.requiredMaterials) {

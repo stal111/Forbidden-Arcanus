@@ -3,9 +3,8 @@ package com.stal111.forbidden_arcanus.common.integration.hephaestus_forge;
 import com.google.common.collect.ImmutableList;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.Ritual;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.RitualInput;
-import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.RitualRequirements;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.result.RitualResult;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -17,8 +16,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -107,12 +104,10 @@ public abstract class HephaestusForgeCategory<T extends RitualResult> implements
         }
     }
 
-    private void addEnhancers(@NotNull IRecipeLayoutBuilder builder, HolderSet<EnhancerDefinition> enhancers) {
+    private void addEnhancers(@NotNull IRecipeLayoutBuilder builder, EnhancerRequirement enhancers) {
         for (int i = 0; i < enhancers.size(); i++) {
-            Holder<EnhancerDefinition> enhancer = enhancers.get(i);
-
             builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, ENHANCER_POSITION.firstInt(), ENHANCER_POSITION.secondInt() + i * ENHANCER_Y_OFFSET)
-                    .add(enhancer.value().displayItem().value().getDefaultInstance());
+                    .add(enhancers.get(i).value().displayItem().value().getDefaultInstance());
         }
     }
 

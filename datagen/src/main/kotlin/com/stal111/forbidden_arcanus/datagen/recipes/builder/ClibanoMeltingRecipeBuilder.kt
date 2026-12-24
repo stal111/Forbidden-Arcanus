@@ -4,8 +4,8 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoCookingT
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.MoltenMaterial
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement
 import net.minecraft.core.Holder
-import net.minecraft.core.HolderSet
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
@@ -33,6 +33,6 @@ class ClibanoMeltingRecipeBuilder(
         this.ingredient,
         this.result,
         ClibanoCookingTimes.of(this.cookingTime),
-        if (enhancers.isEmpty()) HolderSet.empty() else HolderSet.direct(enhancers),
+        EnhancerRequirement.allOf(enhancers),
     )
 }

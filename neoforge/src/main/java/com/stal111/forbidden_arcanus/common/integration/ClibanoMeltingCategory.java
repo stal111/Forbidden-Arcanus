@@ -5,7 +5,7 @@ import com.stal111.forbidden_arcanus.client.gui.components.clibano.MaterialSlot;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoMeltingRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.display.ClibanoRecipeDisplay;
-import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -23,7 +23,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -94,9 +93,10 @@ public class ClibanoMeltingCategory implements IRecipeCategory<ClibanoMeltingRec
                 tooltip.add(MaterialSlot.getAmountComponent(display.resultMaterial()));
             });
 
-            for (int i = 0; i < recipe.enhancers().size(); i++) {
-                Holder<EnhancerDefinition> enhancer = recipe.enhancers().get(i);
-                builder.addInputSlot(14, 21 + (34 * i)).add(enhancer.value().displayItem().value());
+            EnhancerRequirement enhancers = recipe.enhancers();
+
+            for (int i = 0; i < enhancers.size(); i++) {
+                builder.addInputSlot(14, 21 + (34 * i)).add(enhancers.get(i).value().displayItem().value());
             }
         }
     }

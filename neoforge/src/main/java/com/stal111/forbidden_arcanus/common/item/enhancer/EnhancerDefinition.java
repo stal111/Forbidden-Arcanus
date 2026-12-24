@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.EnhancerEffect;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -39,7 +38,6 @@ public record EnhancerDefinition(Map<EnhancerTarget, Component> description, Hol
     ).apply(instance, EnhancerDefinition::new));
 
     public static final Codec<Holder<EnhancerDefinition>> CODEC = RegistryCodecs.holder(FARegistries.ENHANCER_DEFINITION, DIRECT_CODEC);
-    public static final Codec<HolderSet<EnhancerDefinition>> LIST_CODEC = RegistryCodecs.holderSet(FARegistries.ENHANCER_DEFINITION, DIRECT_CODEC);
 
     public static final Codec<EnhancerDefinition> NETWORK_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.simpleMap(EnhancerTarget.CODEC, ComponentSerialization.CODEC, StringRepresentable.keys(EnhancerTarget.values())).fieldOf("description").forGetter(EnhancerDefinition::description),

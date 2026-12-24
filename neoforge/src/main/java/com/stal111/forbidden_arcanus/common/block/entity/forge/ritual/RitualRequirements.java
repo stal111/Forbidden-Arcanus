@@ -8,6 +8,7 @@ import com.stal111.forbidden_arcanus.common.essence.EssenceModifier;
 import com.stal111.forbidden_arcanus.common.essence.EssenceSet;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerRequirement;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -18,14 +19,14 @@ import java.util.List;
  * @author stal111
  * @since 2023-04-29
  */
-public record RitualRequirements(EssenceSet essences, TierPredicate tier, HolderSet<EnhancerDefinition> enhancers) {
+public record RitualRequirements(EssenceSet essences, TierPredicate tier, EnhancerRequirement enhancers) {
 
-    public static final RitualRequirements NONE = new RitualRequirements(EssenceSet.EMPTY, TierPredicate.ANY, HolderSet.empty());
+    public static final RitualRequirements NONE = new RitualRequirements(EssenceSet.EMPTY, TierPredicate.ANY, EnhancerRequirement.NONE);
 
     public static final MapCodec<RitualRequirements> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             EssenceSet.CODEC.fieldOf("essences").forGetter(RitualRequirements::essences),
             TierPredicate.CODEC.forGetter(RitualRequirements::tier),
-            EnhancerDefinition.LIST_CODEC.optionalFieldOf("enhancers", HolderSet.empty()).forGetter(RitualRequirements::enhancers)
+            EnhancerRequirement.CODEC.optionalFieldOf("enhancers", EnhancerRequirement.NONE).forGetter(RitualRequirements::enhancers)
     ).apply(instance, RitualRequirements::new));
 
     public static RitualRequirements.Builder builder(EssenceSet essences) {
@@ -37,7 +38,7 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
             return false;
         }
 
-        if (!this.enhancers.stream().allMatch(enhancers::contains)) {
+        if (!this.enhancers.matches(enhancers)) {
             return false;
         }
 
@@ -53,7 +54,7 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
     public static class Builder {
         private final EssenceSet essences;
         private TierPredicate tier = TierPredicate.ANY;
-        private HolderSet<EnhancerDefinition> enhancers = HolderSet.empty();
+        private EnhancerRequirement enhancers = EnhancerRequirement.NONE;
 
         private Builder(EssenceSet essences) {
             this.essences = essences;
@@ -65,11 +66,11 @@ public record RitualRequirements(EssenceSet essences, TierPredicate tier, Holder
         }
 
         public Builder enhancer(Holder<EnhancerDefinition> enhancer) {
-            this.enhancers = HolderSet.direct(enhancer);
+            this.enhancers = EnhancerRequirement.of(enhancer);
             return this;
         }
 
-        public Builder enhancers(HolderSet<EnhancerDefinition> enhancers) {
+        public Builder enhancers(EnhancerRequirement enhancers) {
             this.enhancers = enhancers;
             return this;
         }
