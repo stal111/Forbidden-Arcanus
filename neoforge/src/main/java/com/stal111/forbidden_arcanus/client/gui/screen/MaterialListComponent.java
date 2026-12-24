@@ -9,6 +9,7 @@ import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.Molten
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.material.SelectedSlotState;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoAlloyingRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.cache.ClientRecipeCache;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -19,12 +20,14 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class MaterialListComponent implements Renderable, GuiEventListener, NarratableEntry {
 
@@ -57,10 +60,12 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
     private boolean focused;
 
     private final MaterialStorage materialStorage;
+    private final Supplier<HolderSet<EnhancerDefinition>> enhancersSupplier;
 
-    public MaterialListComponent(MaterialStorage materialStorage, SelectedSlotState selectedSlotState) {
+    public MaterialListComponent(MaterialStorage materialStorage, SelectedSlotState selectedSlotState, Supplier<HolderSet<EnhancerDefinition>> enhancersSupplier) {
         this.materialStorage = materialStorage;
         this.selectedSlotState = selectedSlotState;
+        this.enhancersSupplier = enhancersSupplier;
     }
 
     public void init(Minecraft minecraft, int xOrigin, int yOrigin) {
@@ -112,7 +117,8 @@ public class MaterialListComponent implements Renderable, GuiEventListener, Narr
                     this.xOrigin + 12 + (this.slots.size() % 4) * 26,
                     this.yOrigin + 35 + (this.slots.size() / 4) * 36 - this.scrollAmount,
                     Component.empty(),
-                    this.selectedSlotState
+                    this.selectedSlotState,
+                    this.enhancersSupplier
             ));
         }
     }

@@ -14,10 +14,12 @@ import com.stal111.forbidden_arcanus.common.essence.source.EssenceSource;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorage;
 import com.stal111.forbidden_arcanus.common.essence.storage.EssenceStorages;
 import com.stal111.forbidden_arcanus.common.item.crafting.FARecipePropertySets;
+import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.network.clientbound.SyncClibanoMaterialsPayload;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
 import com.stal111.forbidden_arcanus.core.init.other.ModMenuTypes;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -52,6 +54,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
     private final @Nullable ServerPlayer serverPlayer;
     private final MaterialStorage materialStorage;
     private final SelectedSlotState selectedSlotState;
+    private final EnhancerResourceHandler enhancerInventory;
     private final RecipePropertySet acceptedInputs;
 
     private final ContainerData data;
@@ -68,6 +71,7 @@ public class ClibanoMenu extends AbstractContainerMenu {
         this.materialStorage = materialStorage;
         this.lastSyncedMaterialRevision = materialStorage.getRevision();
         this.selectedSlotState = selectedSlotState;
+        this.enhancerInventory = enhancerInventory;
         this.acceptedInputs = playerInventory.player.level().recipeAccess().propertySet(FARecipePropertySets.CLIBANO_MELTING_INPUT);
 
         checkContainerDataCount(data, ClibanoMainBlockEntity.DATA_COUNT);
@@ -243,5 +247,9 @@ public class ClibanoMenu extends AbstractContainerMenu {
 
     public EssenceStorage getEssenceStorage() {
         return EssenceStorages.CLIBANO_ECTOPLASM_EMPTY.setAmount(this.data.get(ClibanoMainBlockEntity.DATA_ECTOPLASM_AMOUNT));
+    }
+
+    public HolderSet<EnhancerDefinition> getEnhancers() {
+        return this.enhancerInventory.getEnhancers();
     }
 }

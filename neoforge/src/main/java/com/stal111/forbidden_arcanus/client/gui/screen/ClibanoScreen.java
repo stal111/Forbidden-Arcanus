@@ -51,7 +51,7 @@ public class ClibanoScreen extends AbstractContainerScreen<ClibanoMenu> {
         this.titleLabelY -= 2;
         this.inventoryLabelY += 2;
 
-        this.materialList = new MaterialListComponent(menu.getStoredMaterials(), menu.getSelectedMaterialState());
+        this.materialList = new MaterialListComponent(menu.getStoredMaterials(), menu.getSelectedMaterialState(), menu::getEnhancers);
     }
 
     @Override
