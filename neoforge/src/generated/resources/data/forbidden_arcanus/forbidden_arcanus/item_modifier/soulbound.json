@@ -5,6 +5,11 @@
     },
     "texture": "forbidden_arcanus:soulbound/soulbound"
   },
+  "effects": [
+    {
+      "type": "forbidden_arcanus:keep_on_death"
+    }
+  ],
   "incompatible_enchantments": "#forbidden_arcanus:modifier/soulbound_incompatible",
   "incompatible_items": "#forbidden_arcanus:modifier/soulbound_incompatible",
   "predicate": {

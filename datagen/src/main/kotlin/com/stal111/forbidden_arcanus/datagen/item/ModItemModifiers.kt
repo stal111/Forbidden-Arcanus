@@ -4,6 +4,7 @@ import com.stal111.forbidden_arcanus.ForbiddenArcanus
 import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier.DisplaySettings
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.AreaMiningEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.AutoSmeltEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.FluidMiningSpeedEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ItemMagnetEffect
@@ -41,11 +42,6 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
                 .any<DataComponentType<*>>(DataComponents.DAMAGE).build()
         ).build()
         val harvestingToolPredicate = ItemPredicate.Builder.item().of(itemsGetter, ModTags.Items.HARVESTING_TOOLS).build()
-        val isToolPredicate = ItemPredicate.Builder.item().withComponents(
-            DataComponentMatchers.Builder.components()
-                .any<DataComponentType<*>>(DataComponents.TOOL)
-                .build()
-        ).build()
         val magnetizedPredicate = ItemPredicate.Builder.item().of(itemsGetter, ItemTags.FOOT_ARMOR).build()
         val aquaticPredicate = ItemPredicate.Builder.item().of(itemsGetter, ItemTags.HEAD_ARMOR).build()
         val soulBoundPredicate =
@@ -77,10 +73,11 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
         )
         context.registerModifier(
             BuiltInItemModifiers.DEMOLISHING,
-            isToolPredicate,
+            harvestingToolPredicate,
             ModTags.Items.DEMOLISHING_INCOMPATIBLE,
             ModTags.Enchantments.DEMOLISHING_INCOMPATIBLE,
             ForbiddenArcanus.identifier("demolishing/demolishing"),
+            AreaMiningEffect.area3x3(),
         )
         context.registerModifier(
             BuiltInItemModifiers.AQUATIC,
