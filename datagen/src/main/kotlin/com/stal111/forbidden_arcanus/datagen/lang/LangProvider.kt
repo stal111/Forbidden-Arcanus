@@ -322,10 +322,10 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("item", "enhancer.divine_pact.hephaestus_forge", "Allows the creation of celestial items.")
         add("item", "enhancer.maledictus_pact.hephaestus_forge", "Allows the creation of cursed items.")
 
-        add("item", "smithing_template.darkstone_upgrade.additions_slot_description", "Add a modifier item")
-        add("item", "smithing_template.darkstone_upgrade.applies_to", "Equipment")
-        add("item", "smithing_template.darkstone_upgrade.base_slot_description", "Add armor, weapon, or tool")
-        add("item", "smithing_template.darkstone_upgrade.ingredients", "Modifier Item")
+        add("item", "smithing_template.item_modifier.additions_slot_description", "Add a modifier item")
+        add("item", "smithing_template.item_modifier.applies_to", "Equipment")
+        add("item", "smithing_template.item_modifier.base_slot_description", "Add armor, weapon, or tool")
+        add("item", "smithing_template.item_modifier.ingredients", "Modifier Item")
 
         add("item", "toggle_state", "(Right-Click to toggle)")
         add("item", "toggle_state.activated", "Activated")
