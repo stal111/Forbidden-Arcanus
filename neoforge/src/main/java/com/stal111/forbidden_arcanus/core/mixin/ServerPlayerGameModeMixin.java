@@ -9,6 +9,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayerGameMode;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -37,6 +38,8 @@ public abstract class ServerPlayerGameModeMixin {
     @Shadow private int gameTicks;
 
     @Shadow private int lastSentState;
+
+    @Shadow private GameType gameModeForPlayer;
 
     @Shadow public abstract boolean destroyBlock(BlockPos pos);
 
@@ -114,13 +117,27 @@ public abstract class ServerPlayerGameModeMixin {
                 if (this.forbiddenArcanus$getActiveAreaMiningEffect().isEmpty()) {
                     break;
                 }
-                if (effect.matchesBlock(centerState, this.level.getBlockState(targetPos))) {
+                if (this.forbiddenArcanus$canBreakNeighbor(targetPos) && effect.matchesBlock(this.level, targetPos, centerState, this.level.getBlockState(targetPos))) {
                     this.destroyBlock(targetPos);
                 }
             }
         } finally {
             this.forbiddenArcanus$breakingArea = false;
         }
+    }
+
+    @Unique
+    private boolean forbiddenArcanus$canBreakNeighbor(BlockPos targetPos) {
+        if (!this.level.getWorldBorder().isWithinBounds(targetPos)) {
+            return false;
+        }
+        if (this.level.getServer().isUnderSpawnProtection(this.level, targetPos, this.player)) {
+            return false;
+        }
+        if (!this.level.mayInteract(this.player, targetPos)) {
+            return false;
+        }
+        return !this.player.blockActionRestricted(this.level, targetPos, this.gameModeForPlayer);
     }
 
     @Unique

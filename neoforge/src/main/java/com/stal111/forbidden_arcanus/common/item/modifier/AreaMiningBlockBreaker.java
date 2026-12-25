@@ -80,13 +80,9 @@ public class AreaMiningBlockBreaker {
 
         return BlockPos.betweenClosedStream(corners.getFirst(), corners.getSecond())
                 .filter(candidatePos -> !candidatePos.equals(centerPos))
-                .filter(candidatePos -> effect.matchesBlock(centerState, level.getBlockState(candidatePos)))
+                .filter(candidatePos -> effect.matchesBlock(level, candidatePos, centerState, level.getBlockState(candidatePos)))
                 .map(BlockPos::immutable)
                 .toList();
-    }
-
-    public static Optional<AreaMiningBlockBreaker> get(Level level, Player player) {
-        return Optional.ofNullable(getBreakerMap(level).get(player.getUUID()));
     }
 
     public static void stop(Level level, Player player) {
@@ -97,12 +93,10 @@ public class AreaMiningBlockBreaker {
     }
 
     public static void clearServer() {
-        List.copyOf(ACTIVE_BREAKERS.values()).forEach(AreaMiningBlockBreaker::stop);
         ACTIVE_BREAKERS.clear();
     }
 
     public static void clearClient() {
-        List.copyOf(ACTIVE_CLIENT_BREAKERS.values()).forEach(AreaMiningBlockBreaker::stop);
         ACTIVE_CLIENT_BREAKERS.clear();
     }
 
@@ -131,7 +125,7 @@ public class AreaMiningBlockBreaker {
             Map.Entry<BlockPos, Integer> entry = iterator.next();
             BlockPos targetPos = entry.getKey();
 
-            if (!this.effect.matchesBlock(this.state, this.level.getBlockState(targetPos))) {
+            if (!this.effect.matchesBlock(this.level, targetPos, this.state, this.level.getBlockState(targetPos))) {
                 this.updateBreakingProgress(targetPos, -1);
                 iterator.remove();
             }

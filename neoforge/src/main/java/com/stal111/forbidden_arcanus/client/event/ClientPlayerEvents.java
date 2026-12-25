@@ -17,4 +17,9 @@ public class ClientPlayerEvents {
     public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         AreaMiningBlockBreaker.clearClient();
     }
+
+    @SubscribeEvent
+    public static void onClientPlayerClone(ClientPlayerNetworkEvent.Clone event) {
+        AreaMiningBlockBreaker.clearClient();
+    }
 }
