@@ -5,7 +5,10 @@ import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier
 import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier.DisplaySettings
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.AutoSmeltEffect
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.FluidMiningSpeedEffect
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ItemMagnetEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.PeriodicHealEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.UnbreakableEffect
 import com.stal111.forbidden_arcanus.util.ModTags
 import net.minecraft.advancements.predicates.DataComponentMatchers
@@ -20,8 +23,10 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.util.Util
+import net.minecraft.world.entity.EquipmentSlotGroup
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.enchantment.Enchantment
+import net.neoforged.neoforge.common.Tags
 import net.valhelsia.dataforge.RegistryDataProvider
 
 object ModItemModifiers : RegistryDataProvider<ItemModifier> {
@@ -67,6 +72,7 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
             ModTags.Items.MAGNETIZED_INCOMPATIBLE,
             ModTags.Enchantments.MAGNETIZED_INCOMPATIBLE,
             ForbiddenArcanus.identifier("magnetized/magnetized"),
+            ItemMagnetEffect.of(EquipmentSlotGroup.FEET, 2.5, 1.5),
         )
         context.registerModifier(
             BuiltInItemModifiers.DEMOLISHING,
@@ -81,6 +87,8 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
             ModTags.Items.AQUATIC_INCOMPATIBLE,
             ModTags.Enchantments.AQUATIC_INCOMPATIBLE,
             ForbiddenArcanus.identifier("aquatic/aquatic"),
+            PeriodicHealEffect.inFluid(EquipmentSlotGroup.HEAD, 2.0F, 100, Tags.Fluids.WATER),
+            FluidMiningSpeedEffect.fullSpeedIn(EquipmentSlotGroup.HEAD, Tags.Fluids.WATER),
         )
         context.registerModifier(
             BuiltInItemModifiers.SOULBOUND,

@@ -5,6 +5,20 @@
     },
     "texture": "forbidden_arcanus:aquatic/aquatic"
   },
+  "effects": [
+    {
+      "type": "forbidden_arcanus:periodic_heal",
+      "amount": 2.0,
+      "interval_ticks": 100,
+      "required_eye_fluid": "#c:water",
+      "slots": "head"
+    },
+    {
+      "type": "forbidden_arcanus:fluid_mining_speed",
+      "fluid": "#c:water",
+      "slots": "head"
+    }
+  ],
   "incompatible_enchantments": "#forbidden_arcanus:modifier/aquatic_incompatible",
   "incompatible_items": "#forbidden_arcanus:modifier/aquatic_incompatible",
   "predicate": {

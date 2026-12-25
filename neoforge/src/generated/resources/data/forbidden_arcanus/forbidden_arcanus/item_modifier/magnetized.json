@@ -5,6 +5,14 @@
     },
     "texture": "forbidden_arcanus:magnetized/magnetized"
   },
+  "effects": [
+    {
+      "type": "forbidden_arcanus:item_magnet",
+      "horizontal_range": 2.5,
+      "slots": "feet",
+      "vertical_range": 1.5
+    }
+  ],
   "incompatible_enchantments": "#forbidden_arcanus:modifier/magnetized_incompatible",
   "incompatible_items": "#forbidden_arcanus:modifier/magnetized_incompatible",
   "predicate": {
