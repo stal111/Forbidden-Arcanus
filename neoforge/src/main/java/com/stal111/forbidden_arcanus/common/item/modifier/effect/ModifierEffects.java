@@ -16,4 +16,5 @@ public class ModifierEffects {
     public static final Supplier<MapCodec<ItemMagnetEffect>> ITEM_MAGNET = HELPER.register("item_magnet", () -> ItemMagnetEffect.CODEC);
     public static final Supplier<MapCodec<PeriodicHealEffect>> PERIODIC_HEAL = HELPER.register("periodic_heal", () -> PeriodicHealEffect.CODEC);
     public static final Supplier<MapCodec<FluidMiningSpeedEffect>> FLUID_MINING_SPEED = HELPER.register("fluid_mining_speed", () -> FluidMiningSpeedEffect.CODEC);
+    public static final Supplier<MapCodec<KeepOnDeathEffect>> KEEP_ON_DEATH = HELPER.register("keep_on_death", () -> KeepOnDeathEffect.CODEC);
 }

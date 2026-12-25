@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -14,14 +13,20 @@ import java.util.List;
  */
 public record SoulboundInventory(List<Entry> entries) {
 
+    public static final SoulboundInventory EMPTY = new SoulboundInventory(List.of());
+
     public static final MapCodec<SoulboundInventory> CODEC = Entry.CODEC.listOf().fieldOf("soulbound_inventory").xmap(SoulboundInventory::new, SoulboundInventory::entries);
 
-    public static SoulboundInventory create() {
-        return new SoulboundInventory(new ArrayList<>());
+    public SoulboundInventory {
+        entries = List.copyOf(entries);
     }
 
-    public void add(int slot, ItemStack stack) {
-        this.entries.add(new Entry(slot, stack));
+    public static SoulboundInventory create() {
+        return EMPTY;
+    }
+
+    public static SoulboundInventory of(List<Entry> entries) {
+        return entries.isEmpty() ? EMPTY : new SoulboundInventory(entries);
     }
 
     public boolean isEmpty() {

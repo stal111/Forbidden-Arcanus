@@ -3,9 +3,9 @@ package com.stal111.forbidden_arcanus.common.event;
 import com.stal111.forbidden_arcanus.common.entity.attribute.FAAttributes;
 import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
 import com.stal111.forbidden_arcanus.common.item.component.PreventsDamage;
-import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers;
 import com.stal111.forbidden_arcanus.common.item.modifier.ModifierHelper;
 import com.stal111.forbidden_arcanus.common.item.modifier.SoulboundInventory;
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.KeepOnDeathEffect;
 import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.ModItems;
 import com.stal111.forbidden_arcanus.core.init.other.ModAttachmentTypes;
@@ -20,12 +20,17 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber
 public class EntityEvents {
@@ -54,22 +59,29 @@ public class EntityEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDeath(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            SoulboundInventory inventory = SoulboundInventory.create();
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
 
-            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-                ItemStack stack = player.getInventory().getItem(i);
+        if (player.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
+            return;
+        }
 
-                if (ModifierHelper.hasModifier(stack, player.level().holderOrThrow(BuiltInItemModifiers.SOULBOUND))) {
-                    inventory.add(i, stack);
+        List<SoulboundInventory.Entry> saved = new ArrayList<>();
 
-                    player.getInventory().setItem(i, ItemStack.EMPTY);
-                }
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+
+            if (!stack.isEmpty() && ModifierHelper.hasEffect(stack, KeepOnDeathEffect.class)) {
+                saved.add(new SoulboundInventory.Entry(i, stack.copy()));
+                player.getInventory().setItem(i, ItemStack.EMPTY);
             }
+        }
 
-            player.setData(ModAttachmentTypes.SOULBOUND_INVENTORY, inventory);
+        if (!saved.isEmpty()) {
+            player.setData(ModAttachmentTypes.SOULBOUND_INVENTORY, SoulboundInventory.of(saved));
         }
     }
 

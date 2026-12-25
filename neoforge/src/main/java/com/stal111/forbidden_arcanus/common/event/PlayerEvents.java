@@ -19,6 +19,7 @@ import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.other.ModAttachmentTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -181,11 +182,21 @@ public class PlayerEvents {
 
     @SubscribeEvent
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            SoulboundInventory inventory = player.getData(ModAttachmentTypes.SOULBOUND_INVENTORY);
+        if (!(event.getEntity() instanceof ServerPlayer player) || !player.hasData(ModAttachmentTypes.SOULBOUND_INVENTORY)) {
+            return;
+        }
 
-            for (SoulboundInventory.Entry entry : inventory.entries()) {
-                player.getInventory().setItem(entry.slot(), entry.stack());
+        SoulboundInventory inventory = player.getData(ModAttachmentTypes.SOULBOUND_INVENTORY);
+        player.removeData(ModAttachmentTypes.SOULBOUND_INVENTORY);
+
+        for (SoulboundInventory.Entry entry : inventory.entries()) {
+            ItemStack copy = entry.stack().copy();
+            int slot = entry.slot();
+
+            if (slot >= 0 && slot < player.getInventory().getContainerSize() && player.getInventory().getItem(slot).isEmpty()) {
+                player.getInventory().setItem(slot, copy);
+            } else {
+                player.getInventory().placeItemBackInInventory(copy, Prediction.SERVER_ONLY);
             }
         }
     }

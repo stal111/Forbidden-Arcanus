@@ -7,6 +7,7 @@ import com.stal111.forbidden_arcanus.common.item.modifier.ItemModifier.DisplaySe
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.AutoSmeltEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.FluidMiningSpeedEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ItemMagnetEffect
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.KeepOnDeathEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.PeriodicHealEffect
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.UnbreakableEffect
@@ -96,6 +97,7 @@ object ModItemModifiers : RegistryDataProvider<ItemModifier> {
             ModTags.Items.SOULBOUND_INCOMPATIBLE,
             ModTags.Enchantments.SOULBOUND_INCOMPATIBLE,
             ForbiddenArcanus.identifier("soulbound/soulbound"),
+            KeepOnDeathEffect.INSTANCE,
         )
     }
 
