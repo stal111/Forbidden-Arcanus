@@ -13,6 +13,7 @@ import com.stal111.forbidden_arcanus.common.item.modifier.ModifierHelper;
 import com.stal111.forbidden_arcanus.common.item.modifier.SoulboundInventory;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.FluidMiningSpeedEffect;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.ItemMagnetEffect;
+import com.stal111.forbidden_arcanus.common.item.modifier.effect.ModifierEffect;
 import com.stal111.forbidden_arcanus.common.item.modifier.effect.PeriodicHealEffect;
 import com.stal111.forbidden_arcanus.core.config.BlockConfig;
 import com.stal111.forbidden_arcanus.core.init.ModBlocks;
@@ -20,12 +21,10 @@ import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.other.ModAttachmentTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,6 +41,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+import java.util.Optional;
 
 /**
  * Player Events <br>
@@ -81,6 +83,7 @@ public class PlayerEvents {
 
         Entity vehicle = player.getVehicle();
         boolean canPickupItems = !player.isSpectator() && (vehicle == null || vehicle.isRemoved());
+        boolean canHeal = player.getHealth() < player.getMaxHealth();
 
         for (EquipmentSlot slot : EquipmentSlot.VALUES) {
             ItemStack stack = player.getItemBySlot(slot);
@@ -95,27 +98,33 @@ public class PlayerEvents {
                 continue;
             }
 
-            if (canPickupItems) {
-                modifier.getEffects(ItemMagnetEffect.class)
-                        .filter(effect -> effect.slots().test(slot))
-                        .filter(effect -> !effect.disableWhenSneaking() || !player.isShiftKeyDown())
-                        .forEach(effect -> {
-                            AABB aabb = player.getBoundingBox().inflate(effect.horizontalRange(), effect.verticalRange(), effect.horizontalRange());
+            for (ModifierEffect effect : modifier.effects()) {
+                if (canPickupItems && effect instanceof ItemMagnetEffect(
+                        EquipmentSlotGroup slots,
+                        double horizontalRange,
+                        double verticalRange,
+                        boolean disableWhenSneaking
+                )) {
+                    if (slots.test(slot) && (!disableWhenSneaking || !player.isShiftKeyDown())) {
+                        AABB aabb = player.getBoundingBox().inflate(horizontalRange, verticalRange, horizontalRange);
 
-                            for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, aabb)) {
-                                if (!itemEntity.isRemoved()) {
-                                    itemEntity.playerTouch(player);
-                                }
+                        for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, aabb)) {
+                            if (!itemEntity.isRemoved()) {
+                                itemEntity.playerTouch(player);
                             }
-                        });
-            }
-
-            if (player.getHealth() < player.getMaxHealth()) {
-                modifier.getEffects(PeriodicHealEffect.class)
-                        .filter(effect -> effect.slots().test(slot))
-                        .filter(effect -> player.tickCount % effect.intervalTicks() == 0)
-                        .filter(effect -> effect.requiredEyeFluid().map(player::isEyeInFluid).orElse(true))
-                        .forEach(effect -> player.heal(effect.amount()));
+                        }
+                    }
+                } else if (canHeal && effect instanceof PeriodicHealEffect(
+                        EquipmentSlotGroup slots,
+                        float amount,
+                        int intervalTicks,
+                        Optional<TagKey<Fluid>> requiredEyeFluid
+                )) {
+                    if (slots.test(slot) && player.tickCount % intervalTicks == 0 && (requiredEyeFluid.isEmpty() || player.isEyeInFluid(requiredEyeFluid.get()))) {
+                        player.heal(amount);
+                        canHeal = player.getHealth() < player.getMaxHealth();
+                    }
+                }
             }
         }
     }
@@ -141,12 +150,22 @@ public class PlayerEvents {
                 continue;
             }
 
-            for (FluidMiningSpeedEffect effect : modifier.getEffects(FluidMiningSpeedEffect.class).toList()) {
-                if (!effect.slots().test(slot) || !player.isEyeInFluid(effect.fluid())) {
+            for (ModifierEffect modifierEffect : modifier.effects()) {
+                if (!(modifierEffect instanceof FluidMiningSpeedEffect(
+                        EquipmentSlotGroup slots,
+                        TagKey<Fluid> fluid1,
+                        boolean ignoreSubmergedPenalty,
+                        boolean ignoreAirbornePenalty,
+                        float speedMultiplier
+                ))) {
                     continue;
                 }
 
-                if (effect.ignoreSubmergedPenalty() && !compensatedSubmerged && player.isEyeInFluidMatching(player, (p, fluid, _) -> fluid.value().isReducedMiningSpeed(p))) {
+                if (!slots.test(slot) || !player.isEyeInFluid(fluid1)) {
+                    continue;
+                }
+
+                if (ignoreSubmergedPenalty && !compensatedSubmerged && player.isEyeInFluidMatching(player, (p, fluid, _) -> fluid.value().isReducedMiningSpeed(p))) {
                     double submergedSpeed = player.getAttributeValue(Attributes.SUBMERGED_MINING_SPEED);
 
                     if (submergedSpeed > 0.0D && submergedSpeed < 1.0D) {
@@ -155,12 +174,12 @@ public class PlayerEvents {
                     }
                 }
 
-                if (effect.ignoreAirbornePenalty() && !compensatedAirborne && !player.onGround()) {
+                if (ignoreAirbornePenalty && !compensatedAirborne && !player.onGround()) {
                     speed *= 5.0F;
                     compensatedAirborne = true;
                 }
 
-                multiplier *= effect.speedMultiplier();
+                multiplier *= speedMultiplier;
             }
         }
 
@@ -184,7 +203,9 @@ public class PlayerEvents {
 
     @SubscribeEvent
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !player.hasData(ModAttachmentTypes.SOULBOUND_INVENTORY)) {
+        ServerPlayer player = event.getEntity();
+
+        if (!player.hasData(ModAttachmentTypes.SOULBOUND_INVENTORY)) {
             return;
         }
 
