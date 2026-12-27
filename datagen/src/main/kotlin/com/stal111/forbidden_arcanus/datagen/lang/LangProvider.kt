@@ -304,23 +304,15 @@ class LangProvider(output: PackOutput) : LanguageProvider(output, "en_us") {
         add("item", "enhancer", "Enhancer Relic")
         add("item", "enhancer.hephaestus_forge_effect", "Hephaestus Forge effect:")
         add("item", "enhancer.clibano_effect", "Clibano effect:")
-        add("item", "enhancer.artisan_relic.hephaestus_forge", "Saves you a lot of experience.")
-        add("item", "enhancer.artisan_relic.clibano", "Allows you to create new alloys.")
-        add(
-            "item",
-            "enhancer.crescent_moon.hephaestus_forge",
-            "Reduces the required Aureal depending on the time of day and moon phase."
-        )
-        add("item", "enhancer.crimson_stone.hephaestus_forge", "Heavily decreases the amount of required ectoplasm.")
-        add("item", "enhancer.crimson_stone.clibano", "Used ectoplasm will last longer.")
-        add(
-            "item",
-            "enhancer.soul_crimson_stone.hephaestus_forge",
-            "Completely removes the essence requirement for one ritual."
-        )
-        add("item", "enhancer.elementarium.hephaestus_forge", "Allows the creation of elemental items.")
-        add("item", "enhancer.divine_pact.hephaestus_forge", "Allows the creation of celestial items.")
-        add("item", "enhancer.maledictus_pact.hephaestus_forge", "Allows the creation of cursed items.")
+        add("item", "enhancer.artisan_relic.hephaestus_forge", "Reduces required Experience.")
+        add("item", "enhancer.artisan_relic.clibano", "Unlocks rare alloy recipes.")
+        add("item", "enhancer.crescent_moon.hephaestus_forge", "Aureal cost wanes with night and moon.")
+        add("item", "enhancer.crimson_stone.hephaestus_forge", "Greatly reduces required Ectoplasm.")
+        add("item", "enhancer.crimson_stone.clibano", "Makes Ectoplasm burn longer.")
+        add("item", "enhancer.soul_crimson_stone.hephaestus_forge", "Negates essence cost once, then fades.")
+        add("item", "enhancer.elementarium.hephaestus_forge", "Unlocks elemental rituals.")
+        add("item", "enhancer.divine_pact.hephaestus_forge", "Unlocks celestial rituals.")
+        add("item", "enhancer.maledictus_pact.hephaestus_forge", "Unlocks cursed rituals.")
 
         add("item", "smithing_template.item_modifier.additions_slot_description", "Add a modifier item")
         add("item", "smithing_template.item_modifier.applies_to", "Equipment")
